@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Riwayat jejak aktivitas dan log audit sistem Portal Kaderisasi PC IPNU IPPNU Kota Surabaya." />
+  <title>Log Audit — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .aud-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .aud-kpi-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .aud-kpi-card:hover {
+      border-color: #10b981;
+      transform: translateY(-1px);
+    }
+    .aud-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted, #64748b);
+    }
+    .aud-kpi-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text, #0f172a);
+    }
+    .aud-kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-subtle, #94a3b8);
+    }
+
+    .aud-chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .aud-chip-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .chip.active .aud-chip-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .aud-filter-selects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .aud-custom-dates {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: -4px 0 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+    .aud-custom-dates.is-open {
+      display: flex;
+    }
+    .aud-custom-dates label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .aud-custom-dates .input {
+      width: auto;
+      min-width: 150px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .aud-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    /* Pill modul & status aksi */
+    .aud-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .aud-action-pill.is-auth {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .aud-action-pill.is-pengajuan {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .aud-action-pill.is-pengaduan {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+    .aud-action-pill.is-content {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+    .aud-action-pill.is-system {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .aud-action-pill.is-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .aud-role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .aud-role-pill.is-admin {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .aud-role-pill.is-publik {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    .aud-role-pill.is-sistem {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .aud-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 2px 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .aud-ref-link:hover {
+      border-color: #059669;
+      text-decoration: underline;
+    }
+    .aud-ref-plain {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 999px;
+      padding: 2px 8px;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Tabel desktop */
+    .aud-table-wrap {
+      overflow-x: auto;
+    }
+    .aud-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    .aud-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted, #64748b);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      white-space: nowrap;
+    }
+    .aud-table td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      vertical-align: top;
+    }
+    .aud-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .aud-table tbody tr:hover {
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .aud-time-main {
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .aud-time-rel {
+      font-size: 0.73rem;
+      color: var(--text-subtle, #94a3b8);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .aud-actor-name {
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      line-height: 1.3;
+    }
+    .aud-actor-email {
+      font-size: 0.75rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .aud-summary {
+      font-size: 0.83rem;
+      color: var(--text, #1e293b);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .aud-action-code {
+      font-size: 0.72rem;
+      color: var(--text-subtle, #94a3b8);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    /* Kartu mobile */
+    .aud-card-list {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .aud-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .aud-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border, #e2e8f0);
+    }
+
+    /* Pagination */
+    .aud-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    /* Modal Detail Log */
+    .aud-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+    }
+    .aud-modal-backdrop.is-open {
+      display: flex;
+    }
+    .aud-modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: calc(100vh - 32px);
+      background: var(--surface, #ffffff);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .aud-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      flex-shrink: 0;
+    }
+    .aud-modal-head h2 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text, #0f172a);
+    }
+    .aud-modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .aud-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border, #e2e8f0);
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .aud-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface, #ffffff);
+      color: var(--text-muted, #64748b);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .aud-icon-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text, #0f172a);
+    }
+    .aud-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+      padding: 14px;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .aud-kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .aud-kv-lbl {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle, #94a3b8);
+    }
+    .aud-kv-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text, #0f172a);
+      word-break: break-word;
+    }
+    .aud-json-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 290px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (max-width: 960px) {
+      .aud-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .aud-desktop-only { display: none; }
+      .aud-card-list { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .aud-kv-grid { grid-template-columns: minmax(0, 1fr); }
+      .aud-modal-backdrop { padding: 8px; }
+      .aud-modal-foot .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="admin_pc" data-active="admin-audit" data-title="Log Audit">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Log Audit</h1>
+            <p class="page-head-sub">Jejak baca-saja (*read-only*) aktivitas login, verifikasi pengajuan, perubahan konten, pengelolaan akun, dan pengaturan portal.</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline btn-sm" id="aud-export-btn" disabled>
+              <span data-icon="download" data-size="15"></span> Ekspor CSV
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="aud-refresh-btn">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+          </div>
+        </div>
+
+        <!-- Pengingat Read-only -->
+        <div class="callout callout-info mb-4">
+          <span data-icon="history" data-size="17"></span>
+          <div>
+            Riwayat log audit bersifat <strong>hanya-baca</strong> dan tidak dapat dihapus dari portal agar seluruh keputusan verifikasi dan perubahan data dapat ditelusuri kembali.
+          </div>
+        </div>
+
+        <!-- Ringkasan Angka (KPI) -->
+        <section class="aud-kpi-grid" aria-label="Ringkasan Log Audit">
+          <button type="button" class="aud-kpi-card" data-kpi-mod="">
+            <div class="aud-kpi-top">
+              <span>Total Tercatat</span>
+              <span data-icon="history" data-size="16"></span>
+            </div>
+            <div class="aud-kpi-val" id="kpi-total">-</div>
+            <div class="aud-kpi-sub" id="kpi-total-sub">Menunggu data...</div>
+          </button>
+
+          <button type="button" class="aud-kpi-card" data-kpi-range="today">
+            <div class="aud-kpi-top">
+              <span>Aktivitas Hari Ini</span>
+              <span data-icon="calendar" data-size="16"></span>
+            </div>
+            <div class="aud-kpi-val" id="kpi-today">-</div>
+            <div class="aud-kpi-sub" id="kpi-today-sub">Berdasarkan tanggal portal</div>
+          </button>
+
+          <button type="button" class="aud-kpi-card" data-kpi-mod="pengajuan">
+            <div class="aud-kpi-top">
+              <span>Pengajuan &amp; Aduan</span>
+              <span data-icon="checkCircle" data-size="16"></span>
+            </div>
+            <div class="aud-kpi-val" id="kpi-trx">-</div>
+            <div class="aud-kpi-sub" id="kpi-trx-sub">0 pengajuan &bull; 0 aduan</div>
+          </button>
+
+          <button type="button" class="aud-kpi-card" data-kpi-mod="system">
+            <div class="aud-kpi-top">
+              <span>Akun &amp; Sistem</span>
+              <span data-icon="shield" data-size="16"></span>
+            </div>
+            <div class="aud-kpi-val" id="kpi-sys">-</div>
+            <div class="aud-kpi-sub" id="kpi-sys-sub">0 akun/pengaturan &bull; 0 auth</div>
+          </button>
+        </section>
+
+        <!-- Chip Filter Modul -->
+        <div class="aud-chip-bar" role="group" aria-label="Filter Modul Log">
+          <button type="button" class="chip active" data-aud-mod="">Semua <span class="aud-chip-count" id="cnt-all">0</span></button>
+          <button type="button" class="chip" data-aud-mod="auth">Autentikasi <span class="aud-chip-count" id="cnt-auth">0</span></button>
+          <button type="button" class="chip" data-aud-mod="pengajuan">Pengajuan <span class="aud-chip-count" id="cnt-pengajuan">0</span></button>
+          <button type="button" class="chip" data-aud-mod="pengaduan">Pengaduan <span class="aud-chip-count" id="cnt-pengaduan">0</span></button>
+          <button type="button" class="chip" data-aud-mod="content">Agenda &amp; Pedoman <span class="aud-chip-count" id="cnt-content">0</span></button>
+          <button type="button" class="chip" data-aud-mod="system">Akun &amp; Pengaturan <span class="aud-chip-count" id="cnt-system">0</span></button>
+        </div>
+
+        <!-- Pencarian & Filter Lanjutan -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span data-icon="search" data-size="16"></span>
+            <input type="search" class="input" id="aud-q" placeholder="Cari nama pelaku, email, aksi, kode tiket, target, atau ringkasan..." />
+          </div>
+          <div class="aud-filter-selects">
+            <select class="select" id="aud-role" style="width:auto;min-width:145px;" aria-label="Filter Role Pelaku">
+              <option value="">Semua Role</option>
+              <option value="admin_pc">Admin PC</option>
+              <option value="pac">Akun PAC</option>
+              <option value="publik">Publik / Anonim</option>
+              <option value="sistem">Sistem</option>
+            </select>
+            <select class="select" id="aud-range" style="width:auto;min-width:155px;" aria-label="Rentang Waktu">
+              <option value="all">Semua Waktu</option>
+              <option value="today">Hari Ini</option>
+              <option value="7d">7 Hari Terakhir</option>
+              <option value="30d">30 Hari Terakhir</option>
+              <option value="custom">Pilih Tanggal...</option>
+            </select>
+            <select class="select" id="aud-sort" style="width:auto;min-width:150px;" aria-label="Urutkan Log">
+              <option value="newest">Terbaru Dulu</option>
+              <option value="oldest">Terlama Dulu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aud-custom-dates" id="aud-custom-dates" aria-label="Filter Rentang Tanggal Kustom">
+          <label for="aud-date-from">Dari <input type="date" class="input" id="aud-date-from" /></label>
+          <label for="aud-date-to">Sampai <input type="date" class="input" id="aud-date-to" /></label>
+        </div>
+
+        <div class="aud-meta-row" id="aud-result-meta" style="display:none;">
+          <span id="aud-result-text"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="aud-reset-btn" style="display:none;">
+            <span data-icon="x" data-size="14"></span> Reset Filter
+          </button>
+        </div>
+
+        <div id="aud-mount"></div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <!-- Modal Detail Log Audit -->
+  <div class="aud-modal-backdrop" id="aud-modal" role="dialog" aria-modal="true" aria-labelledby="aud-modal-title" aria-hidden="true">
+    <div class="aud-modal-dialog">
+      <div class="aud-modal-head">
+        <h2 id="aud-modal-title">Detail Log Audit</h2>
+        <button type="button" class="aud-icon-btn" id="aud-modal-close" aria-label="Tutup dialog">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+      <div class="aud-modal-body" id="aud-modal-body"></div>
+      <div class="aud-modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="aud-copy-json">
+          <span data-icon="copy" data-size="14"></span> Salin JSON
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="aud-modal-done">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const PAGE_SIZE = 30;
+      const FETCH_LIMIT = 500;
+
+      const mount = document.getElementById('aud-mount');
+      const refreshBtn = document.getElementById('aud-refresh-btn');
+      const exportBtn = document.getElementById('aud-export-btn');
+      const kpiCards = document.querySelectorAll('[data-kpi-mod], [data-kpi-range]');
+      const modBtns = document.querySelectorAll('[data-aud-mod]');
+      const qInput = document.getElementById('aud-q');
+      const roleSelect = document.getElementById('aud-role');
+      const rangeSelect = document.getElementById('aud-range');
+      const sortSelect = document.getElementById('aud-sort');
+      const customDatesWrap = document.getElementById('aud-custom-dates');
+      const dateFromInput = document.getElementById('aud-date-from');
+      const dateToInput = document.getElementById('aud-date-to');
+      const resultMeta = document.getElementById('aud-result-meta');
+      const resultText = document.getElementById('aud-result-text');
+      const resetBtn = document.getElementById('aud-reset-btn');
+
+      // Modal detail
+      const modalEl = document.getElementById('aud-modal');
+      const modalTitle = document.getElementById('aud-modal-title');
+      const modalBody = document.getElementById('aud-modal-body');
+      const modalClose = document.getElementById('aud-modal-close');
+      const modalDone = document.getElementById('aud-modal-done');
+      const copyJsonBtn = document.getElementById('aud-copy-json');
+
+      mount.innerHTML = UI.skeletonRows(6);
+
+      const filter = {
+        mod: '',
+        q: '',
+        role: '',
+        range: 'all',
+        dateFrom: '',
+        dateTo: '',
+        sort: 'newest',
+        page: 1,
+      };
+
+      let allLogs = [];
+      let lastFiltered = [];
+      let hasLoaded = false;
+      let serverTotal = 0;
+      let activeJsonText = '';
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'admin_pc',
+        active: 'admin-audit',
+        title: 'Log Audit',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      const today = Layout.todayYmd();
+
+      const initQ = String(ctx.getParam('q') || '').trim();
+      const initMod = String(ctx.getParam('mod') || '').trim().toLowerCase();
+      if (initQ) {
+        filter.q = initQ;
+        qInput.value = initQ;
+      }
+      if (['auth', 'pengajuan', 'pengaduan', 'content', 'system'].indexOf(initMod) !== -1) {
+        filter.mod = initMod;
+      }
+
+      function extractList(res) {
+        if (Array.isArray(res)) return res;
+        if (res && Array.isArray(res.logs)) return res.logs;
+        if (res && Array.isArray(res.audit)) return res.audit;
+        if (res && Array.isArray(res.items)) return res.items;
+        if (res && Array.isArray(res.rows)) return res.rows;
+        return [];
+      }
+
+      function parseMeta(raw) {
+        if (raw === null || raw === undefined || raw === '') return null;
+        if (typeof raw === 'object') return raw;
+        if (typeof raw === 'string') {
+          const s = raw.trim();
+          if (!s) return null;
+          if ((s.charAt(0) === '{' && s.charAt(s.length - 1) === '}') || (s.charAt(0) === '[' && s.charAt(s.length - 1) === ']')) {
+            try { return JSON.parse(s); } catch (_e) { return s; }
+          }
+          return s;
+        }
+        return String(raw);
+      }
+
+      function getTimestamp(it) {
+        return String(it.created_at || it.timestamp || it.waktu || it.tanggal || '').trim();
+      }
+
+      function toMs(ts) {
+        if (!ts) return 0;
+        const d = new Date(ts);
+        return isNaN(d.getTime()) ? 0 : d.getTime();
+      }
+
+      function toYmdLocal(ts) {
+        if (!ts) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(ts)) return ts;
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return String(ts).slice(0, 10);
+        return (
+          d.getFullYear() + '-' +
+          String(d.getMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getDate()).padStart(2, '0')
+        );
+      }
+
+      function relativeTime(ts) {
+        const ms = toMs(ts);
+        if (!ms) return '';
+        const diffSec = Math.round((Date.now() - ms) / 1000);
+        if (diffSec < 60 && diffSec >= -60) return 'Baru saja';
+        if (diffSec > 0 && diffSec < 3600) return Math.floor(diffSec / 60) + ' mnt lalu';
+        if (diffSec > 0 && diffSec < 86400) return Math.floor(diffSec / 3600) + ' jam lalu';
+        if (diffSec > 0 && diffSec < 604800) return Math.floor(diffSec / 86400) + ' hari lalu';
+        return '';
+      }
+
+      function shiftYmd(baseYmd, daysDelta) {
+        const parts = baseYmd.split('-').map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + daysDelta);
+        return (
+          d.getFullYear() + '-' +
+          String(d.getMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getDate()).padStart(2, '0')
+        );
+      }
+
+      function getAction(it) {
+        return String(it.action || it.aksi || it.event || 'activity').trim();
+      }
+
+      function getEntity(it) {
+        return String(it.entity || it.target_type || it.modul || it.ref_tipe || '').trim();
+      }
+
+      function getTargetRef(it) {
+        return String(it.entity_id || it.target_id || it.ref_id || it.kode_tiket || it.target || '').trim();
+      }
+
+      function getActorName(it) {
+        const raw = String(it.actor_name || it.user_name || it.nama_pac || it.nama || '').trim();
+        if (raw) return raw;
+        const email = getActorEmail(it);
+        if (email) return email.split('@')[0];
+        const role = getActorRole(it);
+        if (role === 'publik') return 'Pengunjung / Anonim';
+        return 'Sistem';
+      }
+
+      function getActorEmail(it) {
+        return String(it.actor_email || it.user_email || it.email || '').trim();
+      }
+
+      function getActorRole(it) {
+        const raw = String(it.actor_role || it.user_role || it.role || '').trim().toLowerCase();
+        if (raw === 'admin_pc' || raw === 'admin' || raw === 'superadmin') return 'admin_pc';
+        if (raw === 'pac') return 'pac';
+        if (raw === 'publik' || raw === 'public' || raw === 'anon' || raw === 'anonim' || raw === 'guest') return 'publik';
+        return 'sistem';
+      }
+
+      function getModuleGroup(it) {
+        const act = getAction(it).toLowerCase();
+        const ent = getEntity(it).toLowerCase();
+        const src = act + ' ' + ent;
+        if (act.indexOf('auth.') === 0 || src.indexOf('login') !== -1 || src.indexOf('logout') !== -1 || src.indexOf('password') !== -1) {
+          return 'auth';
+        }
+        if (act.indexOf('pengajuan.') === 0 || ent.indexOf('pengajuan') !== -1) {
+          return 'pengajuan';
+        }
+        if (act.indexOf('pengaduan.') === 0 || ent.indexOf('pengaduan') !== -1) {
+          return 'pengaduan';
+        }
+        if (act.indexOf('agenda.') === 0 || act.indexOf('pedoman.') === 0 || ent.indexOf('agenda') !== -1 || ent.indexOf('pedoman') !== -1) {
+          return 'content';
+        }
+        return 'system';
+      }
+
+      function isDangerAction(it) {
+        const act = getAction(it).toLowerCase();
+        const st = String(it.status || it.result || it.level || '').toLowerCase();
+        return /delete|hapus|reject|tolak|fail|gagal|denied|error|invalid|suspend|nonaktif|reset/.test(act + ' ' + st);
+      }
+
+      const ACTION_LABELS = {
+        'auth.login': 'Login Berhasil',
+        'auth.login_failed': 'Login Gagal',
+        'auth.logout': 'Logout',
+        'auth.changePassword': 'Ganti Password',
+        'auth.change_password': 'Ganti Password',
+        'pengajuan.create': 'Buat Pengajuan',
+        'pengajuan.submit': 'Kirim Pengajuan',
+        'pengajuan.update': 'Perbarui Pengajuan',
+        'pengajuan.approve': 'Setujui Pengajuan',
+        'pengajuan.reject': 'Tolak Pengajuan',
+        'pengajuan.revise': 'Minta Revisi',
+        'pengajuan.updateStatus': 'Ubah Status Pengajuan',
+        'pengaduan.create': 'Pengaduan Masuk',
+        'pengaduan.updateStatus': 'Tindak Lanjut Aduan',
+        'pengaduan.getFile': 'Akses Bukti Aduan',
+        'agenda.create': 'Tambah Agenda',
+        'agenda.update': 'Edit Agenda',
+        'agenda.delete': 'Hapus Agenda',
+        'pedoman.create': 'Tambah Pedoman',
+        'pedoman.update': 'Edit Pedoman',
+        'pedoman.delete': 'Hapus Pedoman',
+        'users.create': 'Tambah Akun',
+        'users.update': 'Ubah Data Akun',
+        'users.resetPassword': 'Reset Password',
+        'settings.update': 'Ubah Pengaturan',
+      };
+
+      function getActionLabel(it) {
+        const act = getAction(it);
+        if (ACTION_LABELS[act]) return ACTION_LABELS[act];
+        const low = act.toLowerCase();
+        if (ACTION_LABELS[low]) return ACTION_LABELS[low];
+        return act.replace(/[._-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      }
+
+      function actionBadgeHtml(it) {
+        const group = getModuleGroup(it);
+        const danger = isDangerAction(it);
+        const cls = danger ? 'is-danger' : ('is-' + group);
+        return '<span class="aud-action-pill ' + cls + '">' + UI.esc(getActionLabel(it)) + '</span>';
+      }
+
+      function roleBadgeHtml(role) {
+        if (role === 'admin_pc') return '<span class="aud-role-pill is-admin">Admin PC</span>';
+        if (role === 'pac') return '<span class="aud-role-pill">PAC</span>';
+        if (role === 'publik') return '<span class="aud-role-pill is-publik">Publik</span>';
+        return '<span class="aud-role-pill is-sistem">Sistem</span>';
+      }
+
+      function buildTargetHtml(it) {
+        const ref = getTargetRef(it);
+        if (!ref) return '<span class="text-xs text-subtle">-</span>';
+        const mod = getModuleGroup(it);
+        const ent = getEntity(it).toLowerCase();
+        if (mod === 'pengajuan' || ent === 'pengajuan') {
+          return (
+            '<a class="aud-ref-link mono" href="admin-detail.html?ref=' + encodeURIComponent(ref) + '">' +
+              UI.esc(ref) + ' ' + UI.icon('external', 11) +
+            '</a>'
+          );
+        }
+        if (mod === 'pengaduan' || ent === 'pengaduan') {
+          return (
+            '<a class="aud-ref-link mono" href="admin-pengaduan.html?ref=' + encodeURIComponent(ref) + '">' +
+              UI.esc(ref) + ' ' + UI.icon('external', 11) +
+            '</a>'
+          );
+        }
+        return '<span class="aud-ref-plain mono" title="' + UI.esc(ref) + '">' + UI.esc(ref) + '</span>';
+      }
+
+      function getSummary(it) {
+        const direct = String(it.summary || it.ringkasan || it.keterangan || it.pesan || it.message || it.catatan || '').trim();
+        if (direct) return direct;
+        const meta = parseMeta(it.meta || it.detail || it.metadata || it.changes || it.payload);
+        if (typeof meta === 'string') return meta.length > 140 ? meta.slice(0, 140) + '…' : meta;
+        if (meta && typeof meta === 'object') {
+          const quick = meta.judul || meta.nama_kegiatan || meta.nama_pac || meta.email || meta.status || '';
+          if (quick) return String(quick);
+        }
+        return '-';
+      }
+
+      function getMetaObject(it) {
+        return parseMeta(it.meta !== undefined ? it.meta : (it.detail !== undefined ? it.detail : (it.metadata !== undefined ? it.metadata : (it.changes !== undefined ? it.changes : it.payload))));
+      }
+
+      function syncChipUI() {
+        modBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.audMod === filter.mod);
+        });
+        customDatesWrap.classList.toggle('is-open', filter.range === 'custom');
+      }
+
+      function updateCounts() {
+        const counts = { all: allLogs.length, auth: 0, pengajuan: 0, pengaduan: 0, content: 0, system: 0, today: 0 };
+        allLogs.forEach(function (it) {
+          const grp = getModuleGroup(it);
+          counts[grp] = (counts[grp] || 0) + 1;
+          if (toYmdLocal(getTimestamp(it)) === today) counts.today += 1;
+        });
+
+        document.getElementById('kpi-total').textContent = String(counts.all);
+        document.getElementById('kpi-total-sub').textContent =
+          serverTotal > counts.all
+            ? 'Memuat ' + counts.all + ' terbaru dari ' + serverTotal
+            : 'Seluruh log yang tersedia';
+        document.getElementById('kpi-today').textContent = String(counts.today);
+        document.getElementById('kpi-today-sub').textContent = 'Tanggal ' + today;
+        document.getElementById('kpi-trx').textContent = String(counts.pengajuan + counts.pengaduan);
+        document.getElementById('kpi-trx-sub').textContent = counts.pengajuan + ' pengajuan • ' + counts.pengaduan + ' aduan';
+        document.getElementById('kpi-sys').textContent = String(counts.system + counts.auth);
+        document.getElementById('kpi-sys-sub').textContent = counts.system + ' akun/sistem • ' + counts.auth + ' auth';
+
+        document.getElementById('cnt-all').textContent = String(counts.all);
+        document.getElementById('cnt-auth').textContent = String(counts.auth);
+        document.getElementById('cnt-pengajuan').textContent = String(counts.pengajuan);
+        document.getElementById('cnt-pengaduan').textContent = String(counts.pengaduan);
+        document.getElementById('cnt-content').textContent = String(counts.content);
+        document.getElementById('cnt-system').textContent = String(counts.system);
+      }
+
+      function passesDateRange(ts) {
+        if (filter.range === 'all') return true;
+        const ymd = toYmdLocal(ts);
+        if (!ymd) return false;
+        if (filter.range === 'today') return ymd === today;
+        if (filter.range === '7d') return ymd >= shiftYmd(today, -6) && ymd <= today;
+        if (filter.range === '30d') return ymd >= shiftYmd(today, -29) && ymd <= today;
+        if (filter.range === 'custom') {
+          if (filter.dateFrom && ymd < filter.dateFrom) return false;
+          if (filter.dateTo && ymd > filter.dateTo) return false;
+          return true;
+        }
+        return true;
+      }
+
+      function hasActiveFilter() {
+        return Boolean(
+          filter.mod ||
+          filter.role ||
+          filter.range !== 'all' ||
+          filter.q.trim() ||
+          filter.dateFrom ||
+          filter.dateTo
+        );
+      }
+
+      function drawList() {
+        if (!hasLoaded) return;
+
+        const q = filter.q.trim().toLowerCase();
+        const filtered = allLogs.filter(function (it) {
+          if (filter.mod && getModuleGroup(it) !== filter.mod) return false;
+          if (filter.role && getActorRole(it) !== filter.role) return false;
+          if (!passesDateRange(getTimestamp(it))) return false;
+
+          if (q) {
+            const metaVal = getMetaObject(it);
+            const metaStr = metaVal ? (typeof metaVal === 'string' ? metaVal : JSON.stringify(metaVal)) : '';
+            const hay = [
+              it.id,
+              it.log_id,
+              getActorName(it),
+              getActorEmail(it),
+              getAction(it),
+              getActionLabel(it),
+              getEntity(it),
+              getTargetRef(it),
+              getSummary(it),
+              it.ip || it.ip_address || '',
+              metaStr,
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          const ta = toMs(getTimestamp(a));
+          const tb = toMs(getTimestamp(b));
+          return filter.sort === 'oldest' ? ta - tb : tb - ta;
+        });
+
+        lastFiltered = filtered;
+        exportBtn.disabled = filtered.length === 0;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (filter.page > totalPages) filter.page = totalPages;
+        if (filter.page < 1) filter.page = 1;
+
+        const startIdx = (filter.page - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+        resultMeta.style.display = 'flex';
+        resultText.textContent = allLogs.length
+          ? 'Menampilkan ' + filtered.length + ' dari ' + allLogs.length + ' log'
+          : 'Belum ada aktivitas tercatat';
+        resetBtn.style.display = hasActiveFilter() ? 'inline-flex' : 'none';
+
+        if (!allLogs.length) {
+          mount.innerHTML = UI.emptyState(
+            'history',
+            'Belum Ada Log Audit',
+            'Aktivitas login, pengajuan, verifikasi, dan perubahan konten akan tercatat otomatis di sini.'
+          );
+          return;
+        }
+
+        if (!filtered.length) {
+          mount.innerHTML = UI.emptyState(
+            'search',
+            'Tidak Ada Log yang Cocok',
+            'Coba ubah filter modul, role pelaku, rentang tanggal, atau kata kunci pencarian.',
+            '<button type="button" class="btn btn-outline btn-sm" id="aud-empty-reset">' + UI.icon('x', 14) + ' Reset Filter</button>'
+          );
+          const emptyReset = document.getElementById('aud-empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        const tableRows = pageItems.map(function (it, localIdx) {
+          const globalIdx = startIdx + localIdx;
+          const ts = getTimestamp(it);
+          const rel = relativeTime(ts);
+          const role = getActorRole(it);
+          const email = getActorEmail(it);
+          const sum = getSummary(it);
+          const snip = sum.length > 105 ? sum.slice(0, 105) + '…' : sum;
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="aud-time-main">' + UI.esc(ts ? UI.formatDateTime(ts) : '-') + '</div>' +
+                (rel ? '<div class="aud-time-rel">' + UI.esc(rel) + '</div>' : '') +
+              '</td>' +
+              '<td>' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<span class="aud-actor-name">' + UI.esc(getActorName(it)) + '</span>' +
+                  roleBadgeHtml(role) +
+                '</div>' +
+                (email ? '<div class="aud-actor-email mono">' + UI.esc(email) + '</div>' : '') +
+              '</td>' +
+              '<td>' +
+                '<div>' + actionBadgeHtml(it) + '</div>' +
+                '<div class="aud-action-code mono">' + UI.esc(getAction(it)) + '</div>' +
+              '</td>' +
+              '<td>' + buildTargetHtml(it) + '</td>' +
+              '<td><div class="aud-summary">' + UI.esc(snip) + '</div></td>' +
+              '<td style="text-align:right;white-space:nowrap;">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-detail-idx="' + globalIdx + '">' + UI.icon('eye', 14) + ' Detail</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        const mobileCards = pageItems.map(function (it, localIdx) {
+          const globalIdx = startIdx + localIdx;
+          const ts = getTimestamp(it);
+          const role = getActorRole(it);
+          const email = getActorEmail(it);
+          const sum = getSummary(it);
+          const snip = sum.length > 120 ? sum.slice(0, 120) + '…' : sum;
+
+          return (
+            '<article class="aud-card">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                actionBadgeHtml(it) +
+                '<span class="text-xs text-subtle">' + UI.esc(ts ? UI.formatDateTime(ts) : '-') + '</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="aud-actor-name text-sm">' + UI.esc(getActorName(it)) + '</span>' +
+                roleBadgeHtml(role) +
+                (email ? '<span class="text-xs text-muted mono">' + UI.esc(email) + '</span>' : '') +
+              '</div>' +
+              '<div class="aud-summary">' + UI.esc(snip) + '</div>' +
+              '<div class="aud-card-foot">' +
+                '<div>' + buildTargetHtml(it) + '</div>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-detail-idx="' + globalIdx + '">' + UI.icon('eye', 14) + ' Detail</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        const pagerHtml = totalPages > 1
+          ? '<div class="aud-pager" aria-label="Navigasi Halaman Log">' +
+              '<span>Halaman <strong>' + filter.page + '</strong> dari <strong>' + totalPages + '</strong> (' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' dari ' + filtered.length + ')</span>' +
+              '<div class="action-row">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="aud-prev-page"' + (filter.page <= 1 ? ' disabled' : '') + '>Sebelumnya</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="aud-next-page"' + (filter.page >= totalPages ? ' disabled' : '') + '>Berikutnya</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
+        mount.innerHTML =
+          '<div class="card aud-desktop-only" style="padding:4px 18px;">' +
+            '<div class="aud-table-wrap">' +
+              '<table class="aud-table">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Waktu</th>' +
+                    '<th>Pelaku</th>' +
+                    '<th>Aksi</th>' +
+                    '<th>Objek / Target</th>' +
+                    '<th>Ringkasan</th>' +
+                    '<th style="text-align:right;">Rincian</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' + tableRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aud-card-list">' + mobileCards + '</div>' +
+          pagerHtml;
+
+        mount.querySelectorAll('[data-detail-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = lastFiltered[Number(btn.dataset.detailIdx)];
+            if (item) openDetailModal(item);
+          });
+        });
+
+        const prevBtn = document.getElementById('aud-prev-page');
+        const nextBtn = document.getElementById('aud-next-page');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            if (filter.page > 1) {
+              filter.page -= 1;
+              drawList();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (filter.page < totalPages) {
+              filter.page += 1;
+              drawList();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+      function openDetailModal(it) {
+        const ts = getTimestamp(it);
+        const id = String(it.id || it.log_id || '-');
+        const role = getActorRole(it);
+        const ip = String(it.ip || it.ip_address || '').trim();
+        const ua = String(it.user_agent || it.ua || '').trim();
+        const meta = getMetaObject(it);
+        const sum = getSummary(it);
+
+        activeJsonText = JSON.stringify(
+          Object.assign({}, it, meta !== null ? { parsed_detail: meta } : {}),
+          null,
+          2
+        );
+
+        modalTitle.textContent = getActionLabel(it);
+        modalBody.innerHTML =
+          '<div class="flex flex-wrap items-center gap-2">' +
+            actionBadgeHtml(it) +
+            roleBadgeHtml(role) +
+            buildTargetHtml(it) +
+          '</div>' +
+          '<div class="aud-kv-grid">' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">Waktu Kejadian</span><span class="aud-kv-val">' + UI.esc(ts ? UI.formatDateTime(ts) : '-') + '</span></div>' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">ID Log</span><span class="aud-kv-val mono">' + UI.esc(id) + '</span></div>' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">Pelaku</span><span class="aud-kv-val">' + UI.esc(getActorName(it)) + '</span></div>' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">Email Pelaku</span><span class="aud-kv-val mono">' + UI.esc(getActorEmail(it) || '-') + '</span></div>' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">Kode Aksi</span><span class="aud-kv-val mono">' + UI.esc(getAction(it)) + '</span></div>' +
+            '<div class="aud-kv-item"><span class="aud-kv-lbl">Entitas / Modul</span><span class="aud-kv-val">' + UI.esc(getEntity(it) || getModuleGroup(it)) + '</span></div>' +
+            (ip ? '<div class="aud-kv-item"><span class="aud-kv-lbl">Alamat IP</span><span class="aud-kv-val mono">' + UI.esc(ip) + '</span></div>' : '') +
+            (ua ? '<div class="aud-kv-item"><span class="aud-kv-lbl">Perangkat / Browser</span><span class="aud-kv-val text-xs">' + UI.esc(ua) + '</span></div>' : '') +
+          '</div>' +
+          '<div>' +
+            '<div class="text-xs font-bold text-muted mb-2" style="text-transform:uppercase;letter-spacing:0.03em;">Ringkasan</div>' +
+            '<div style="padding:11px 13px;border:1px solid var(--border,#e2e8f0);border-radius:10px;background:#ffffff;font-size:0.86rem;line-height:1.5;word-break:break-word;">' + UI.esc(sum) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="text-xs font-bold text-muted mb-2" style="text-transform:uppercase;letter-spacing:0.03em;">Data Mentah &amp; Metadata (JSON)</div>' +
+            '<pre class="aud-json-pre">' + UI.esc(activeJsonText) + '</pre>' +
+          '</div>';
+
+        modalEl.classList.add('is-open');
+        modalEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDetailModal() {
+        modalEl.classList.remove('is-open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeDetailModal);
+      modalDone.addEventListener('click', closeDetailModal);
+      modalEl.addEventListener('click', function (e) {
+        if (e.target === modalEl) closeDetailModal();
+      });
+      copyJsonBtn.addEventListener('click', function () {
+        if (activeJsonText) UI.copyText(activeJsonText, 'JSON log audit');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modalEl.classList.contains('is-open')) closeDetailModal();
+      });
+
+      function csvCell(val) {
+        let s = String(val === null || val === undefined ? '' : val);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      function exportCsv() {
+        if (!lastFiltered.length) return;
+        const headers = ['Waktu', 'ID Log', 'Pelaku', 'Email', 'Role', 'Aksi', 'Modul', 'Target', 'Ringkasan', 'Metadata'];
+        const lines = [headers.map(csvCell).join(',')];
+        lastFiltered.forEach(function (it) {
+          const meta = getMetaObject(it);
+          const metaText = meta === null ? '' : (typeof meta === 'string' ? meta : JSON.stringify(meta));
+          lines.push([
+            getTimestamp(it),
+            it.id || it.log_id || '',
+            getActorName(it),
+            getActorEmail(it),
+            getActorRole(it),
+            getAction(it),
+            getEntity(it) || getModuleGroup(it),
+            getTargetRef(it),
+            getSummary(it),
+            metaText,
+          ].map(csvCell).join(','));
+        });
+
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'log-audit-kaderisasi-' + today + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        UI.toast('File CSV (' + lastFiltered.length + ' baris) diunduh.', 'success', 2200);
+      }
+
+      function resetFilters() {
+        filter.mod = '';
+        filter.q = '';
+        filter.role = '';
+        filter.range = 'all';
+        filter.dateFrom = '';
+        filter.dateTo = '';
+        filter.page = 1;
+        qInput.value = '';
+        roleSelect.value = '';
+        rangeSelect.value = 'all';
+        dateFromInput.value = '';
+        dateToInput.value = '';
+        syncChipUI();
+        drawList();
+      }
+
+      async function loadData(isManual) {
+        if (isManual) UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const res = await API.call('audit.list', { limit: FETCH_LIMIT });
+          allLogs = extractList(res);
+          serverTotal = Number((res && (res.total || res.count)) || allLogs.length) || allLogs.length;
+          hasLoaded = true;
+          updateCounts();
+          syncChipUI();
+          drawList();
+          if (isManual) UI.toast('Log audit diperbarui.', 'success', 2000);
+        } catch (err) {
+          if (isManual) UI.toast(err.message, 'error');
+          if (!hasLoaded) {
+            Layout.renderErrorBox(mount, err.message, function () {
+              mount.innerHTML = UI.skeletonRows(6);
+              loadData(false);
+            });
+          }
+        } finally {
+          if (isManual) UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      kpiCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (card.dataset.kpiRange) {
+            filter.mod = '';
+            filter.range = card.dataset.kpiRange;
+            rangeSelect.value = filter.range;
+          } else {
+            filter.mod = card.dataset.kpiMod || '';
+          }
+          filter.page = 1;
+          syncChipUI();
+          drawList();
+        });
+      });
+
+      modBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter.mod = btn.dataset.audMod;
+          filter.page = 1;
+          syncChipUI();
+          drawList();
+        });
+      });
+
+      qInput.addEventListener('input', function (e) {
+        filter.q = e.target.value;
+        filter.page = 1;
+        drawList();
+      });
+
+      roleSelect.addEventListener('change', function (e) {
+        filter.role = e.target.value;
+        filter.page = 1;
+        drawList();
+      });
+
+      rangeSelect.addEventListener('change', function (e) {
+        filter.range = e.target.value;
+        filter.page = 1;
+        syncChipUI();
+        drawList();
+      });
+
+      dateFromInput.addEventListener('change', function (e) {
+        filter.dateFrom = e.target.value;
+        filter.page = 1;
+        drawList();
+      });
+
+      dateToInput.addEventListener('change', function (e) {
+        filter.dateTo = e.target.value;
+        filter.page = 1;
+        drawList();
+      });
+
+      sortSelect.addEventListener('change', function (e) {
+        filter.sort = e.target.value;
+        filter.page = 1;
+        drawList();
+      });
+
+      resetBtn.addEventListener('click', resetFilters);
+      exportBtn.addEventListener('click', exportCsv);
+      refreshBtn.addEventListener('click', function () { loadData(true); });
+
+      await loadData(false);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Kelola profil kontak dan keamanan password akun Portal Kaderisasi PC IPNU IPPNU Kota Surabaya." />
+  <title>Profil &amp; Keamanan Akun — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .pf-layout {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.95fr) minmax(0, 1.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .pf-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .pf-summary-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      margin-bottom: 14px;
+    }
+    .pf-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pf-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text, #0f172a);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .pf-email {
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .pf-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .pf-role-pill.is-admin {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .pf-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pf-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    .pf-info-k {
+      color: var(--text-muted, #64748b);
+      flex-shrink: 0;
+    }
+    .pf-info-v {
+      font-weight: 600;
+      color: var(--text, #0f172a);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .pf-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      margin: 0 0 6px;
+    }
+    .pf-card-title svg {
+      color: #065f46;
+      flex-shrink: 0;
+    }
+    .pf-card-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+
+    .input[readonly] {
+      background: #f8fafc;
+      color: var(--text-muted, #64748b);
+      cursor: not-allowed;
+    }
+
+    /* Indikator Kekuatan Password */
+    .pw-meter {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pw-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .pw-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .pw-meter-label {
+      font-size: 0.75rem;
+      color: var(--text-muted, #64748b);
+      font-weight: 600;
+    }
+
+    .pf-form-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border, #e2e8f0);
+    }
+
+    .pf-tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.81rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.65;
+    }
+
+    .pf-callout-ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    @media (max-width: 920px) {
+      .pf-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .pf-form-foot .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="auth" data-active="profil" data-title="Profil & Keamanan Akun">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Profil &amp; Keamanan Akun</h1>
+            <p class="page-head-sub">Perbarui kontak narahubung dan kelola password login Portal Kaderisasi Anda.</p>
+          </div>
+          <div class="action-row">
+            <a href="index.html" class="btn btn-outline btn-sm" id="pf-back-btn">
+              <span data-icon="arrowLeft" data-size="15"></span> Dashboard
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="pf-refresh-btn">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+          </div>
+        </div>
+
+        <div class="pf-layout">
+          <!-- KOLOM KIRI: RINGKASAN & SESI -->
+          <div class="pf-stack">
+            <section class="card" aria-label="Ringkasan Akun">
+              <div class="pf-summary-head">
+                <div class="pf-avatar" id="pf-avatar" aria-hidden="true">-</div>
+                <div style="min-width:0;">
+                  <div class="pf-name" id="pf-display-name">Memuat...</div>
+                  <div class="pf-email" id="pf-display-email">-</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="pf-role-pill" id="pf-role-pill">
+                  <span data-icon="shield" data-size="13"></span>
+                  <span id="pf-role-text">Akun PAC</span>
+                </span>
+                <span id="pf-status-badge"></span>
+              </div>
+
+              <div class="pf-info-list">
+                <div class="pf-info-row">
+                  <span class="pf-info-k">ID Akun</span>
+                  <span class="pf-info-v mono" id="pf-meta-id">-</span>
+                </div>
+                <div class="pf-info-row" id="pf-row-created" style="display:none;">
+                  <span class="pf-info-k">Terdaftar</span>
+                  <span class="pf-info-v" id="pf-meta-created">-</span>
+                </div>
+                <div class="pf-info-row" id="pf-row-login" style="display:none;">
+                  <span class="pf-info-k">Login Terakhir</span>
+                  <span class="pf-info-v" id="pf-meta-login">-</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" aria-label="Keamanan dan Sesi">
+              <h2 class="pf-card-title">
+                <span data-icon="shield" data-size="17"></span>
+                <span>Tips Keamanan</span>
+              </h2>
+              <ul class="pf-tips-list mb-4">
+                <li>Gunakan password minimal 8 karakter dengan kombinasi huruf besar, kecil, angka, dan simbol.</li>
+                <li>Segera ganti password setelah pergantian kepengurusan PAC.</li>
+                <li>Jangan bagikan password akun melalui grup WhatsApp terbuka.</li>
+              </ul>
+
+              <button type="button" class="btn btn-outline btn-block" id="pf-logout-btn">
+                <span data-icon="logout" data-size="16"></span> Keluar dari Perangkat Ini
+              </button>
+            </section>
+          </div>
+
+          <!-- KOLOM KANAN: FORM PROFIL & GANTI PASSWORD -->
+          <div class="pf-stack">
+            <!-- FORM PROFIL -->
+            <section class="card" aria-label="Data Profil dan Kontak">
+              <h2 class="pf-card-title">
+                <span data-icon="user" data-size="17"></span>
+                <span>Informasi Akun &amp; Kontak</span>
+              </h2>
+              <p class="pf-card-sub">Data narahubung digunakan untuk mempercepat pengisian formulir pengajuan dan koordinasi PC.</p>
+
+              <form id="form-profile" novalidate>
+                <div class="form-grid">
+                  <div class="field field-full">
+                    <label class="label" for="pf-email">Email Login</label>
+                    <input type="email" class="input" id="pf-email" readonly />
+                    <span class="hint">Email login tidak dapat diubah sendiri. Hubungi Admin PC bila perlu pergantian email.</span>
+                  </div>
+
+                  <div class="field field-full">
+                    <label class="label" for="pf-nama-pac" id="pf-nama-pac-label">Nama PAC / Unit</label>
+                    <input type="text" class="input" id="pf-nama-pac" maxlength="120" readonly />
+                    <span class="hint" id="pf-nama-pac-hint">Hubungi Admin PC apabila penulisan nama PAC perlu diperbaiki.</span>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="pf-cp-nama">Nama Narahubung (CP / PIC)</label>
+                    <input type="text" class="input" id="pf-cp-nama" maxlength="100" autocomplete="name" placeholder="Nama lengkap penanggung jawab" />
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="pf-cp-wa">No. WhatsApp Aktif</label>
+                    <input type="tel" class="input" id="pf-cp-wa" maxlength="22" autocomplete="tel" placeholder="0812xxxxxxxx" />
+                  </div>
+                </div>
+
+                <div id="pf-profile-msg" class="mt-4"></div>
+
+                <div class="pf-form-foot">
+                  <button type="submit" class="btn btn-primary" id="btn-save-profile">
+                    <span data-icon="check" data-size="16"></span> Simpan Perubahan
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- FORM GANTI PASSWORD -->
+            <section class="card" aria-label="Ganti Password">
+              <h2 class="pf-card-title">
+                <span data-icon="lock" data-size="17"></span>
+                <span>Ganti Password</span>
+              </h2>
+              <p class="pf-card-sub">Masukkan password saat ini untuk mengonfirmasi perubahan keamanan akun Anda.</p>
+
+              <form id="form-password" novalidate>
+                <div class="form-grid">
+                  <div class="field field-full">
+                    <label class="label" for="pw-current">Password Saat Ini <span class="required">*</span></label>
+                    <div class="input-pw-wrap">
+                      <input type="password" class="input" id="pw-current" autocomplete="current-password" placeholder="Masukkan password saat ini" required />
+                      <button type="button" class="pw-toggle" data-pw-toggle="pw-current" aria-label="Tampilkan password saat ini">
+                        <span data-icon="eye" data-size="17"></span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="pw-new">Password Baru <span class="required">*</span></label>
+                    <div class="input-pw-wrap">
+                      <input type="password" class="input" id="pw-new" minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" required />
+                      <button type="button" class="pw-toggle" data-pw-toggle="pw-new" aria-label="Tampilkan password baru">
+                        <span data-icon="eye" data-size="17"></span>
+                      </button>
+                    </div>
+                    <div class="pw-meter" aria-live="polite">
+                      <div class="pw-meter-track">
+                        <div class="pw-meter-fill" id="pw-meter-fill"></div>
+                      </div>
+                      <div class="pw-meter-label" id="pw-meter-label">Minimal 8 karakter</div>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="label" for="pw-confirm">Ulangi Password Baru <span class="required">*</span></label>
+                    <div class="input-pw-wrap">
+                      <input type="password" class="input" id="pw-confirm" minlength="8" autocomplete="new-password" placeholder="Ketik ulang password baru" required />
+                      <button type="button" class="pw-toggle" data-pw-toggle="pw-confirm" aria-label="Tampilkan konfirmasi password">
+                        <span data-icon="eye" data-size="17"></span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="pf-pw-msg" class="mt-4"></div>
+
+                <div class="pf-form-foot">
+                  <button type="submit" class="btn btn-primary" id="btn-save-pw">
+                    <span data-icon="lock" data-size="16"></span> Perbarui Password
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const backBtn = document.getElementById('pf-back-btn');
+      const refreshBtn = document.getElementById('pf-refresh-btn');
+      const logoutBtn = document.getElementById('pf-logout-btn');
+
+      const avatarEl = document.getElementById('pf-avatar');
+      const displayNameEl = document.getElementById('pf-display-name');
+      const displayEmailEl = document.getElementById('pf-display-email');
+      const rolePill = document.getElementById('pf-role-pill');
+      const roleText = document.getElementById('pf-role-text');
+      const statusBadgeEl = document.getElementById('pf-status-badge');
+      const metaIdEl = document.getElementById('pf-meta-id');
+      const rowCreated = document.getElementById('pf-row-created');
+      const metaCreated = document.getElementById('pf-meta-created');
+      const rowLogin = document.getElementById('pf-row-login');
+      const metaLogin = document.getElementById('pf-meta-login');
+
+      const formProfile = document.getElementById('form-profile');
+      const emailInput = document.getElementById('pf-email');
+      const namaPacLabel = document.getElementById('pf-nama-pac-label');
+      const namaPacInput = document.getElementById('pf-nama-pac');
+      const namaPacHint = document.getElementById('pf-nama-pac-hint');
+      const cpNamaInput = document.getElementById('pf-cp-nama');
+      const cpWaInput = document.getElementById('pf-cp-wa');
+      const profileMsg = document.getElementById('pf-profile-msg');
+      const saveProfileBtn = document.getElementById('btn-save-profile');
+
+      const formPw = document.getElementById('form-password');
+      const pwCurrent = document.getElementById('pw-current');
+      const pwNew = document.getElementById('pw-new');
+      const pwConfirm = document.getElementById('pw-confirm');
+      const meterFill = document.getElementById('pw-meter-fill');
+      const meterLabel = document.getElementById('pw-meter-label');
+      const pwMsg = document.getElementById('pf-pw-msg');
+      const savePwBtn = document.getElementById('btn-save-pw');
+
+      // Cegah native submit jika pengguna menekan Enter saat halaman masih boot
+      formProfile.addEventListener('submit', function (e) { e.preventDefault(); });
+      formPw.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'auth',
+        active: 'profil',
+        title: 'Profil & Keamanan Akun',
+        loadPublic: false,
+        verifyAuth: true,
+      });
+      if (!ctx) return;
+
+      let currentUser = ctx.user;
+      const isAdmin = Layout.isAdmin(currentUser);
+      backBtn.href = Layout.defaultDashboardUrl(currentUser);
+
+      function getInitials(name, email) {
+        const src = String(name || email || 'U').replace(/^PAC\s+/i, '').trim();
+        const words = src.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+        }
+        return src.slice(0, 2).toUpperCase() || 'U';
+      }
+
+      function populateProfile(user) {
+        if (!user) return;
+        const admin = Layout.isAdmin(user);
+        const displayName = user.nama_pac || user.nama || user.email || 'Pengguna';
+
+        avatarEl.textContent = getInitials(displayName, user.email);
+        displayNameEl.textContent = displayName;
+        displayEmailEl.textContent = user.email || '-';
+
+        rolePill.classList.toggle('is-admin', admin);
+        roleText.textContent = admin ? 'Admin Kaderisasi PC' : 'Akun PAC';
+        statusBadgeEl.innerHTML = UI.statusBadge(user.status || 'Aktif');
+        metaIdEl.textContent = user.id || '-';
+
+        if (user.created_at) {
+          rowCreated.style.display = 'flex';
+          metaCreated.textContent = UI.formatDateTime(user.created_at);
+        } else {
+          rowCreated.style.display = 'none';
+        }
+
+        if (user.last_login || user.last_login_at) {
+          rowLogin.style.display = 'flex';
+          metaLogin.textContent = UI.formatDateTime(user.last_login || user.last_login_at);
+        } else {
+          rowLogin.style.display = 'none';
+        }
+
+        emailInput.value = user.email || '';
+        namaPacInput.value = user.nama_pac || user.nama || '';
+        if (admin) {
+          namaPacLabel.textContent = 'Nama Tampilan Admin';
+          namaPacInput.removeAttribute('readonly');
+          namaPacHint.textContent = 'Nama yang tampil di sidebar dan catatan verifikasi.';
+        } else {
+          namaPacLabel.textContent = 'Nama PAC / Unit';
+          namaPacInput.setAttribute('readonly', 'readonly');
+          namaPacHint.textContent = 'Hubungi Admin PC apabila penulisan nama PAC perlu diperbaiki.';
+        }
+
+        cpNamaInput.value = user.nama_cp || user.nama_pic || '';
+        cpWaInput.value = user.kontak_wa || user.no_wa || '';
+      }
+
+      function updateStrengthMeter() {
+        const val = pwNew.value || '';
+        if (!val) {
+          meterFill.style.width = '0%';
+          meterFill.style.backgroundColor = '#cbd5e1';
+          meterLabel.style.color = 'var(--text-muted, #64748b)';
+          meterLabel.textContent = 'Minimal 8 karakter';
+          return;
+        }
+
+        let score = 0;
+        if (val.length >= 8) score += 1;
+        if (val.length >= 12 || (/[a-z]/.test(val) && /[A-Z]/.test(val))) score += 1;
+        if (/\d/.test(val)) score += 1;
+        if (/[^A-Za-z0-9]/.test(val)) score += 1;
+
+        if (val.length < 8) {
+          meterFill.style.width = '20%';
+          meterFill.style.backgroundColor = '#ef4444';
+          meterLabel.style.color = '#b91c1c';
+          meterLabel.textContent = 'Terlalu pendek (minimal 8 karakter)';
+        } else if (score <= 2) {
+          meterFill.style.width = '45%';
+          meterFill.style.backgroundColor = '#f59e0b';
+          meterLabel.style.color = '#b45309';
+          meterLabel.textContent = 'Kekuatan: Lemah — tambahkan angka/huruf besar/simbol';
+        } else if (score === 3) {
+          meterFill.style.width = '75%';
+          meterFill.style.backgroundColor = '#0ea5e9';
+          meterLabel.style.color = '#0369a1';
+          meterLabel.textContent = 'Kekuatan: Sedang';
+        } else {
+          meterFill.style.width = '100%';
+          meterFill.style.backgroundColor = '#10b981';
+          meterLabel.style.color = '#065f46';
+          meterLabel.textContent = 'Kekuatan: Kuat';
+        }
+      }
+
+      function resetPwVisibility() {
+        document.querySelectorAll('[data-pw-toggle]').forEach(function (btn) {
+          const target = document.getElementById(btn.dataset.pwToggle);
+          if (target) target.type = 'password';
+          btn.innerHTML = UI.icon('eye', 17);
+        });
+      }
+
+      document.querySelectorAll('[data-pw-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.dataset.pwToggle);
+          if (!target) return;
+          const show = target.type === 'password';
+          target.type = show ? 'text' : 'password';
+          btn.innerHTML = UI.icon(show ? 'eyeOff' : 'eye', 17);
+        });
+      });
+
+      pwNew.addEventListener('input', updateStrengthMeter);
+
+      populateProfile(currentUser);
+
+      // Segarkan profil langsung dari server
+      refreshBtn.addEventListener('click', async function () {
+        UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const data = await API.call('auth.me', {});
+          const fresh = (data && data.user) ? data.user : data;
+          if (fresh && fresh.id) {
+            currentUser = fresh;
+            ctx.setUser(fresh);
+            populateProfile(fresh);
+            UI.toast('Data profil diperbarui.', 'success', 2000);
+          }
+        } catch (err) {
+          UI.toast(err.message, 'error');
+        } finally {
+          UI.setBtnLoading(refreshBtn, false);
+        }
+      });
+
+      // Simpan perubahan profil
+      formProfile.addEventListener('submit', async function () {
+        profileMsg.innerHTML = '';
+
+        const namaPac = (namaPacInput.value || '').trim();
+        const cpNama = (cpNamaInput.value || '').trim();
+        const cpWa = (cpWaInput.value || '').trim();
+
+        if (isAdmin && namaPac.length < 2) {
+          profileMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Nama tampilan minimal 2 karakter.</div>' +
+            '</div>';
+          namaPacInput.focus();
+          return;
+        }
+        if (cpNama && cpNama.length < 2) {
+          profileMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Nama narahubung minimal 2 karakter.</div>' +
+            '</div>';
+          cpNamaInput.focus();
+          return;
+        }
+        if (cpWa && cpWa.replace(/\D/g, '').length < 9) {
+          profileMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Nomor WhatsApp belum valid (minimal 9 digit).</div>' +
+            '</div>';
+          cpWaInput.focus();
+          return;
+        }
+
+        const payload = {
+          nama_cp: cpNama,
+          kontak_wa: cpWa,
+        };
+        if (isAdmin) payload.nama_pac = namaPac;
+
+        UI.setBtnLoading(saveProfileBtn, true, 'Menyimpan...');
+        try {
+          const res = await API.call('auth.updateProfile', payload);
+          const updated = (res && res.user)
+            ? res.user
+            : Object.assign({}, currentUser, payload);
+          currentUser = updated;
+          ctx.setUser(updated);
+          populateProfile(updated);
+
+          profileMsg.innerHTML =
+            '<div class="callout pf-callout-ok">' +
+              UI.icon('checkCircle', 16) +
+              '<div>Informasi kontak berhasil disimpan.</div>' +
+            '</div>';
+          UI.toast('Profil akun berhasil diperbarui.', 'success', 2800);
+        } catch (err) {
+          profileMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>' + UI.esc(err.message) + '</div>' +
+            '</div>';
+        } finally {
+          UI.setBtnLoading(saveProfileBtn, false);
+        }
+      });
+
+      // Simpan password baru
+      formPw.addEventListener('submit', async function () {
+        pwMsg.innerHTML = '';
+
+        const cur = pwCurrent.value || '';
+        const next = pwNew.value || '';
+        const confirm = pwConfirm.value || '';
+
+        if (!cur) {
+          pwMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Password saat ini wajib diisi.</div>' +
+            '</div>';
+          pwCurrent.focus();
+          return;
+        }
+        if (next.length < 8) {
+          pwMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Password baru minimal 8 karakter.</div>' +
+            '</div>';
+          pwNew.focus();
+          return;
+        }
+        if (next === cur) {
+          pwMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Password baru harus berbeda dari password saat ini.</div>' +
+            '</div>';
+          pwNew.focus();
+          return;
+        }
+        if (next !== confirm) {
+          pwMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Konfirmasi password baru tidak cocok.</div>' +
+            '</div>';
+          pwConfirm.focus();
+          return;
+        }
+
+        UI.setBtnLoading(savePwBtn, true, 'Memperbarui...');
+        try {
+          const res = await API.call('auth.changePassword', {
+            current_password: cur,
+            new_password: next,
+          });
+          if (res && res.token) {
+            API.setToken(res.token);
+          }
+
+          formPw.reset();
+          resetPwVisibility();
+          updateStrengthMeter();
+
+          pwMsg.innerHTML =
+            '<div class="callout pf-callout-ok">' +
+              UI.icon('checkCircle', 16) +
+              '<div>Password berhasil diperbarui. Gunakan password baru pada login berikutnya.</div>' +
+            '</div>';
+          UI.toast('Password berhasil diperbarui.', 'success', 3200);
+        } catch (err) {
+          pwMsg.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>' + UI.esc(err.message) + '</div>' +
+            '</div>';
+        } finally {
+          UI.setBtnLoading(savePwBtn, false);
+        }
+      });
+
+      // Keluar sesi
+      logoutBtn.addEventListener('click', async function () {
+        const ok = await UI.confirm({
+          title: 'Keluar dari Akun',
+          message: 'Yakin ingin mengakhiri sesi Anda pada perangkat ini?',
+          confirmText: 'Ya, Keluar',
+        });
+        if (ok) Layout.logout(false, 'index.html');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Pedoman resmi, template surat, dan contoh berkas persiapan MAKESTA & LAKMUD PC IPNU IPPNU Kota Surabaya." />
+  <title>Pedoman &amp; Contoh Berkas — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-shell="public" data-role="public" data-active="pedoman" data-title="Pedoman & Contoh Berkas">
+  <div class="pub-shell">
+    <header id="site-header" class="pub-header"></header>
+
+    <main id="view-mount" class="pub-main" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <h1>Pedoman &amp; Contoh Berkas</h1>
+          <p class="page-head-sub">Dokumen dan folder Google Drive resmi (akses lihat saja) untuk persiapan MAKESTA &amp; LAKMUD.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="pub-pdm-refresh">
+          <span data-icon="refresh" data-size="15"></span> Segarkan
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span data-icon="search" data-size="16"></span>
+          <input type="search" class="input" id="pub-pdm-q" placeholder="Cari judul pedoman, template, atau kategori..." />
+        </div>
+        <select class="select" id="pub-pdm-kat" style="width:auto;min-width:180px;" aria-label="Filter Kategori">
+          <option value="">Semua Kategori</option>
+        </select>
+      </div>
+
+      <div id="pub-pdm-mount"></div>
+    </main>
+
+    <footer id="site-footer" class="pub-footer"></footer>
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const pdmMount = document.getElementById('pub-pdm-mount');
+      const refreshBtn = document.getElementById('pub-pdm-refresh');
+      const qInput = document.getElementById('pub-pdm-q');
+      const katSelect = document.getElementById('pub-pdm-kat');
+
+      pdmMount.innerHTML = UI.skeletonRows(4);
+
+      const filter = { q: '', kategori: '' };
+      let items = [];
+      let hasLoaded = false;
+
+      function syncCategories() {
+        const prev = filter.kategori;
+        const seen = {};
+        const categories = [];
+
+        items.forEach(function (it) {
+          const k = String(it.kategori || 'Umum').trim();
+          if (!seen[k]) {
+            seen[k] = true;
+            categories.push(k);
+          }
+        });
+
+        katSelect.innerHTML =
+          '<option value="">Semua Kategori</option>' +
+          categories.map(function (k) {
+            return '<option value="' + UI.esc(k) + '">' + UI.esc(k) + '</option>';
+          }).join('');
+
+        if (prev && seen[prev]) {
+          katSelect.value = prev;
+        } else {
+          filter.kategori = '';
+          katSelect.value = '';
+        }
+      }
+
+      function drawList() {
+        const q = filter.q.trim().toLowerCase();
+
+        const filtered = items.filter(function (it) {
+          const kat = String(it.kategori || 'Umum').trim();
+          if (filter.kategori && kat !== filter.kategori) return false;
+          if (q) {
+            const hay = ((it.judul || '') + ' ' + kat + ' ' + (it.deskripsi || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          const desc = items.length
+            ? 'Coba ubah kata kunci pencarian atau pilih kategori lain.'
+            : 'Dokumen pedoman akan tampil di sini setelah ditambahkan oleh Admin PC.';
+          pdmMount.innerHTML = UI.emptyState('folder', 'Belum Ada Berkas Pedoman', desc);
+          return;
+        }
+
+        const grouped = {};
+        const order = [];
+        filtered.forEach(function (it) {
+          const kat = String(it.kategori || 'Umum').trim();
+          if (!grouped[kat]) {
+            grouped[kat] = [];
+            order.push(kat);
+          }
+          grouped[kat].push(it);
+        });
+
+        pdmMount.innerHTML = order.map(function (kat) {
+          const list = grouped[kat];
+          return (
+            '<div class="section-title-row"><h3>' + UI.icon('folder', 17) + ' ' + UI.esc(kat) + '</h3></div>' +
+            '<div class="grid-2">' +
+              list.map(function (it) {
+                const tipe = String(it.tipe_ikon || 'folder').toLowerCase();
+                const iconName = tipe === 'pdf' || tipe === 'doc' ? 'file' : 'folder';
+                const iconCls = tipe === 'pdf' ? 'is-pdf' : tipe === 'doc' ? 'is-doc' : 'is-folder';
+                const safeDrive = UI.safeUrl(it.url_drive);
+                const inner =
+                  '<div class="pedoman-icon ' + iconCls + '">' + UI.icon(iconName, 22) + '</div>' +
+                  '<div class="pedoman-info">' +
+                    '<div class="pedoman-title">' + UI.esc(it.judul) + '</div>' +
+                    (it.deskripsi ? '<div class="pedoman-desc">' + UI.esc(it.deskripsi) + '</div>' : '') +
+                    '<div class="pedoman-cta">' +
+                      (safeDrive
+                        ? 'Buka di Google Drive ' + UI.icon('external', 14)
+                        : 'Tautan belum tersedia') +
+                    '</div>' +
+                  '</div>';
+
+                if (safeDrive) {
+                  return (
+                    '<a class="pedoman-card" href="' + UI.esc(safeDrive) + '" target="_blank" rel="noopener noreferrer">' +
+                      inner +
+                    '</a>'
+                  );
+                }
+                return '<div class="pedoman-card" aria-disabled="true">' + inner + '</div>';
+              }).join('') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function handleRefresh() {
+        UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const fresh = await Layout.refreshPublic();
+          items = Array.isArray(fresh && fresh.pedoman) ? fresh.pedoman : [];
+          hasLoaded = true;
+          syncCategories();
+          drawList();
+          UI.toast('Daftar pedoman diperbarui.', 'success', 2000);
+        } catch (err) {
+          UI.toast(err.message, 'error');
+          if (!hasLoaded) {
+            Layout.renderErrorBox(pdmMount, err.message, handleRefresh);
+          }
+        } finally {
+          UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      const ctx = await Layout.init({
+        shell: 'public',
+        role: 'public',
+        active: 'pedoman',
+        title: 'Pedoman & Contoh Berkas',
+        loadPublic: true,
+      });
+      if (!ctx) return;
+
+      if (ctx.publicError && !ctx.publicData) {
+        Layout.renderErrorBox(pdmMount, ctx.publicError.message, handleRefresh);
+      } else {
+        const pub = ctx.publicData || {};
+        items = Array.isArray(pub.pedoman) ? pub.pedoman : [];
+        hasLoaded = true;
+        syncCategories();
+        drawList();
+      }
+
+      refreshBtn.addEventListener('click', handleRefresh);
+
+      qInput.addEventListener('input', function (e) {
+        filter.q = e.target.value;
+        if (hasLoaded) drawList();
+      });
+
+      katSelect.addEventListener('change', function (e) {
+        filter.kategori = e.target.value;
+        if (hasLoaded) drawList();
+      });
+    })();
+  </script>
+</body>
+</html>

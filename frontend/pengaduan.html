@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Kanal pengaduan pengkaderan tertutup dan pelacakan status tiket PC IPNU IPPNU Kota Surabaya." />
+  <title>Pengaduan Pengkaderan — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-shell="public" data-role="public" data-active="pengaduan" data-title="Pengaduan Pengkaderan">
+  <div class="pub-shell">
+    <header id="site-header" class="pub-header"></header>
+
+    <main id="view-mount" class="pub-main" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <h1>Pengaduan Pengkaderan</h1>
+          <p class="page-head-sub">Kanal pelaporan tertutup khusus Admin PC. Simpan Kode Tiket &amp; PIN untuk memantau tindak lanjut.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu Pengaduan">
+        <button type="button" class="tab-btn active" id="tab-btn-submit" data-adu-tab="submit" role="tab" aria-selected="true" aria-controls="pane-submit">
+          <span data-icon="send" data-size="15"></span> Kirim Laporan
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-track" data-adu-tab="track" role="tab" aria-selected="false" aria-controls="pane-track">
+          <span data-icon="search" data-size="15"></span> Cek Status Tiket
+        </button>
+      </div>
+
+      <!-- TAB 1: KIRIM LAPORAN -->
+      <section id="pane-submit" role="tabpanel" aria-labelledby="tab-btn-submit">
+        <div class="card" id="adu-form-card" style="max-width:780px;">
+          <form id="form-aduan" novalidate>
+            <!-- Honeypot anti-bot -->
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="adu-hp">Website</label>
+              <input type="text" id="adu-hp" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <label class="toggle-card mb-4">
+              <div>
+                <div class="font-bold text-sm">Kirim Sebagai Anonim</div>
+                <div class="hint">Identitas dan nomor WhatsApp tidak diwajibkan bila Anda memilih anonim.</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="adu-anonim" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <div class="form-grid">
+              <div class="field" id="adu-nama-wrap" style="display:none;">
+                <label class="label" for="adu-nama">Nama Pelapor <span class="required">*</span></label>
+                <input type="text" class="input" id="adu-nama" maxlength="100" placeholder="Nama lengkap Anda" />
+              </div>
+
+              <div class="field" id="adu-wa-wrap" style="display:none;">
+                <label class="label" for="adu-wa">No. WhatsApp (Opsional)</label>
+                <input type="tel" class="input" id="adu-wa" maxlength="22" placeholder="0812xxxxxxxx" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="adu-kategori">Kategori Pengaduan <span class="required">*</span></label>
+                <select class="select" id="adu-kategori">
+                  <option value="Pelanggaran Prosedur Kaderisasi">Pelanggaran Prosedur Kaderisasi</option>
+                  <option value="Pungutan / Administrasi Tidak Wajar">Pungutan / Administrasi Tidak Wajar</option>
+                  <option value="Kekerasan / Perundungan / Etika">Kekerasan / Perundungan / Etika</option>
+                  <option value="Penyalahgunaan Atribut / Identitas">Penyalahgunaan Atribut / Identitas</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="adu-kegiatan">Kegiatan Terkait <span class="required">*</span></label>
+                <select class="select" id="adu-kegiatan">
+                  <option value="MAKESTA">MAKESTA</option>
+                  <option value="LAKMUD">LAKMUD</option>
+                  <option value="Pra-Kaderisasi / Lainnya">Pra-Kaderisasi / Lainnya</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="adu-lokasi">PAC / Lokasi Kejadian</label>
+                <input type="text" class="input" id="adu-lokasi" maxlength="150" placeholder="Contoh: PAC Tambaksari / Gedung X" />
+              </div>
+
+              <div class="field">
+                <label class="label" for="adu-tgl">Tanggal Kejadian <span class="required">*</span></label>
+                <input type="date" class="input" id="adu-tgl" required />
+              </div>
+
+              <div class="field field-full">
+                <label class="label" for="adu-kronologi">Kronologi Singkat &amp; Jelas <span class="required">*</span></label>
+                <textarea class="textarea" id="adu-kronologi" maxlength="3000" placeholder="Ceritakan waktu, tempat, pihak terkait, serta dampak yang terjadi (minimal 20 karakter)." required></textarea>
+              </div>
+
+              <div class="field field-full">
+                <label class="label" for="adu-bukti">Link Bukti Google Drive (Opsional)</label>
+                <input type="url" class="input" id="adu-bukti" maxlength="500" placeholder="https://drive.google.com/..." />
+                <span class="hint">Jika melampirkan foto/dokumen, pastikan tautan berasal dari Google Drive.</span>
+              </div>
+            </div>
+
+            <div id="adu-err" class="mt-4"></div>
+
+            <div class="mt-5">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-adu-submit">
+                <span data-icon="send" data-size="16"></span> Kirim Pengaduan
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RESI TIKET & PIN (TAMPIL SETELAH BERHASIL KIRIM) -->
+        <div class="receipt-box" id="adu-receipt-card" style="display:none;max-width:640px;">
+          <div class="receipt-icon">
+            <span data-icon="checkCircle" data-size="28"></span>
+          </div>
+          <h2>Laporan Berhasil Diterima</h2>
+          <p class="text-muted mt-2" style="margin-top:8px;">
+            Simpan Kode Tiket dan PIN di bawah ini. PIN hanya ditampilkan <strong>satu kali</strong>.
+          </p>
+
+          <div class="cred-grid">
+            <div class="cred-box">
+              <div class="cred-lbl">Kode Tiket</div>
+              <div class="cred-val" id="rcp-kode">-</div>
+            </div>
+            <div class="cred-box">
+              <div class="cred-lbl">PIN Rahasia</div>
+              <div class="cred-val" id="rcp-pin">-</div>
+            </div>
+          </div>
+
+          <div class="action-row" style="justify-content:center;">
+            <button type="button" class="btn btn-outline" id="btn-copy-adu-cred">
+              <span data-icon="copy" data-size="15"></span> Salin Tiket &amp; PIN
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-go-track-adu">
+              Cek Status Sekarang
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-adu-new">
+              Kirim Laporan Lain
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CEK STATUS TIKET -->
+      <section id="pane-track" role="tabpanel" aria-labelledby="tab-btn-track" style="display:none;">
+        <div class="card" style="max-width:620px;">
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px;">Lacak Status Pengaduan</h3>
+          <p class="text-sm text-muted mb-4">Masukkan Kode Tiket dan PIN 6 digit yang Anda terima saat mengirim laporan.</p>
+
+          <form id="form-track-adu" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="trk-kode">Kode Tiket <span class="required">*</span></label>
+                <input type="text" class="input mono" id="trk-kode" placeholder="ADU-2026-001" required />
+              </div>
+
+              <div class="field">
+                <label class="label" for="trk-pin">PIN 6 Digit <span class="required">*</span></label>
+                <div class="input-pw-wrap">
+                  <input type="password" class="input mono" id="trk-pin" maxlength="10" inputmode="numeric" placeholder="123456" required />
+                  <button type="button" class="pw-toggle" id="trk-pin-toggle" aria-label="Tampilkan PIN">
+                    <span data-icon="eye" data-size="17"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="trk-err" class="mt-3"></div>
+
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary" id="btn-trk-submit">
+                <span data-icon="search" data-size="15"></span> Cek Status
+              </button>
+            </div>
+          </form>
+
+          <div id="trk-result" class="mt-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="pub-footer"></footer>
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const tabBtns = document.querySelectorAll('[data-adu-tab]');
+      const paneSubmit = document.getElementById('pane-submit');
+      const paneTrack = document.getElementById('pane-track');
+
+      const formCard = document.getElementById('adu-form-card');
+      const receiptCard = document.getElementById('adu-receipt-card');
+      const formAduan = document.getElementById('form-aduan');
+      const anonCheck = document.getElementById('adu-anonim');
+      const namaWrap = document.getElementById('adu-nama-wrap');
+      const waWrap = document.getElementById('adu-wa-wrap');
+      const tglInput = document.getElementById('adu-tgl');
+      const aduErr = document.getElementById('adu-err');
+      const submitBtn = document.getElementById('btn-adu-submit');
+
+      const rcpKode = document.getElementById('rcp-kode');
+      const rcpPin = document.getElementById('rcp-pin');
+      const copyBtn = document.getElementById('btn-copy-adu-cred');
+      const goTrackBtn = document.getElementById('btn-go-track-adu');
+      const newBtn = document.getElementById('btn-adu-new');
+
+      const formTrack = document.getElementById('form-track-adu');
+      const trkKode = document.getElementById('trk-kode');
+      const trkPin = document.getElementById('trk-pin');
+      const trkPinToggle = document.getElementById('trk-pin-toggle');
+      const trkErr = document.getElementById('trk-err');
+      const trkBtn = document.getElementById('btn-trk-submit');
+      const trkResult = document.getElementById('trk-result');
+
+      const lastCred = { code: '', pin: '' };
+
+      function syncAnon() {
+        const show = !anonCheck.checked;
+        namaWrap.style.display = show ? 'flex' : 'none';
+        waWrap.style.display = show ? 'flex' : 'none';
+      }
+
+      function switchTab(tab) {
+        const isTrack = tab === 'track';
+        paneSubmit.style.display = isTrack ? 'none' : 'block';
+        paneTrack.style.display = isTrack ? 'block' : 'none';
+        tabBtns.forEach(function (btn) {
+          const active = btn.dataset.aduTab === tab;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (isTrack) {
+          if (lastCred.code && !trkKode.value) trkKode.value = lastCred.code;
+          if (lastCred.pin && !trkPin.value) trkPin.value = lastCred.pin;
+        }
+      }
+
+      // Sinkron awal sebelum async init agar tidak berkedip
+      const initialDate = Layout.todayYmd();
+      tglInput.max = initialDate;
+      tglInput.value = initialDate;
+      syncAnon();
+
+      // Cegah native submit jika user menekan Enter saat init berjalan
+      formAduan.addEventListener('submit', function (e) { e.preventDefault(); });
+      formTrack.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      const ctx = await Layout.init({
+        shell: 'public',
+        role: 'public',
+        active: 'pengaduan',
+        title: 'Pengaduan Pengkaderan',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      // Perbarui batas tanggal jika server_date tersedia di cache
+      const serverToday = Layout.todayYmd();
+      tglInput.max = serverToday;
+      tglInput.value = serverToday;
+
+      // Dukungan tautan langsung ?tab=track&kode=ADU-...
+      const qTab = ctx.getParam('tab').toLowerCase();
+      const qKode = ctx.getParam('kode').trim().toUpperCase();
+      if (qKode) trkKode.value = qKode;
+      if (qTab === 'track') switchTab('track');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.aduTab);
+        });
+      });
+
+      anonCheck.addEventListener('change', syncAnon);
+
+      trkPinToggle.addEventListener('click', function () {
+        const show = trkPin.type === 'password';
+        trkPin.type = show ? 'text' : 'password';
+        trkPinToggle.innerHTML = UI.icon(show ? 'eyeOff' : 'eye', 17);
+        trkPinToggle.setAttribute('aria-label', show ? 'Sembunyikan PIN' : 'Tampilkan PIN');
+      });
+
+      formAduan.addEventListener('submit', async function () {
+        aduErr.innerHTML = '';
+
+        const isAnon = anonCheck.checked;
+        const nama = (document.getElementById('adu-nama').value || '').trim();
+        const wa = (document.getElementById('adu-wa').value || '').trim();
+        const kategori = document.getElementById('adu-kategori').value;
+        const kegiatan = document.getElementById('adu-kegiatan').value;
+        const lokasi = (document.getElementById('adu-lokasi').value || '').trim();
+        const tgl = tglInput.value;
+        const kronologi = (document.getElementById('adu-kronologi').value || '').trim();
+        const bukti = (document.getElementById('adu-bukti').value || '').trim();
+        const hp = (document.getElementById('adu-hp').value || '').trim();
+
+        if (!isAnon && nama.length < 2) {
+          aduErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>Nama pelapor wajib diisi jika tidak memilih Anonim.</div></div>';
+          return;
+        }
+        if (!tgl) {
+          aduErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>Tanggal kejadian wajib diisi.</div></div>';
+          return;
+        }
+        if (kronologi.length < 20) {
+          aduErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>Kronologi minimal 20 karakter.</div></div>';
+          return;
+        }
+        if (bukti && !Layout.isGoogleDriveUrl(bukti)) {
+          aduErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>Tautan bukti harus berasal dari Google Drive (https://drive.google.com/...).</div></div>';
+          return;
+        }
+
+        UI.setBtnLoading(submitBtn, true, 'Mengirim...');
+        try {
+          const res = await API.call(
+            'pengaduan.submit',
+            {
+              is_anonim: isAnon,
+              nama_pelapor: isAnon ? '' : nama,
+              kontak_wa: isAnon ? '' : wa,
+              kategori: kategori,
+              kegiatan_terkait: kegiatan,
+              lokasi_pac: lokasi,
+              tanggal_kejadian: tgl,
+              kronologi: kronologi,
+              url_bukti: bukti,
+              website: hp,
+            },
+            { noAuth: true }
+          );
+
+          lastCred.code = res.kode_tiket || '';
+          lastCred.pin = res.pin || '';
+          rcpKode.textContent = lastCred.code;
+          rcpPin.textContent = lastCred.pin;
+
+          formCard.style.display = 'none';
+          receiptCard.style.display = 'block';
+          UI.toast('Pengaduan tercatat. Simpan Kode Tiket & PIN Anda.', 'success', 4500);
+        } catch (err) {
+          aduErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>' + UI.esc(err.message) + '</div></div>';
+        } finally {
+          UI.setBtnLoading(submitBtn, false);
+        }
+      });
+
+      copyBtn.addEventListener('click', function () {
+        UI.copyText('Kode Tiket: ' + lastCred.code + ' | PIN: ' + lastCred.pin, 'Tiket & PIN');
+      });
+
+      goTrackBtn.addEventListener('click', function () {
+        trkKode.value = lastCred.code;
+        trkPin.value = lastCred.pin;
+        switchTab('track');
+      });
+
+      newBtn.addEventListener('click', function () {
+        formAduan.reset();
+        anonCheck.checked = true;
+        syncAnon();
+        const today = Layout.todayYmd();
+        tglInput.max = today;
+        tglInput.value = today;
+        aduErr.innerHTML = '';
+        receiptCard.style.display = 'none';
+        formCard.style.display = 'block';
+      });
+
+      formTrack.addEventListener('submit', async function () {
+        trkErr.innerHTML = '';
+        trkResult.innerHTML = '';
+
+        const kode = (trkKode.value || '').trim().toUpperCase();
+        const pin = (trkPin.value || '').trim();
+        if (!kode || !pin) {
+          trkErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>Kode Tiket dan PIN wajib diisi.</div></div>';
+          return;
+        }
+
+        UI.setBtnLoading(trkBtn, true, 'Mengecek...');
+        try {
+          const res = await API.call('pengaduan.track', { kode_tiket: kode, pin: pin }, { noAuth: true });
+          const d = res.pengaduan || {};
+          trkResult.innerHTML =
+            '<div class="detail-grid">' +
+              '<div class="detail-kv"><div class="detail-k">Kode Tiket</div><div class="detail-v mono">' + UI.esc(d.kode_tiket) + '</div></div>' +
+              '<div class="detail-kv"><div class="detail-k">Status</div><div class="detail-v">' + UI.statusBadge(d.status) + '</div></div>' +
+              '<div class="detail-kv"><div class="detail-k">Kategori</div><div class="detail-v">' + UI.esc(d.kategori) + '</div></div>' +
+              '<div class="detail-kv"><div class="detail-k">Tanggal Kejadian</div><div class="detail-v">' + UI.esc(UI.formatDate(d.tanggal_kejadian)) + '</div></div>' +
+              '<div class="detail-kv detail-kv-full"><div class="detail-k">Tanggapan Admin PC</div><div class="detail-v" style="font-weight:400;white-space:pre-line;">' + UI.esc(d.catatan_pc || 'Belum ada tanggapan tertulis dari Admin PC.') + '</div></div>' +
+            '</div>';
+        } catch (err) {
+          trkErr.innerHTML = '<div class="callout callout-danger">' + UI.icon('alert', 16) + '<div>' + UI.esc(err.message) + '</div></div>';
+        } finally {
+          UI.setBtnLoading(trkBtn, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

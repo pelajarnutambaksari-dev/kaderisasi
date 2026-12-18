@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Manajemen akun PAC dan Admin Kaderisasi PC IPNU IPPNU Kota Surabaya." />
+  <title>Akun PAC &amp; Admin — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .aus-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .aus-kpi-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .aus-kpi-card:hover {
+      border-color: #10b981;
+      transform: translateY(-1px);
+    }
+    .aus-kpi-card.is-warn {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .aus-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted, #64748b);
+    }
+    .aus-kpi-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text, #0f172a);
+    }
+    .aus-kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-subtle, #94a3b8);
+    }
+
+    .aus-chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .aus-chip-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .chip.active .aus-chip-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .aus-filter-selects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .aus-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    .aus-user-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+    }
+    .aus-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .aus-avatar.is-admin {
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+    }
+    .aus-avatar.is-off {
+      background: #94a3b8;
+    }
+    .aus-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .aus-name {
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .aus-email {
+      font-size: 0.78rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .aus-self-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+    }
+    .aus-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+    .aus-role-pill.is-admin {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .aus-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .aus-status-wrap.is-disabled {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+    .aus-status-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #065f46;
+      white-space: nowrap;
+    }
+    .aus-status-label.is-off {
+      color: var(--text-muted, #64748b);
+    }
+
+    .aus-link-inline {
+      color: #065f46;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .aus-link-inline:hover {
+      text-decoration: underline;
+    }
+
+    /* Tabel desktop */
+    .aus-table-wrap {
+      overflow-x: auto;
+    }
+    .aus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .aus-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted, #64748b);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      white-space: nowrap;
+    }
+    .aus-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      vertical-align: top;
+    }
+    .aus-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .aus-table tbody tr:hover {
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .aus-table tbody tr.is-off-row {
+      opacity: 0.76;
+      background: rgba(148, 163, 184, 0.05);
+    }
+    .aus-actions-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Kartu mobile */
+    .aus-card-list {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .aus-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .aus-card.is-off-card {
+      border-left: 4px solid #94a3b8;
+      opacity: 0.86;
+    }
+    .aus-card.is-admin-card {
+      border-left: 4px solid #f59e0b;
+    }
+    .aus-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.81rem;
+      color: var(--text-muted, #64748b);
+    }
+    .aus-card-meta > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .aus-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border, #e2e8f0);
+    }
+
+    /* Modal */
+    .aus-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+    }
+    .aus-modal-backdrop.is-open {
+      display: flex;
+    }
+    .aus-modal-dialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: calc(100vh - 32px);
+      background: var(--surface, #ffffff);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .aus-modal-dialog.is-sm {
+      max-width: 480px;
+    }
+    .aus-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      flex-shrink: 0;
+    }
+    .aus-modal-head h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text, #0f172a);
+    }
+    .aus-modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+    .aus-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border, #e2e8f0);
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .aus-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--surface, #ffffff);
+      color: var(--text-muted, #64748b);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .aus-icon-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text, #0f172a);
+    }
+
+    /* Generator password & strength meter */
+    .aus-pw-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .aus-pw-row .input-pw-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .pw-meter {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pw-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .pw-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .pw-meter-label {
+      font-size: 0.75rem;
+      color: var(--text-muted, #64748b);
+      font-weight: 600;
+    }
+
+    /* Kartu Kredensial */
+    .aus-cred-card {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .aus-cred-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .aus-cred-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #065f46;
+    }
+    .aus-cred-val-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    .aus-cred-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      word-break: break-all;
+    }
+    .aus-target-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border, #e2e8f0);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .aus-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .aus-desktop-only { display: none; }
+      .aus-card-list { display: flex; }
+    }
+    @media (max-width: 520px) {
+      .aus-modal-backdrop { padding: 8px; }
+      .aus-modal-foot .btn { width: 100%; justify-content: center; }
+      .aus-pw-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="admin_pc" data-active="admin-users" data-title="Akun PAC & Admin">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Akun PAC &amp; Admin PC</h1>
+            <p class="page-head-sub">Tambahkan akun pengurus baru, atur status aktif/nonaktif, dan reset password sementara.</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline btn-sm" id="aus-refresh-btn">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="aus-add-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              Tambah Akun
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Angka (KPI) -->
+        <section class="aus-kpi-grid" aria-label="Ringkasan Akun Portal">
+          <button type="button" class="aus-kpi-card" data-kpi-tab="">
+            <div class="aus-kpi-top">
+              <span>Total Akun</span>
+              <span data-icon="users" data-size="16"></span>
+            </div>
+            <div class="aus-kpi-val" id="kpi-total">-</div>
+            <div class="aus-kpi-sub" id="kpi-total-sub">Semua akun terdaftar</div>
+          </button>
+
+          <button type="button" class="aus-kpi-card" data-kpi-tab="aktif">
+            <div class="aus-kpi-top">
+              <span>Akun Aktif</span>
+              <span data-icon="checkCircle" data-size="16"></span>
+            </div>
+            <div class="aus-kpi-val" id="kpi-active">-</div>
+            <div class="aus-kpi-sub">Dapat masuk ke portal</div>
+          </button>
+
+          <button type="button" class="aus-kpi-card" data-kpi-tab="pac">
+            <div class="aus-kpi-top">
+              <span>Akun PAC</span>
+              <span data-icon="user" data-size="16"></span>
+            </div>
+            <div class="aus-kpi-val" id="kpi-pac">-</div>
+            <div class="aus-kpi-sub" id="kpi-admin-sub">0 admin PC</div>
+          </button>
+
+          <button type="button" class="aus-kpi-card" id="kpi-inactive-card" data-kpi-tab="nonaktif">
+            <div class="aus-kpi-top">
+              <span>Nonaktif</span>
+              <span data-icon="lock" data-size="16"></span>
+            </div>
+            <div class="aus-kpi-val" id="kpi-inactive">-</div>
+            <div class="aus-kpi-sub">Akses login ditangguhkan</div>
+          </button>
+        </section>
+
+        <!-- Pengingat Pergantian Pengurus -->
+        <div class="callout callout-info mb-4">
+          <span data-icon="shield" data-size="17"></span>
+          <div>
+            Saat terjadi pergantian pengurus PAC, gunakan tombol <strong>Reset</strong> untuk menerbitkan password sementara baru dan bagikan hanya kepada narahubung resmi.
+          </div>
+        </div>
+
+        <!-- Chip Filter Cepat -->
+        <div class="aus-chip-bar" role="group" aria-label="Filter Cepat Akun">
+          <button type="button" class="chip active" data-aus-tab="">Semua <span class="aus-chip-count" id="cnt-all">0</span></button>
+          <button type="button" class="chip" data-aus-tab="aktif">Aktif <span class="aus-chip-count" id="cnt-aktif">0</span></button>
+          <button type="button" class="chip" data-aus-tab="nonaktif">Nonaktif <span class="aus-chip-count" id="cnt-nonaktif">0</span></button>
+          <button type="button" class="chip" data-aus-tab="pac">Akun PAC <span class="aus-chip-count" id="cnt-pac">0</span></button>
+          <button type="button" class="chip" data-aus-tab="admin_pc">Admin PC <span class="aus-chip-count" id="cnt-admin">0</span></button>
+        </div>
+
+        <!-- Pencarian & Filter Dropdown -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span data-icon="search" data-size="16"></span>
+            <input type="search" class="input" id="aus-q" placeholder="Cari nama PAC, email, narahubung, No. WA, atau ID akun..." />
+          </div>
+          <div class="aus-filter-selects">
+            <select class="select" id="aus-role" style="width:auto;min-width:150px;" aria-label="Filter Role">
+              <option value="">Semua Role</option>
+              <option value="pac">Akun PAC</option>
+              <option value="admin_pc">Admin PC</option>
+            </select>
+            <select class="select" id="aus-status" style="width:auto;min-width:145px;" aria-label="Filter Status">
+              <option value="">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+            <select class="select" id="aus-sort" style="width:auto;min-width:170px;" aria-label="Urutkan Akun">
+              <option value="name_asc">Nama A–Z</option>
+              <option value="created_desc">Terbaru Dibuat</option>
+              <option value="login_desc">Login Terakhir</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aus-meta-row" id="aus-result-meta" style="display:none;">
+          <span id="aus-result-text"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="aus-reset-btn" style="display:none;">
+            <span data-icon="x" data-size="14"></span> Reset Filter
+          </button>
+        </div>
+
+        <div id="aus-mount"></div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <!-- Modal Tambah / Edit Akun -->
+  <div class="aus-modal-backdrop" id="aus-user-modal" role="dialog" aria-modal="true" aria-labelledby="aus-user-modal-title" aria-hidden="true">
+    <div class="aus-modal-dialog">
+      <div class="aus-modal-head">
+        <h2 id="aus-user-modal-title">Tambah Akun Baru</h2>
+        <button type="button" class="aus-icon-btn" id="aus-user-modal-close" aria-label="Tutup dialog">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <form id="aus-user-form" style="display:flex;flex-direction:column;min-height:0;flex:1 1 auto;" novalidate>
+        <div class="aus-modal-body">
+          <div id="aus-self-warn" class="mb-4" style="display:none;"></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="label" for="f-role">Role Akun <span class="required">*</span></label>
+              <select class="select" id="f-role" required>
+                <option value="pac">Akun PAC</option>
+                <option value="admin_pc">Admin Kaderisasi PC</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="label" for="f-status">Status Akun <span class="required">*</span></label>
+              <select class="select" id="f-status" required>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label class="label" for="f-nama" id="f-nama-label">Nama PAC / Unit <span class="required">*</span></label>
+              <input type="text" class="input" id="f-nama" maxlength="120" placeholder="Contoh: PAC Tambaksari" required />
+            </div>
+
+            <div class="field field-full">
+              <label class="label" for="f-email">Email Login <span class="required">*</span></label>
+              <input type="email" class="input" id="f-email" maxlength="160" autocomplete="off" placeholder="Contoh: pactambaksari@gmail.com" required />
+              <span class="hint">Digunakan sebagai username untuk masuk ke portal.</span>
+            </div>
+
+            <div class="field">
+              <label class="label" for="f-cp-nama">Nama Narahubung (CP / PIC)</label>
+              <input type="text" class="input" id="f-cp-nama" maxlength="100" placeholder="Nama sekretaris / ketua" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="f-cp-wa">No. WhatsApp Aktif</label>
+              <input type="tel" class="input" id="f-cp-wa" maxlength="22" placeholder="0812xxxxxxxx" />
+            </div>
+
+            <!-- Password Awal (khusus mode tambah) -->
+            <div class="field field-full" id="f-pw-section">
+              <label class="label" for="f-pw">Password Sementara Awal <span class="required">*</span></label>
+              <div class="aus-pw-row">
+                <div class="input-pw-wrap">
+                  <input type="text" class="input mono" id="f-pw" minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" required />
+                  <button type="button" class="pw-toggle" id="f-pw-toggle" aria-label="Sembunyikan password sementara">
+                    <span data-icon="eyeOff" data-size="17"></span>
+                  </button>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="f-pw-gen" style="white-space:nowrap;">
+                  <span data-icon="refresh" data-size="14"></span> Buat Acak
+                </button>
+              </div>
+              <div class="pw-meter" aria-live="polite">
+                <div class="pw-meter-track">
+                  <div class="pw-meter-fill" id="f-pw-meter-fill"></div>
+                </div>
+                <div class="pw-meter-label" id="f-pw-meter-label">Minimal 8 karakter</div>
+              </div>
+              <span class="hint">Sampaikan kepada pengurus untuk segera diganti lewat menu Profil setelah login pertama.</span>
+            </div>
+
+            <!-- Catatan mode edit -->
+            <div class="field field-full" id="f-edit-pw-note" style="display:none;">
+              <div class="callout callout-info">
+                <span data-icon="lock" data-size="16"></span>
+                <div>Untuk mengubah password akun ini, tutup form edit lalu klik tombol <strong>Reset</strong> pada baris akun.</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="aus-user-form-err" class="mt-4"></div>
+        </div>
+
+        <div class="aus-modal-foot">
+          <button type="button" class="btn btn-outline" id="aus-user-modal-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary" id="aus-user-modal-save">
+            <span data-icon="check" data-size="16"></span> Simpan Akun
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Reset Password Sementara -->
+  <div class="aus-modal-backdrop" id="aus-reset-modal" role="dialog" aria-modal="true" aria-labelledby="aus-reset-modal-title" aria-hidden="true">
+    <div class="aus-modal-dialog is-sm">
+      <div class="aus-modal-head">
+        <h2 id="aus-reset-modal-title">Reset Password Sementara</h2>
+        <button type="button" class="aus-icon-btn" id="aus-reset-modal-close" aria-label="Tutup dialog">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <form id="aus-reset-form" style="display:flex;flex-direction:column;min-height:0;flex:1 1 auto;" novalidate>
+        <div class="aus-modal-body">
+          <div class="aus-target-box">
+            <div class="text-xs text-muted font-bold" style="text-transform:uppercase;letter-spacing:0.03em;">Akun Tujuan</div>
+            <div class="font-bold mt-1" id="r-target-name">-</div>
+            <div class="text-xs text-muted mono" id="r-target-email">-</div>
+          </div>
+
+          <div class="field mb-3">
+            <label class="label" for="r-pw">Password Sementara Baru <span class="required">*</span></label>
+            <div class="aus-pw-row">
+              <div class="input-pw-wrap">
+                <input type="text" class="input mono" id="r-pw" minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" required />
+                <button type="button" class="pw-toggle" id="r-pw-toggle" aria-label="Sembunyikan password sementara">
+                  <span data-icon="eyeOff" data-size="17"></span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="r-pw-gen" style="white-space:nowrap;">
+                <span data-icon="refresh" data-size="14"></span> Acak
+              </button>
+            </div>
+            <div class="pw-meter" aria-live="polite">
+              <div class="pw-meter-track">
+                <div class="pw-meter-fill" id="r-pw-meter-fill"></div>
+              </div>
+              <div class="pw-meter-label" id="r-pw-meter-label">Minimal 8 karakter</div>
+            </div>
+          </div>
+
+          <div class="callout callout-warning">
+            <span data-icon="alert" data-size="17"></span>
+            <div>Password lama akan langsung tidak berlaku setelah reset disimpan. Pastikan Anda menyalin password baru pada layar berikutnya.</div>
+          </div>
+
+          <div id="aus-reset-err" class="mt-4"></div>
+        </div>
+
+        <div class="aus-modal-foot">
+          <button type="button" class="btn btn-outline" id="aus-reset-cancel">Batal</button>
+          <button type="submit" class="btn btn-primary" id="aus-reset-save">
+            <span data-icon="lock" data-size="16"></span> Terapkan Reset Password
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Kartu Kredensial (Tampil Setelah Buat Akun / Reset Password) -->
+  <div class="aus-modal-backdrop" id="aus-cred-modal" role="dialog" aria-modal="true" aria-labelledby="aus-cred-title" aria-hidden="true">
+    <div class="aus-modal-dialog is-sm">
+      <div class="aus-modal-head">
+        <h2 id="aus-cred-title">Kredensial Akun Siap Dibagikan</h2>
+        <button type="button" class="aus-icon-btn" id="aus-cred-modal-close" aria-label="Tutup dialog">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <div class="aus-modal-body">
+        <p class="text-sm text-muted mb-4" id="aus-cred-desc" style="margin-top:0;">
+          Salin dan kirimkan detail login ini kepada pengurus resmi. Password sementara tidak ditampilkan ulang setelah dialog ini ditutup.
+        </p>
+
+        <div class="aus-cred-card">
+          <div class="aus-cred-row">
+            <span class="aus-cred-lbl">Nama Akun / PAC</span>
+            <div class="aus-cred-val-wrap">
+              <span class="aus-cred-val" id="cred-nama">-</span>
+            </div>
+          </div>
+
+          <div class="aus-cred-row">
+            <span class="aus-cred-lbl">Email Login</span>
+            <div class="aus-cred-val-wrap">
+              <span class="aus-cred-val mono" id="cred-email">-</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="cred-copy-email" style="padding:4px 8px;">
+                <span data-icon="copy" data-size="14"></span> Salin
+              </button>
+            </div>
+          </div>
+
+          <div class="aus-cred-row">
+            <span class="aus-cred-lbl">Password Sementara</span>
+            <div class="aus-cred-val-wrap">
+              <span class="aus-cred-val mono" id="cred-pw">-</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="cred-copy-pw" style="padding:4px 8px;">
+                <span data-icon="copy" data-size="14"></span> Salin
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row mt-4" style="justify-content:stretch;">
+          <button type="button" class="btn btn-outline btn-sm" id="cred-copy-all" style="flex:1 1 auto;justify-content:center;">
+            <span data-icon="copy" data-size="14"></span> Salin Semua Format Pesan
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="cred-wa-btn" style="display:none;flex:1 1 auto;justify-content:center;">
+            <span data-icon="message" data-size="14"></span> Kirim via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="aus-modal-foot">
+        <button type="button" class="btn btn-primary" id="aus-cred-done">Selesai &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const mount = document.getElementById('aus-mount');
+      const refreshBtn = document.getElementById('aus-refresh-btn');
+      const addBtn = document.getElementById('aus-add-btn');
+      const kpiCards = document.querySelectorAll('[data-kpi-tab]');
+      const inactiveCard = document.getElementById('kpi-inactive-card');
+      const tabBtns = document.querySelectorAll('[data-aus-tab]');
+      const qInput = document.getElementById('aus-q');
+      const roleSelect = document.getElementById('aus-role');
+      const statusSelect = document.getElementById('aus-status');
+      const sortSelect = document.getElementById('aus-sort');
+      const resultMeta = document.getElementById('aus-result-meta');
+      const resultText = document.getElementById('aus-result-text');
+      const resetBtn = document.getElementById('aus-reset-btn');
+
+      // User Modal
+      const userModal = document.getElementById('aus-user-modal');
+      const userModalTitle = document.getElementById('aus-user-modal-title');
+      const userModalClose = document.getElementById('aus-user-modal-close');
+      const userModalCancel = document.getElementById('aus-user-modal-cancel');
+      const userModalSave = document.getElementById('aus-user-modal-save');
+      const userForm = document.getElementById('aus-user-form');
+      const selfWarn = document.getElementById('aus-self-warn');
+      const userFormErr = document.getElementById('aus-user-form-err');
+
+      const fRole = document.getElementById('f-role');
+      const fStatus = document.getElementById('f-status');
+      const fNamaLabel = document.getElementById('f-nama-label');
+      const fNama = document.getElementById('f-nama');
+      const fEmail = document.getElementById('f-email');
+      const fCpNama = document.getElementById('f-cp-nama');
+      const fCpWa = document.getElementById('f-cp-wa');
+      const fPwSection = document.getElementById('f-pw-section');
+      const fPw = document.getElementById('f-pw');
+      const fPwToggle = document.getElementById('f-pw-toggle');
+      const fPwGen = document.getElementById('f-pw-gen');
+      const fPwMeterFill = document.getElementById('f-pw-meter-fill');
+      const fPwMeterLabel = document.getElementById('f-pw-meter-label');
+      const fEditPwNote = document.getElementById('f-edit-pw-note');
+
+      // Reset Modal
+      const resetModal = document.getElementById('aus-reset-modal');
+      const resetModalClose = document.getElementById('aus-reset-modal-close');
+      const resetCancel = document.getElementById('aus-reset-cancel');
+      const resetSave = document.getElementById('aus-reset-save');
+      const resetForm = document.getElementById('aus-reset-form');
+      const rTargetName = document.getElementById('r-target-name');
+      const rTargetEmail = document.getElementById('r-target-email');
+      const rPw = document.getElementById('r-pw');
+      const rPwToggle = document.getElementById('r-pw-toggle');
+      const rPwGen = document.getElementById('r-pw-gen');
+      const rPwMeterFill = document.getElementById('r-pw-meter-fill');
+      const rPwMeterLabel = document.getElementById('r-pw-meter-label');
+      const resetErr = document.getElementById('aus-reset-err');
+
+      // Credential Modal
+      const credModal = document.getElementById('aus-cred-modal');
+      const credClose = document.getElementById('aus-cred-modal-close');
+      const credDone = document.getElementById('aus-cred-done');
+      const credTitle = document.getElementById('aus-cred-title');
+      const credDesc = document.getElementById('aus-cred-desc');
+      const credNama = document.getElementById('cred-nama');
+      const credEmail = document.getElementById('cred-email');
+      const credPw = document.getElementById('cred-pw');
+      const credCopyEmail = document.getElementById('cred-copy-email');
+      const credCopyPw = document.getElementById('cred-copy-pw');
+      const credCopyAll = document.getElementById('cred-copy-all');
+      const credWaBtn = document.getElementById('cred-wa-btn');
+
+      userForm.addEventListener('submit', function (e) { e.preventDefault(); });
+      resetForm.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      mount.innerHTML = UI.skeletonRows(6);
+
+      const filter = {
+        tab: '',
+        q: '',
+        role: '',
+        status: '',
+        sort: 'name_asc',
+      };
+
+      let allUsers = [];
+      let hasLoaded = false;
+      let editingId = '';
+      let resetTarget = null;
+      let savingUser = false;
+      let savingReset = false;
+      let latestCred = null;
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'admin_pc',
+        active: 'admin-users',
+        title: 'Akun PAC & Admin',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      const initQ = String(ctx.getParam('q') || '').trim();
+      if (initQ) {
+        filter.q = initQ;
+        qInput.value = initQ;
+      }
+
+      function extractList(res) {
+        if (Array.isArray(res)) return res;
+        if (res && Array.isArray(res.users)) return res.users;
+        if (res && Array.isArray(res.items)) return res.items;
+        return [];
+      }
+
+      function getUserId(u) {
+        return String(u.id || u.user_id || '').trim();
+      }
+
+      function getRole(u) {
+        const raw = String(u.role || 'pac').trim().toLowerCase();
+        if (raw === 'admin_pc' || raw === 'admin' || raw === 'superadmin') return 'admin_pc';
+        return 'pac';
+      }
+
+      function isActive(u) {
+        if (typeof u.is_active === 'boolean') return u.is_active;
+        if (typeof u.aktif === 'boolean') return u.aktif;
+        if (u.is_active !== undefined && u.is_active !== null && u.is_active !== '') {
+          return String(u.is_active).toLowerCase() !== 'false' && String(u.is_active) !== '0';
+        }
+        const st = String(u.status || 'Aktif').trim().toLowerCase();
+        if (st === 'nonaktif' || st === 'tidak aktif' || st === 'inactive' || st === 'disabled' || st === 'suspend') {
+          return false;
+        }
+        return true;
+      }
+
+      function isSelf(u) {
+        if (!ctx.user) return false;
+        const myId = getUserId(ctx.user);
+        const targetId = getUserId(u);
+        if (myId && targetId && myId === targetId) return true;
+        const myEmail = String(ctx.user.email || '').trim().toLowerCase();
+        const targetEmail = String(u.email || '').trim().toLowerCase();
+        return Boolean(myEmail && targetEmail && myEmail === targetEmail);
+      }
+
+      function getNama(u) {
+        return String(u.nama_pac || u.nama || u.email || 'Pengguna').trim();
+      }
+
+      function getInitials(name, email) {
+        const src = String(name || email || 'U').replace(/^PAC\s+/i, '').trim();
+        const words = src.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+        return src.slice(0, 2).toUpperCase() || 'U';
+      }
+
+      function safeWaUrl(phone, text) {
+        let digits = String(phone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('0') === 0) digits = '62' + digits.slice(1);
+        if (digits.length < 9) return '';
+        return 'https://wa.me/' + digits + (text ? '?text=' + encodeURIComponent(text) : '');
+      }
+
+      function generateTempPassword() {
+        const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        const lower = 'abcdefghjkmnpqrstuvwxyz';
+        const digits = '23456789';
+        const sym = '!@#$%*';
+        const all = upper + lower + digits + sym;
+
+        function randIndex(max) {
+          if (window.crypto && window.crypto.getRandomValues) {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            return buf[0] % max;
+          }
+          return Math.floor(Math.random() * max);
+        }
+
+        const chars = [
+          upper.charAt(randIndex(upper.length)),
+          lower.charAt(randIndex(lower.length)),
+          digits.charAt(randIndex(digits.length)),
+          sym.charAt(randIndex(sym.length)),
+        ];
+        while (chars.length < 12) {
+          chars.push(all.charAt(randIndex(all.length)));
+        }
+        // Acak urutan karakter (Fisher-Yates)
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = randIndex(i + 1);
+          const tmp = chars[i];
+          chars[i] = chars[j];
+          chars[j] = tmp;
+        }
+        return chars.join('');
+      }
+
+      function updateStrengthMeter(inputEl, fillEl, labelEl) {
+        const val = inputEl.value || '';
+        if (!val) {
+          fillEl.style.width = '0%';
+          fillEl.style.backgroundColor = '#cbd5e1';
+          labelEl.style.color = 'var(--text-muted, #64748b)';
+          labelEl.textContent = 'Minimal 8 karakter';
+          return;
+        }
+        let score = 0;
+        if (val.length >= 8) score += 1;
+        if (val.length >= 12 || (/[a-z]/.test(val) && /[A-Z]/.test(val))) score += 1;
+        if (/\d/.test(val)) score += 1;
+        if (/[^A-Za-z0-9]/.test(val)) score += 1;
+
+        if (val.length < 8) {
+          fillEl.style.width = '20%';
+          fillEl.style.backgroundColor = '#ef4444';
+          labelEl.style.color = '#b91c1c';
+          labelEl.textContent = 'Terlalu pendek (minimal 8 karakter)';
+        } else if (score <= 2) {
+          fillEl.style.width = '45%';
+          fillEl.style.backgroundColor = '#f59e0b';
+          labelEl.style.color = '#b45309';
+          labelEl.textContent = 'Kekuatan: Lemah — tambahkan angka/huruf besar/simbol';
+        } else if (score === 3) {
+          fillEl.style.width = '75%';
+          fillEl.style.backgroundColor = '#0ea5e9';
+          labelEl.style.color = '#0369a1';
+          labelEl.textContent = 'Kekuatan: Sedang';
+        } else {
+          fillEl.style.width = '100%';
+          fillEl.style.backgroundColor = '#10b981';
+          labelEl.style.color = '#065f46';
+          labelEl.textContent = 'Kekuatan: Kuat';
+        }
+      }
+
+      function bindPwToggle(btnEl, inputEl) {
+        btnEl.addEventListener('click', function () {
+          const show = inputEl.type === 'password';
+          inputEl.type = show ? 'text' : 'password';
+          btnEl.innerHTML = UI.icon(show ? 'eyeOff' : 'eye', 17);
+          btnEl.setAttribute('aria-label', show ? 'Sembunyikan password sementara' : 'Tampilkan password sementara');
+        });
+      }
+
+      bindPwToggle(fPwToggle, fPw);
+      bindPwToggle(rPwToggle, rPw);
+
+      fPw.addEventListener('input', function () {
+        updateStrengthMeter(fPw, fPwMeterFill, fPwMeterLabel);
+      });
+      rPw.addEventListener('input', function () {
+        updateStrengthMeter(rPw, rPwMeterFill, rPwMeterLabel);
+      });
+
+      fPwGen.addEventListener('click', function () {
+        fPw.value = generateTempPassword();
+        fPw.type = 'text';
+        fPwToggle.innerHTML = UI.icon('eyeOff', 17);
+        updateStrengthMeter(fPw, fPwMeterFill, fPwMeterLabel);
+      });
+      rPwGen.addEventListener('click', function () {
+        rPw.value = generateTempPassword();
+        rPw.type = 'text';
+        rPwToggle.innerHTML = UI.icon('eyeOff', 17);
+        updateStrengthMeter(rPw, rPwMeterFill, rPwMeterLabel);
+      });
+
+      fRole.addEventListener('change', function () {
+        const isAdm = fRole.value === 'admin_pc';
+        fNamaLabel.innerHTML = (isAdm ? 'Nama Tampilan Admin' : 'Nama PAC / Unit') + ' <span class="required">*</span>';
+        fNama.placeholder = isAdm ? 'Contoh: Bidang Kaderisasi PC' : 'Contoh: PAC Tambaksari';
+      });
+
+      function updateCounts() {
+        let active = 0;
+        let inactive = 0;
+        let pacCount = 0;
+        let adminCount = 0;
+
+        allUsers.forEach(function (u) {
+          if (isActive(u)) active += 1;
+          else inactive += 1;
+          if (getRole(u) === 'admin_pc') adminCount += 1;
+          else pacCount += 1;
+        });
+
+        document.getElementById('kpi-total').textContent = String(allUsers.length);
+        document.getElementById('kpi-total-sub').textContent = pacCount + ' PAC • ' + adminCount + ' Admin PC';
+        document.getElementById('kpi-active').textContent = String(active);
+        document.getElementById('kpi-pac').textContent = String(pacCount);
+        document.getElementById('kpi-admin-sub').textContent = adminCount + ' akun Admin PC';
+        document.getElementById('kpi-inactive').textContent = String(inactive);
+        inactiveCard.classList.toggle('is-warn', inactive > 0);
+
+        document.getElementById('cnt-all').textContent = String(allUsers.length);
+        document.getElementById('cnt-aktif').textContent = String(active);
+        document.getElementById('cnt-nonaktif').textContent = String(inactive);
+        document.getElementById('cnt-pac').textContent = String(pacCount);
+        document.getElementById('cnt-admin').textContent = String(adminCount);
+      }
+
+      function syncTabChips() {
+        tabBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.ausTab === filter.tab);
+        });
+      }
+
+      function sortList(list) {
+        const copy = list.slice();
+        copy.sort(function (a, b) {
+          if (filter.sort === 'created_desc') {
+            const ta = new Date(a.created_at || 0).getTime() || 0;
+            const tb = new Date(b.created_at || 0).getTime() || 0;
+            return tb - ta;
+          }
+          if (filter.sort === 'login_desc') {
+            const ta = new Date(a.last_login || a.last_login_at || 0).getTime() || 0;
+            const tb = new Date(b.last_login || b.last_login_at || 0).getTime() || 0;
+            return tb - ta;
+          }
+          // Akun sendiri & admin muncul terurut rapi berdasarkan nama
+          return getNama(a).localeCompare(getNama(b), 'id');
+        });
+        return copy;
+      }
+
+      function hasActiveFilter() {
+        return Boolean(filter.tab || filter.role || filter.status || filter.q.trim());
+      }
+
+      function findUserById(id) {
+        return allUsers.find(function (u) { return getUserId(u) === String(id); }) || null;
+      }
+
+      function drawList() {
+        if (!hasLoaded) return;
+
+        const q = filter.q.trim().toLowerCase();
+        const filtered = sortList(
+          allUsers.filter(function (u) {
+            const role = getRole(u);
+            const active = isActive(u);
+
+            if (filter.tab === 'aktif' && !active) return false;
+            if (filter.tab === 'nonaktif' && active) return false;
+            if (filter.tab === 'pac' && role !== 'pac') return false;
+            if (filter.tab === 'admin_pc' && role !== 'admin_pc') return false;
+
+            if (filter.role && role !== filter.role) return false;
+            if (filter.status === 'aktif' && !active) return false;
+            if (filter.status === 'nonaktif' && active) return false;
+
+            if (q) {
+              const hay = [
+                getUserId(u),
+                getNama(u),
+                u.email,
+                u.nama_cp,
+                u.nama_pic,
+                u.kontak_wa,
+                u.no_wa,
+                role === 'admin_pc' ? 'admin pc' : 'pac',
+              ].join(' ').toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          })
+        );
+
+        resultMeta.style.display = 'flex';
+        resultText.textContent = allUsers.length
+          ? 'Menampilkan ' + filtered.length + ' dari ' + allUsers.length + ' akun'
+          : 'Belum ada akun terdaftar';
+        resetBtn.style.display = hasActiveFilter() ? 'inline-flex' : 'none';
+
+        if (!allUsers.length) {
+          mount.innerHTML = UI.emptyState(
+            'users',
+            'Belum Ada Akun Terdaftar',
+            'Tambahkan akun PAC atau Admin PC pertama agar pengurus dapat mulai masuk ke portal.',
+            '<button type="button" class="btn btn-primary btn-sm" id="aus-empty-add">Tambah Akun Pertama</button>'
+          );
+          const emptyAdd = document.getElementById('aus-empty-add');
+          if (emptyAdd) emptyAdd.addEventListener('click', function () { openUserModal(null); });
+          return;
+        }
+
+        if (!filtered.length) {
+          mount.innerHTML = UI.emptyState(
+            'search',
+            'Tidak Ada Akun yang Cocok',
+            'Coba ubah tab filter, role, status, atau kata kunci pencarian.',
+            '<button type="button" class="btn btn-outline btn-sm" id="aus-empty-reset">' + UI.icon('x', 14) + ' Reset Filter</button>'
+          );
+          const emptyReset = document.getElementById('aus-empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        const tableRows = filtered.map(function (u) {
+          const id = getUserId(u);
+          const nama = getNama(u);
+          const email = String(u.email || '-').trim();
+          const role = getRole(u);
+          const active = isActive(u);
+          const self = isSelf(u);
+          const cpNama = String(u.nama_cp || u.nama_pic || '').trim();
+          const cpWa = String(u.kontak_wa || u.no_wa || '').trim();
+          const waUrl = safeWaUrl(cpWa);
+          const lastLogin = u.last_login || u.last_login_at ? UI.formatDateTime(u.last_login || u.last_login_at) : 'Belum pernah';
+          const avatarCls = !active ? 'is-off' : (role === 'admin_pc' ? 'is-admin' : '');
+
+          return (
+            '<tr class="' + (!active ? 'is-off-row' : '') + '">' +
+              '<td>' +
+                '<div class="aus-user-cell">' +
+                  '<div class="aus-avatar ' + avatarCls + '" aria-hidden="true">' + UI.esc(getInitials(nama, email)) + '</div>' +
+                  '<div style="min-width:0;">' +
+                    '<div class="aus-name-line">' +
+                      '<span class="aus-name">' + UI.esc(nama) + '</span>' +
+                      (self ? '<span class="aus-self-pill">Akun Anda</span>' : '') +
+                    '</div>' +
+                    '<div class="aus-email mono">' + UI.esc(email) + '</div>' +
+                    (id ? '<div class="text-xs text-subtle mono mt-1">ID: ' + UI.esc(id) + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="aus-role-pill' + (role === 'admin_pc' ? ' is-admin' : '') + '">' +
+                  UI.icon(role === 'admin_pc' ? 'shield' : 'user', 12) + ' ' +
+                  (role === 'admin_pc' ? 'Admin PC' : 'Akun PAC') +
+                '</span>' +
+              '</td>' +
+              '<td>' +
+                '<div class="text-sm font-bold">' + UI.esc(cpNama || '-') + '</div>' +
+                (cpWa
+                  ? '<div class="text-xs mt-1">' +
+                      (waUrl
+                        ? '<a class="aus-link-inline" href="' + UI.esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + UI.icon('message', 13) + ' ' + UI.esc(cpWa) + '</a>'
+                        : UI.esc(cpWa)) +
+                    '</div>'
+                  : '<div class="text-xs text-subtle mt-1">Belum ada WA</div>') +
+              '</td>' +
+              '<td>' +
+                '<label class="aus-status-wrap' + (self ? ' is-disabled' : '') + '" title="' + (self ? 'Tidak dapat menonaktifkan akun yang sedang dipakai' : 'Ubah status aktif/nonaktif akun') + '">' +
+                  '<span class="switch">' +
+                    '<input type="checkbox" data-toggle-id="' + UI.esc(id) + '"' + (active ? ' checked' : '') + (self ? ' disabled' : '') + ' />' +
+                    '<span class="switch-track"></span>' +
+                  '</span>' +
+                  '<span class="aus-status-label' + (active ? '' : ' is-off') + '">' + (active ? 'Aktif' : 'Nonaktif') + '</span>' +
+                '</label>' +
+                '<div class="text-xs text-subtle mt-2" style="white-space:nowrap;">Login: ' + UI.esc(lastLogin) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="aus-actions-cell">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-reset-id="' + UI.esc(id) + '">' + UI.icon('lock', 14) + ' Reset</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-edit-id="' + UI.esc(id) + '">' + UI.icon('edit', 14) + ' Edit</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        const mobileCards = filtered.map(function (u) {
+          const id = getUserId(u);
+          const nama = getNama(u);
+          const email = String(u.email || '-').trim();
+          const role = getRole(u);
+          const active = isActive(u);
+          const self = isSelf(u);
+          const cpNama = String(u.nama_cp || u.nama_pic || '').trim();
+          const cpWa = String(u.kontak_wa || u.no_wa || '').trim();
+          const waUrl = safeWaUrl(cpWa);
+          const lastLogin = u.last_login || u.last_login_at ? UI.formatDateTime(u.last_login || u.last_login_at) : 'Belum pernah';
+          const avatarCls = !active ? 'is-off' : (role === 'admin_pc' ? 'is-admin' : '');
+          const cardCls = !active ? 'is-off-card' : (role === 'admin_pc' ? 'is-admin-card' : '');
+
+          return (
+            '<article class="aus-card ' + cardCls + '">' +
+              '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                '<div class="aus-user-cell" style="flex:1 1 200px;">' +
+                  '<div class="aus-avatar ' + avatarCls + '" aria-hidden="true">' + UI.esc(getInitials(nama, email)) + '</div>' +
+                  '<div style="min-width:0;">' +
+                    '<div class="aus-name-line">' +
+                      '<span class="aus-name">' + UI.esc(nama) + '</span>' +
+                      (self ? '<span class="aus-self-pill">Akun Anda</span>' : '') +
+                    '</div>' +
+                    '<div class="aus-email mono">' + UI.esc(email) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="aus-role-pill' + (role === 'admin_pc' ? ' is-admin' : '') + '">' +
+                  UI.icon(role === 'admin_pc' ? 'shield' : 'user', 12) + ' ' +
+                  (role === 'admin_pc' ? 'Admin PC' : 'PAC') +
+                '</span>' +
+              '</div>' +
+              '<div class="aus-card-meta">' +
+                '<span>' + UI.icon('user', 13) + ' CP: ' + UI.esc(cpNama || '-') + '</span>' +
+                (cpWa
+                  ? '<span>' + UI.icon('message', 13) + ' ' +
+                      (waUrl
+                        ? '<a class="aus-link-inline" href="' + UI.esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + UI.esc(cpWa) + '</a>'
+                        : UI.esc(cpWa)) +
+                    '</span>'
+                  : '') +
+                '<span>' + UI.icon('history', 13) + ' Login terakhir: ' + UI.esc(lastLogin) + '</span>' +
+              '</div>' +
+              '<div class="aus-card-foot">' +
+                '<label class="aus-status-wrap' + (self ? ' is-disabled' : '') + '">' +
+                  '<span class="switch">' +
+                    '<input type="checkbox" data-toggle-id="' + UI.esc(id) + '"' + (active ? ' checked' : '') + (self ? ' disabled' : '') + ' />' +
+                    '<span class="switch-track"></span>' +
+                  '</span>' +
+                  '<span class="aus-status-label' + (active ? '' : ' is-off') + '">' + (active ? 'Aktif' : 'Nonaktif') + '</span>' +
+                '</label>' +
+                '<div class="action-row">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-reset-id="' + UI.esc(id) + '">' + UI.icon('lock', 14) + ' Reset</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-edit-id="' + UI.esc(id) + '">' + UI.icon('edit', 14) + ' Edit</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        mount.innerHTML =
+          '<div class="card aus-desktop-only" style="padding:4px 18px;">' +
+            '<div class="aus-table-wrap">' +
+              '<table class="aus-table">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Akun &amp; Email Login</th>' +
+                    '<th>Role</th>' +
+                    '<th>Narahubung (CP)</th>' +
+                    '<th>Status &amp; Login</th>' +
+                    '<th style="text-align:right;">Aksi</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' + tableRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aus-card-list">' + mobileCards + '</div>';
+
+        // Binding aksi
+        mount.querySelectorAll('[data-toggle-id]').forEach(function (chk) {
+          chk.addEventListener('change', function () {
+            toggleAccountStatus(chk.dataset.toggleId, chk.checked, chk);
+          });
+        });
+        mount.querySelectorAll('[data-edit-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const found = findUserById(btn.dataset.editId);
+            if (found) openUserModal(found);
+          });
+        });
+        mount.querySelectorAll('[data-reset-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const found = findUserById(btn.dataset.resetId);
+            if (found) openResetModal(found);
+          });
+        });
+      }
+
+      function syncBodyLock() {
+        const anyOpen =
+          userModal.classList.contains('is-open') ||
+          resetModal.classList.contains('is-open') ||
+          credModal.classList.contains('is-open');
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      // ---- Modal Tambah / Edit ----
+      function openUserModal(user) {
+        userForm.reset();
+        userFormErr.innerHTML = '';
+        selfWarn.style.display = 'none';
+        selfWarn.innerHTML = '';
+
+        if (user) {
+          editingId = getUserId(user);
+          const role = getRole(user);
+          const active = isActive(user);
+          const self = isSelf(user);
+
+          userModalTitle.textContent = 'Edit Akun Pengguna';
+          userModalSave.innerHTML = UI.icon('check', 16) + ' Simpan Perubahan';
+
+          fRole.value = role;
+          fStatus.value = active ? 'Aktif' : 'Nonaktif';
+          fNama.value = getNama(user);
+          fEmail.value = String(user.email || '').trim();
+          fCpNama.value = String(user.nama_cp || user.nama_pic || '').trim();
+          fCpWa.value = String(user.kontak_wa || user.no_wa || '').trim();
+
+          fRole.disabled = self;
+          fStatus.disabled = self;
+          if (self) {
+            selfWarn.style.display = 'block';
+            selfWarn.innerHTML =
+              '<div class="callout callout-info">' +
+                UI.icon('shield', 16) +
+                '<div>Ini adalah akun yang sedang Anda pakai. Role dan status dikunci agar akses admin tidak hilang secara tidak sengaja.</div>' +
+              '</div>';
+          }
+
+          fPwSection.style.display = 'none';
+          fPw.required = false;
+          fEditPwNote.style.display = 'block';
+        } else {
+          editingId = '';
+          userModalTitle.textContent = 'Tambah Akun Baru';
+          userModalSave.innerHTML = UI.icon('check', 16) + ' Buat Akun';
+
+          fRole.value = 'pac';
+          fStatus.value = 'Aktif';
+          fRole.disabled = false;
+          fStatus.disabled = false;
+          fPwSection.style.display = 'flex';
+          fPw.required = true;
+          fPw.type = 'text';
+          fPw.value = generateTempPassword();
+          fPwToggle.innerHTML = UI.icon('eyeOff', 17);
+          updateStrengthMeter(fPw, fPwMeterFill, fPwMeterLabel);
+          fEditPwNote.style.display = 'none';
+        }
+
+        fRole.dispatchEvent(new Event('change'));
+        userModal.classList.add('is-open');
+        userModal.setAttribute('aria-hidden', 'false');
+        syncBodyLock();
+        setTimeout(function () { fNama.focus(); }, 60);
+      }
+
+      function closeUserModal() {
+        if (savingUser) return;
+        userModal.classList.remove('is-open');
+        userModal.setAttribute('aria-hidden', 'true');
+        editingId = '';
+        syncBodyLock();
+      }
+
+      userModalClose.addEventListener('click', closeUserModal);
+      userModalCancel.addEventListener('click', closeUserModal);
+      userModal.addEventListener('click', function (e) {
+        if (e.target === userModal) closeUserModal();
+      });
+
+      function showUserFormError(msg) {
+        userFormErr.innerHTML =
+          '<div class="callout callout-danger">' +
+            UI.icon('alert', 16) +
+            '<div>' + UI.esc(msg) + '</div>' +
+          '</div>';
+      }
+
+      userForm.addEventListener('submit', async function () {
+        if (savingUser) return;
+        userFormErr.innerHTML = '';
+
+        const role = fRole.value;
+        const statusStr = fStatus.value;
+        const activeBool = statusStr === 'Aktif';
+        const nama = (fNama.value || '').trim();
+        const email = (fEmail.value || '').trim().toLowerCase();
+        const cpNama = (fCpNama.value || '').trim();
+        const cpWa = (fCpWa.value || '').trim();
+        const tempPw = fPw.value || '';
+
+        if (nama.length < 3) {
+          showUserFormError('Nama PAC / tampilan akun minimal 3 karakter.');
+          fNama.focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showUserFormError('Format email login tidak valid.');
+          fEmail.focus();
+          return;
+        }
+        if (cpWa && cpWa.replace(/\D/g, '').length < 9) {
+          showUserFormError('Nomor WhatsApp belum valid (minimal 9 digit).');
+          fCpWa.focus();
+          return;
+        }
+        if (!editingId && tempPw.length < 8) {
+          showUserFormError('Password sementara awal minimal 8 karakter.');
+          fPw.focus();
+          return;
+        }
+
+        const payload = {
+          role: role,
+          nama_pac: nama,
+          nama: nama,
+          email: email,
+          nama_cp: cpNama,
+          kontak_wa: cpWa,
+          status: statusStr,
+          is_active: activeBool,
+          aktif: activeBool,
+        };
+
+        if (editingId) {
+          payload.id = editingId;
+        } else {
+          payload.password = tempPw;
+          payload.new_password = tempPw;
+        }
+
+        savingUser = true;
+        UI.setBtnLoading(userModalSave, true, editingId ? 'Menyimpan...' : 'Membuat...');
+        try {
+          const action = editingId ? 'users.update' : 'users.create';
+          const res = await API.call(action, payload);
+          const wasCreate = !editingId;
+          const serverPw = (res && (res.temp_password || res.password)) || tempPw;
+
+          // Sinkron profil sendiri di header/sidebar bila admin mengedit akunnya sendiri
+          if (editingId && ctx.user && getUserId(ctx.user) === editingId) {
+            ctx.setUser(Object.assign({}, ctx.user, {
+              nama_pac: nama,
+              email: email,
+              nama_cp: cpNama,
+              kontak_wa: cpWa,
+            }));
+          }
+
+          savingUser = false;
+          closeUserModal();
+          await loadData(false);
+
+          if (wasCreate) {
+            openCredModal({
+              title: 'Akun Baru Berhasil Dibuat',
+              desc: 'Kirimkan detail akses ini kepada pengurus resmi. Password sementara hanya ditampilkan sekali pada layar ini.',
+              nama: nama,
+              email: email,
+              password: serverPw,
+              wa: cpWa,
+              cpNama: cpNama,
+            });
+            UI.toast('Akun baru berhasil ditambahkan.', 'success', 2800);
+          } else {
+            UI.toast('Data akun berhasil diperbarui.', 'success', 2600);
+          }
+        } catch (err) {
+          showUserFormError(err.message);
+        } finally {
+          savingUser = false;
+          UI.setBtnLoading(userModalSave, false);
+        }
+      });
+
+      // ---- Modal Reset Password ----
+      function openResetModal(user) {
+        resetTarget = user;
+        resetErr.innerHTML = '';
+        rTargetName.textContent = getNama(user);
+        rTargetEmail.textContent = String(user.email || '-');
+        rPw.type = 'text';
+        rPw.value = generateTempPassword();
+        rPwToggle.innerHTML = UI.icon('eyeOff', 17);
+        updateStrengthMeter(rPw, rPwMeterFill, rPwMeterLabel);
+
+        resetModal.classList.add('is-open');
+        resetModal.setAttribute('aria-hidden', 'false');
+        syncBodyLock();
+        setTimeout(function () { rPw.focus(); rPw.select(); }, 60);
+      }
+
+      function closeResetModal() {
+        if (savingReset) return;
+        resetModal.classList.remove('is-open');
+        resetModal.setAttribute('aria-hidden', 'true');
+        resetTarget = null;
+        syncBodyLock();
+      }
+
+      resetModalClose.addEventListener('click', closeResetModal);
+      resetCancel.addEventListener('click', closeResetModal);
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) closeResetModal();
+      });
+
+      resetForm.addEventListener('submit', async function () {
+        if (savingReset || !resetTarget) return;
+        resetErr.innerHTML = '';
+
+        const nextPw = rPw.value || '';
+        if (nextPw.length < 8) {
+          resetErr.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Password sementara minimal 8 karakter.</div>' +
+            '</div>';
+          rPw.focus();
+          return;
+        }
+
+        const targetCopy = resetTarget;
+        const targetId = getUserId(targetCopy);
+        const targetEmail = String(targetCopy.email || '').trim();
+        const targetNama = getNama(targetCopy);
+
+        savingReset = true;
+        UI.setBtnLoading(resetSave, true, 'Mereset...');
+        try {
+          const res = await API.call('users.resetPassword', {
+            id: targetId,
+            email: targetEmail,
+            new_password: nextPw,
+            temp_password: nextPw,
+          });
+          const serverPw = (res && (res.temp_password || res.password)) || nextPw;
+
+          savingReset = false;
+          closeResetModal();
+          UI.toast('Password sementara berhasil diterapkan.', 'success', 2800);
+
+          openCredModal({
+            title: 'Password Berhasil Direset',
+            desc: 'Bagikan password sementara baru ini kepada pengurus yang berwenang. Password lama tidak berlaku lagi.',
+            nama: targetNama,
+            email: targetEmail,
+            password: serverPw,
+            wa: String(targetCopy.kontak_wa || targetCopy.no_wa || '').trim(),
+            cpNama: String(targetCopy.nama_cp || targetCopy.nama_pic || '').trim(),
+          });
+        } catch (err) {
+          resetErr.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>' + UI.esc(err.message) + '</div>' +
+            '</div>';
+        } finally {
+          savingReset = false;
+          UI.setBtnLoading(resetSave, false);
+        }
+      });
+
+      // ---- Modal Kartu Kredensial ----
+      function formatCredMessage(info) {
+        const portalUrl = (window.APP_CONFIG && window.APP_CONFIG.PORTAL_URL) || window.location.origin;
+        return (
+          'Assalamu\'alaikum' + (info.cpNama ? ' rekan ' + info.cpNama : '') + ',\n' +
+          'Berikut akses akun Portal Kaderisasi PC IPNU IPPNU Kota Surabaya untuk ' + info.nama + ':\n\n' +
+          'Email: ' + info.email + '\n' +
+          'Password Sementara: ' + info.password + '\n' +
+          'Portal: ' + portalUrl + '\n\n' +
+          'Mohon segera ganti password melalui menu Profil setelah berhasil masuk. Terima kasih.'
+        );
+      }
+
+      function openCredModal(info) {
+        latestCred = info;
+        credTitle.textContent = info.title || 'Kredensial Akun';
+        credDesc.textContent = info.desc || '';
+        credNama.textContent = info.nama || '-';
+        credEmail.textContent = info.email || '-';
+        credPw.textContent = info.password || '-';
+
+        const waUrl = safeWaUrl(info.wa, formatCredMessage(info));
+        if (waUrl) {
+          credWaBtn.href = waUrl;
+          credWaBtn.style.display = 'inline-flex';
+        } else {
+          credWaBtn.style.display = 'none';
+        }
+
+        credModal.classList.add('is-open');
+        credModal.setAttribute('aria-hidden', 'false');
+        syncBodyLock();
+      }
+
+      function closeCredModal() {
+        credModal.classList.remove('is-open');
+        credModal.setAttribute('aria-hidden', 'true');
+        latestCred = null;
+        credPw.textContent = '-';
+        syncBodyLock();
+      }
+
+      credClose.addEventListener('click', closeCredModal);
+      credDone.addEventListener('click', closeCredModal);
+      credModal.addEventListener('click', function (e) {
+        if (e.target === credModal) closeCredModal();
+      });
+      credCopyEmail.addEventListener('click', function () {
+        if (latestCred) UI.copyText(latestCred.email, 'Email login');
+      });
+      credCopyPw.addEventListener('click', function () {
+        if (latestCred) UI.copyText(latestCred.password, 'Password sementara');
+      });
+      credCopyAll.addEventListener('click', function () {
+        if (latestCred) UI.copyText(formatCredMessage(latestCred), 'Pesan kredensial');
+      });
+
+      // Tutup modal teratas dengan Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (credModal.classList.contains('is-open')) closeCredModal();
+        else if (resetModal.classList.contains('is-open')) closeResetModal();
+        else if (userModal.classList.contains('is-open')) closeUserModal();
+      });
+
+      // ---- Toggle Aktif / Nonaktif ----
+      async function toggleAccountStatus(id, nextActive, inputEl) {
+        const user = findUserById(id);
+        if (!user || isSelf(user)) {
+          inputEl.checked = !nextActive;
+          return;
+        }
+
+        if (!nextActive) {
+          const ok = await UI.confirm({
+            title: 'Nonaktifkan Akun?',
+            message: 'Akun "' + getNama(user) + '" (' + (user.email || '-') + ') tidak akan bisa masuk ke portal hingga diaktifkan kembali.',
+            confirmText: 'Ya, Nonaktifkan',
+            danger: true,
+          });
+          if (!ok) {
+            inputEl.checked = true;
+            return;
+          }
+        }
+
+        const statusStr = nextActive ? 'Aktif' : 'Nonaktif';
+        inputEl.disabled = true;
+        try {
+          await API.call('users.update', {
+            id: id,
+            status: statusStr,
+            is_active: nextActive,
+            aktif: nextActive,
+          });
+          user.status = statusStr;
+          user.is_active = nextActive;
+          user.aktif = nextActive;
+          updateCounts();
+          drawList();
+          UI.toast(
+            nextActive ? 'Akun berhasil diaktifkan.' : 'Akun berhasil dinonaktifkan.',
+            'success',
+            2400
+          );
+        } catch (err) {
+          inputEl.checked = !nextActive;
+          UI.toast(err.message, 'error');
+        } finally {
+          inputEl.disabled = false;
+        }
+      }
+
+      function resetFilters() {
+        filter.tab = '';
+        filter.q = '';
+        filter.role = '';
+        filter.status = '';
+        qInput.value = '';
+        roleSelect.value = '';
+        statusSelect.value = '';
+        syncTabChips();
+        drawList();
+      }
+
+      async function loadData(isManual) {
+        if (isManual) UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const res = await API.call('users.list', {});
+          allUsers = extractList(res);
+          hasLoaded = true;
+          updateCounts();
+          drawList();
+          if (isManual) UI.toast('Daftar akun diperbarui.', 'success', 2000);
+        } catch (err) {
+          if (isManual) UI.toast(err.message, 'error');
+          if (!hasLoaded) {
+            Layout.renderErrorBox(mount, err.message, function () {
+              mount.innerHTML = UI.skeletonRows(6);
+              loadData(false);
+            });
+          }
+        } finally {
+          if (isManual) UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      kpiCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          filter.tab = card.dataset.kpiTab || '';
+          filter.role = '';
+          filter.status = '';
+          roleSelect.value = '';
+          statusSelect.value = '';
+          syncTabChips();
+          drawList();
+        });
+      });
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter.tab = btn.dataset.ausTab;
+          syncTabChips();
+          drawList();
+        });
+      });
+
+      qInput.addEventListener('input', function (e) {
+        filter.q = e.target.value;
+        drawList();
+      });
+
+      roleSelect.addEventListener('change', function (e) {
+        filter.role = e.target.value;
+        drawList();
+      });
+
+      statusSelect.addEventListener('change', function (e) {
+        filter.status = e.target.value;
+        drawList();
+      });
+
+      sortSelect.addEventListener('change', function (e) {
+        filter.sort = e.target.value;
+        drawList();
+      });
+
+      resetBtn.addEventListener('click', resetFilters);
+      addBtn.addEventListener('click', function () { openUserModal(null); });
+      refreshBtn.addEventListener('click', function () { loadData(true); });
+
+      await loadData(false);
+    })();
+  </script>
+</body>
+</html>

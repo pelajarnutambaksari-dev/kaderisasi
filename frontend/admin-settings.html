@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Pengaturan identitas, tautan dasar, kontak admin, dan mode informasi Portal Kaderisasi PC IPNU IPPNU Kota Surabaya." />
+  <title>Pengaturan Portal — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .ast-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(280px, 0.82fr);
+      gap: 18px;
+      align-items: start;
+      padding-bottom: 84px;
+    }
+    .ast-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .ast-side-col {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .ast-section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .ast-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text, #0f172a);
+      margin: 0;
+    }
+    .ast-section-title svg {
+      color: #065f46;
+      flex-shrink: 0;
+    }
+    .ast-section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted, #64748b);
+      margin: 3px 0 0;
+      line-height: 1.4;
+    }
+
+    .ast-inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .ast-inline-row .input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .ast-subhead {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border, #e2e8f0);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted, #64748b);
+    }
+
+    .ast-banner-preview {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      word-break: break-word;
+    }
+    .ast-banner-preview.is-warning {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .ast-banner-preview.is-danger {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .ast-banner-preview svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ast-jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ast-jump-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted, #475569);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .ast-jump-link:hover {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .ast-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ast-kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .ast-kv-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .ast-kv-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle, #94a3b8);
+    }
+    .ast-kv-val {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text, #0f172a);
+      word-break: break-all;
+    }
+
+    .ast-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      width: fit-content;
+    }
+    .ast-status-chip.is-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .ast-status-chip.is-danger {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .ast-api-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted, #475569);
+    }
+    .ast-api-box span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .ast-maintenance-card {
+      border: 1.5px solid var(--border, #e2e8f0);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ast-maintenance-card.is-on {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .ast-savebar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 600;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border, #e2e8f0);
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .ast-savebar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ast-savebar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ast-dirty-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    @media (max-width: 960px) {
+      .ast-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding-bottom: 124px;
+      }
+      .ast-side-col {
+        position: static;
+      }
+      .ast-savebar {
+        bottom: 62px;
+        padding: 10px 14px;
+      }
+    }
+    @media (max-width: 520px) {
+      .ast-inline-row {
+        flex-direction: column;
+      }
+      .ast-savebar-inner .action-row {
+        width: 100%;
+      }
+      .ast-savebar-inner .action-row .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="admin_pc" data-active="admin-settings" data-title="Pengaturan Portal">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Pengaturan Portal</h1>
+            <p class="page-head-sub">Atur identitas portal, URL dasar tautan email, kontak narahubung, kebijakan pengajuan, dan mode informasi.</p>
+          </div>
+          <div class="action-row">
+            <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span data-icon="globe" data-size="15"></span> Lihat Portal
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="ast-refresh-btn">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="ast-save-top-btn" disabled>
+              <span data-icon="check" data-size="15"></span> Simpan Pengaturan
+            </button>
+          </div>
+        </div>
+
+        <div id="ast-mount"></div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <!-- Sticky Save Bar (muncul saat ada perubahan belum disimpan) -->
+  <div class="ast-savebar" id="ast-savebar" role="region" aria-label="Simpan Perubahan Pengaturan">
+    <div class="ast-savebar-inner">
+      <span class="ast-dirty-text">
+        <span data-icon="alert" data-size="16"></span>
+        <span>Ada perubahan yang belum disimpan.</span>
+      </span>
+      <div class="action-row">
+        <button type="button" class="btn btn-outline btn-sm" id="ast-discard-btn">Batalkan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="ast-save-bar-btn">
+          <span data-icon="check" data-size="15"></span> Simpan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const mount = document.getElementById('ast-mount');
+      const refreshBtn = document.getElementById('ast-refresh-btn');
+      const saveTopBtn = document.getElementById('ast-save-top-btn');
+      const saveBar = document.getElementById('ast-savebar');
+      const saveBarBtn = document.getElementById('ast-save-bar-btn');
+      const discardBtn = document.getElementById('ast-discard-btn');
+
+      mount.innerHTML = UI.skeletonRows(6);
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'admin_pc',
+        active: 'admin-settings',
+        title: 'Pengaturan Portal',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      const DEFAULTS = {
+        site_name: 'Portal Kaderisasi PC IPNU IPPNU Kota Surabaya',
+        org_name: 'PC IPNU IPPNU Kota Surabaya',
+        tagline: 'Layanan pengajuan pengesahan, agenda kegiatan, pedoman, dan kanal pengaduan kaderisasi terpadu.',
+        footer_text: 'PC IPNU IPPNU Kota Surabaya — Bidang Kaderisasi',
+        banner_enabled: false,
+        banner_level: 'info',
+        banner_text: '',
+        pengumuman_dashboard: '',
+        portal_url: '',
+        admin_email: '',
+        drive_root_url: '',
+        contact_name: 'Wasek 2 PC',
+        contact_wa: '',
+        service_hours: 'Senin–Sabtu, 08.00–20.00 WIB',
+        office_address: '',
+        wa_wasek_nama: 'Wasek 2 PC',
+        wa_wasek_nomor: '',
+        wa_waka_nama: 'Waka 2 PC',
+        wa_waka_nomor: '',
+        allow_submissions: true,
+        closed_submission_note: 'Pengajuan kegiatan baru sedang ditutup sementara. Hubungi Admin Kaderisasi PC untuk informasi jadwal pembukaan.',
+        min_days_before: 0,
+        allow_anonymous_report: true,
+        email_notif_enabled: true,
+        email_notif_to: '',
+        email_notif_pengaduan: '',
+        email_notif_pac_aktif: true,
+        maintenance_mode: false,
+        maintenance_message: 'Portal sedang dalam pemeliharaan berkala. Silakan kembali beberapa saat lagi atau hubungi Admin PC.',
+      };
+
+      let initialData = Object.assign({}, DEFAULTS);
+      let metaInfo = {
+        updated_at: '',
+        updated_by: '',
+        remaining_mail_quota: null,
+        drive_pedoman_url: '',
+      };
+      let hasLoaded = false;
+      let isDirty = false;
+      let isSaving = false;
+      let formRefs = null;
+
+      function toBool(val, fallback) {
+        if (typeof val === 'boolean') return val;
+        if (val === undefined || val === null || val === '') return fallback;
+        const low = String(val).trim().toLowerCase();
+        if (low === 'true' || low === '1' || low === 'ya' || low === 'yes' || low === 'aktif' || low === 'on') return true;
+        if (low === 'false' || low === '0' || low === 'tidak' || low === 'no' || low === 'nonaktif' || low === 'off') return false;
+        return fallback;
+      }
+
+      function toInt(val, fallback, min, max) {
+        const n = parseInt(val, 10);
+        if (isNaN(n)) return fallback;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      function pick(obj, keys, fallback) {
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
+        }
+        return fallback;
+      }
+
+      function normalizeSettings(res) {
+        let src = res;
+        if (res && typeof res.settings === 'object' && res.settings !== null && !Array.isArray(res.settings)) {
+          src = res.settings;
+        } else if (res && typeof res.data === 'object' && res.data !== null && !Array.isArray(res.data)) {
+          src = res.data;
+        } else if (res && Array.isArray(res.items)) {
+          const map = {};
+          res.items.forEach(function (row) {
+            const k = row && (row.key || row.setting_key || row.nama);
+            if (k) map[String(k).trim()] = row.value !== undefined ? row.value : row.setting_value;
+          });
+          src = map;
+        }
+        src = src && typeof src === 'object' ? src : {};
+
+        const quotaRaw = pick(res, ['remaining_mail_quota'], pick(src, ['remaining_mail_quota'], null));
+        metaInfo = {
+          updated_at: String(pick(res, ['updated_at'], pick(src, ['updated_at', 'last_updated'], '')) || ''),
+          updated_by: String(pick(res, ['updated_by'], pick(src, ['updated_by', 'modified_by'], '')) || ''),
+          remaining_mail_quota: quotaRaw !== null && quotaRaw !== '' && !isNaN(Number(quotaRaw)) ? Number(quotaRaw) : null,
+          drive_pedoman_url: String(pick(res, ['drive_pedoman_url'], pick(src, ['drive_pedoman_url'], '')) || ''),
+        };
+
+        const rawLevel = String(pick(src, ['banner_level', 'pengumuman_tipe'], DEFAULTS.banner_level)).toLowerCase();
+        const bannerLevel = ['info', 'warning', 'danger'].indexOf(rawLevel) !== -1 ? rawLevel : 'info';
+
+        return {
+          site_name: String(pick(src, ['site_name', 'nama_portal', 'portal_name'], DEFAULTS.site_name)),
+          org_name: String(pick(src, ['org_name', 'nama_organisasi'], DEFAULTS.org_name)),
+          tagline: String(pick(src, ['tagline', 'subjudul', 'site_tagline'], DEFAULTS.tagline)),
+          footer_text: String(pick(src, ['footer_text', 'teks_footer'], DEFAULTS.footer_text)),
+          banner_enabled: toBool(pick(src, ['banner_enabled', 'pengumuman_aktif'], DEFAULTS.banner_enabled), false),
+          banner_level: bannerLevel,
+          banner_text: String(pick(src, ['banner_text', 'pengumuman_teks', 'announcement'], DEFAULTS.banner_text)),
+          pengumuman_dashboard: String(pick(src, ['pengumuman_dashboard'], DEFAULTS.pengumuman_dashboard)),
+          portal_url: String(pick(src, ['portal_url', 'base_url', 'app_url'], (window.APP_CONFIG && window.APP_CONFIG.PORTAL_URL) || DEFAULTS.portal_url)),
+          admin_email: String(pick(src, ['admin_email', 'email_admin', 'contact_email'], DEFAULTS.admin_email)),
+          drive_root_url: String(pick(src, ['drive_root_url', 'folder_drive_url', 'drive_url'], DEFAULTS.drive_root_url)),
+          contact_name: String(pick(src, ['contact_name', 'nama_cp', 'admin_name'], DEFAULTS.contact_name)),
+          contact_wa: String(pick(src, ['contact_wa', 'kontak_wa', 'admin_wa', 'no_wa'], DEFAULTS.contact_wa)),
+          service_hours: String(pick(src, ['service_hours', 'jam_layanan'], DEFAULTS.service_hours)),
+          office_address: String(pick(src, ['office_address', 'alamat_sekretariat', 'alamat'], DEFAULTS.office_address)),
+          wa_wasek_nama: String(pick(src, ['wa_wasek_nama'], DEFAULTS.wa_wasek_nama)),
+          wa_wasek_nomor: String(pick(src, ['wa_wasek_nomor'], DEFAULTS.wa_wasek_nomor)),
+          wa_waka_nama: String(pick(src, ['wa_waka_nama'], DEFAULTS.wa_waka_nama)),
+          wa_waka_nomor: String(pick(src, ['wa_waka_nomor'], DEFAULTS.wa_waka_nomor)),
+          allow_submissions: toBool(pick(src, ['allow_submissions', 'buka_pengajuan', 'submissions_open'], DEFAULTS.allow_submissions), true),
+          closed_submission_note: String(pick(src, ['closed_submission_note', 'pesan_tutup_pengajuan'], DEFAULTS.closed_submission_note)),
+          min_days_before: toInt(pick(src, ['min_days_before', 'minimal_hari_pengajuan'], DEFAULTS.min_days_before), 0, 0, 365),
+          allow_anonymous_report: toBool(pick(src, ['allow_anonymous_report', 'izinkan_anonim'], DEFAULTS.allow_anonymous_report), true),
+          email_notif_enabled: toBool(pick(src, ['email_notif_enabled', 'notif_email_aktif'], DEFAULTS.email_notif_enabled), true),
+          email_notif_to: String(pick(src, ['email_notif_pc', 'email_notif_to', 'email_notifikasi'], DEFAULTS.email_notif_to)),
+          email_notif_pengaduan: String(pick(src, ['email_notif_pengaduan'], DEFAULTS.email_notif_pengaduan)),
+          email_notif_pac_aktif: toBool(pick(src, ['email_notif_pac_aktif'], DEFAULTS.email_notif_pac_aktif), true),
+          maintenance_mode: toBool(pick(src, ['maintenance_mode', 'mode_pemeliharaan'], DEFAULTS.maintenance_mode), false),
+          maintenance_message: String(pick(src, ['maintenance_message', 'pesan_pemeliharaan'], DEFAULTS.maintenance_message)),
+        };
+      }
+
+      function stripTrailingSlash(url) {
+        return String(url || '').trim().replace(/\/+$/, '');
+      }
+
+      // Disamakan dengan normalizeWa_() di Utils.gs (10–15 digit, kode negara)
+      function normalizeWaLocal(phone) {
+        let digits = String(phone || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('00') === 0) digits = digits.slice(2);
+        if (digits.indexOf('620') === 0) digits = '62' + digits.slice(3);
+        if (digits.indexOf('0') === 0) digits = '62' + digits.slice(1);
+        else if (digits.indexOf('8') === 0) digits = '62' + digits;
+        if (digits.length < 10 || digits.length > 15) return '';
+        return digits;
+      }
+
+      function safeWaUrl(phone) {
+        const digits = normalizeWaLocal(phone);
+        return digits ? 'https://wa.me/' + digits : '';
+      }
+
+      function isValidEmail(str) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(str || '').trim().toLowerCase());
+      }
+
+      function parseEmailListDetailed(raw) {
+        const seen = {};
+        const valid = [];
+        const invalid = [];
+        String(raw || '').split(/[,;\n]+/).forEach(function (part) {
+          const email = part.trim().toLowerCase();
+          if (!email) return;
+          if (isValidEmail(email)) {
+            if (!seen[email]) {
+              seen[email] = true;
+              valid.push(email);
+            }
+          } else {
+            invalid.push(part.trim());
+          }
+        });
+        return { valid: valid, invalid: invalid };
+      }
+
+      function isValidHttpsUrl(url) {
+        return /^https:\/\/[^\s]+$/i.test(String(url || '').trim());
+      }
+
+      function isValidDriveUrl(url) {
+        const s = String(url || '').trim();
+        if (!isValidHttpsUrl(s)) return false;
+        const m = s.match(/^https:\/\/([^/?#]+)(\/[^?#]*)?/i);
+        if (!m) return false;
+        const host = m[1].toLowerCase();
+        const path = (m[2] || '').toLowerCase();
+        const isForms = path === '/forms' || path.indexOf('/forms/') === 0;
+        return host === 'drive.google.com' || (host === 'docs.google.com' && !isForms);
+      }
+
+      function getCurrentOriginBase() {
+        const path = window.location.pathname || '/';
+        const dir = path.replace(/\/[^/]*$/, '');
+        return stripTrailingSlash(window.location.origin + dir);
+      }
+
+      function syncWaButton(inputEl, btnEl) {
+        const waUrl = safeWaUrl(inputEl.value);
+        if (waUrl) {
+          btnEl.href = waUrl;
+          btnEl.style.display = 'inline-flex';
+        } else {
+          btnEl.style.display = 'none';
+        }
+      }
+
+      function renderForm() {
+        const apiUrl = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || 'Belum dikonfigurasi';
+
+        mount.innerHTML =
+          '<form id="ast-form" novalidate>' +
+            '<div class="ast-layout">' +
+              '<div class="ast-main-col">' +
+                '<div id="ast-err"></div>' +
+
+                /* 1. Identitas Portal */
+                '<section class="card" id="sec-identitas">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('globe', 17) + '<span>Identitas Portal</span></h2>' +
+                      '<p class="ast-section-sub">Nama, organisasi, dan keterangan yang tampil di header, halaman masuk, dan footer portal.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-site-name">Nama Portal <span class="required">*</span></label>' +
+                      '<input type="text" class="input" id="s-site-name" maxlength="120" required />' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-org-name">Nama Organisasi Penyelenggara</label>' +
+                      '<input type="text" class="input" id="s-org-name" maxlength="120" placeholder="PC IPNU IPPNU Kota Surabaya" />' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-tagline">Subjudul / Deskripsi Singkat Beranda</label>' +
+                      '<textarea class="textarea" id="s-tagline" maxlength="320" placeholder="Kalimat ringkas layanan portal di halaman beranda."></textarea>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-footer">Teks Kaki (Footer)</label>' +
+                      '<input type="text" class="input" id="s-footer" maxlength="200" placeholder="PC IPNU IPPNU Kota Surabaya — Bidang Kaderisasi" />' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* 2. Banner Pengumuman & Dashboard */
+                '<section class="card" id="sec-banner">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('alert', 17) + '<span>Banner Informasi &amp; Pengumuman Dashboard</span></h2>' +
+                      '<p class="ast-section-sub">Atur banner pemberitahuan global dan catatan pengumuman di dashboard PAC.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Aktifkan Banner Pengumuman</div>' +
+                          '<div class="hint">Cocok untuk pengingat batas pengajuan, jadwal rapat koordinasi, atau pengumuman penting.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-banner-enabled" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-banner-level">Gaya Warna Banner</label>' +
+                      '<select class="select" id="s-banner-level">' +
+                        '<option value="info">Informasi (Biru)</option>' +
+                        '<option value="warning">Perhatian (Kuning)</option>' +
+                        '<option value="danger">Penting / Mendesak (Merah)</option>' +
+                      '</select>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-banner-text">Isi Teks Banner</label>' +
+                      '<textarea class="textarea" id="s-banner-text" maxlength="400" placeholder="Contoh: Seluruh pengajuan MAKESTA bulan Januari wajib dikirim maksimal H-14 sebelum pelaksanaan."></textarea>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-pengumuman-dashboard">Pengumuman Dashboard PAC</label>' +
+                      '<textarea class="textarea" id="s-pengumuman-dashboard" maxlength="600" placeholder="Petunjuk teknis pengumpulan berkas yang tampil di ringkasan dashboard PAC."></textarea>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div id="s-banner-preview-wrap" style="display:none;">' +
+                    '<div class="text-xs font-bold text-muted mt-2" style="text-transform:uppercase;letter-spacing:0.03em;">Pratinjau Banner</div>' +
+                    '<div class="ast-banner-preview" id="s-banner-preview">' +
+                      UI.icon('alert', 16) +
+                      '<span id="s-banner-preview-text"></span>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* 3. URL Dasar & Integrasi */
+                '<section class="card" id="sec-url">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('external', 17) + '<span>URL Dasar &amp; Integrasi Tautan</span></h2>' +
+                      '<p class="ast-section-sub">Digunakan sebagai tautan tombol di email notifikasi, reset password, dan pesan konfirmasi.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-portal-url">URL Dasar Portal (HTTPS)</label>' +
+                      '<div class="ast-inline-row">' +
+                        '<input type="url" class="input mono" id="s-portal-url" maxlength="300" placeholder="https://domain-portal-anda.com" />' +
+                        '<button type="button" class="btn btn-outline btn-sm" id="s-fill-origin" style="white-space:nowrap;">Pakai URL Saat Ini</button>' +
+                      '</div>' +
+                      '<span class="hint">Wajib diawali <code>https://</code> tanpa garis miring di akhir agar tautan tombol email aktif.</span>' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-admin-email">Email Resmi / Pengirim Balasan</label>' +
+                      '<input type="email" class="input" id="s-admin-email" maxlength="160" placeholder="kaderisasi@domain.id" />' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-drive-root">Link Folder Publik Drive (Opsional)</label>' +
+                      '<input type="url" class="input" id="s-drive-root" maxlength="400" placeholder="https://drive.google.com/drive/folders/..." />' +
+                      '<span class="hint">Jangan masukkan link folder database/upload privat.</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* 4. Kontak Admin PC & Narahubung */
+                '<section class="card" id="sec-kontak">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('message', 17) + '<span>Kontak Admin &amp; Narahubung Kaderisasi</span></h2>' +
+                      '<p class="ast-section-sub">Ditampilkan pada halaman publik, konfirmasi WhatsApp pengajuan PAC, dan bantuan teknis.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field">' +
+                      '<label class="label" for="s-contact-name">Nama Kontak Utama</label>' +
+                      '<input type="text" class="input" id="s-contact-name" maxlength="100" placeholder="Bidang Kaderisasi PC" />' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-contact-wa">No. WhatsApp Layanan</label>' +
+                      '<div class="ast-inline-row">' +
+                        '<input type="tel" class="input" id="s-contact-wa" maxlength="22" placeholder="0812xxxxxxxx" />' +
+                        '<a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="s-wa-test" style="display:none;align-items:center;justify-content:center;white-space:nowrap;">' +
+                          UI.icon('external', 14) + ' Uji WA' +
+                        '</a>' +
+                      '</div>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-service-hours">Jam Layanan / Estimasi Respons</label>' +
+                      '<input type="text" class="input" id="s-service-hours" maxlength="120" placeholder="Senin–Sabtu, 08.00–20.00 WIB" />' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="label" for="s-address">Alamat Sekretariat (Opsional)</label>' +
+                      '<textarea class="textarea" id="s-address" maxlength="300" placeholder="Alamat kantor / gedung sekretariat PC IPNU IPPNU Kota Surabaya."></textarea>' +
+                    '</div>' +
+
+                    '<div class="ast-subhead">Tombol Konfirmasi Pengajuan PAC (WhatsApp)</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-wa-wasek-nama">Label Narahubung 1 (Wasek 2)</label>' +
+                      '<input type="text" class="input" id="s-wa-wasek-nama" maxlength="60" placeholder="Wasek 2 PC" />' +
+                    '</div>' +
+                    '<div class="field">' +
+                      '<label class="label" for="s-wa-wasek-nomor">No. WA Narahubung 1</label>' +
+                      '<div class="ast-inline-row">' +
+                        '<input type="tel" class="input" id="s-wa-wasek-nomor" maxlength="22" placeholder="0812xxxxxxxx" />' +
+                        '<a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="s-wa-wasek-test" style="display:none;align-items:center;justify-content:center;white-space:nowrap;">' +
+                          UI.icon('external', 14) + ' Uji' +
+                        '</a>' +
+                      '</div>' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-wa-waka-nama">Label Narahubung 2 (Waka 2)</label>' +
+                      '<input type="text" class="input" id="s-wa-waka-nama" maxlength="60" placeholder="Waka 2 PC" />' +
+                    '</div>' +
+                    '<div class="field">' +
+                      '<label class="label" for="s-wa-waka-nomor">No. WA Narahubung 2</label>' +
+                      '<div class="ast-inline-row">' +
+                        '<input type="tel" class="input" id="s-wa-waka-nomor" maxlength="22" placeholder="0812xxxxxxxx" />' +
+                        '<a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="s-wa-waka-test" style="display:none;align-items:center;justify-content:center;white-space:nowrap;">' +
+                          UI.icon('external', 14) + ' Uji' +
+                        '</a>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* 5. Kebijakan Pengajuan & Notifikasi Email */
+                '<section class="card" id="sec-kebijakan">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('shield', 17) + '<span>Kebijakan Pengajuan &amp; Notifikasi Email</span></h2>' +
+                      '<p class="ast-section-sub">Kendali penerimaan pengajuan kegiatan, pelaporan anonim, dan pemberitahuan email otomatis.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Buka Penerimaan Pengajuan PAC</div>' +
+                          '<div class="hint">Jika dimatikan, PAC tidak dapat membuat pengajuan baru sementara hingga dibuka kembali.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-allow-sub" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+
+                    '<div class="field field-full" id="s-closed-note-wrap" style="display:none;">' +
+                      '<label class="label" for="s-closed-note">Pesan Saat Pengajuan Ditutup</label>' +
+                      '<textarea class="textarea" id="s-closed-note" maxlength="400"></textarea>' +
+                    '</div>' +
+
+                    '<div class="field">' +
+                      '<label class="label" for="s-min-days">Minimal Hari Sebelum Acara</label>' +
+                      '<input type="number" class="input" id="s-min-days" min="0" max="365" step="1" />' +
+                      '<span class="hint">Isi <code>0</code> jika tanpa batas H-min (mis. <code>14</code> untuk H-14).</span>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Izinkan Pengaduan Anonim</div>' +
+                          '<div class="hint">Pelapor dapat memilih menyembunyikan identitas saat mengirim laporan pengkaderan.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-allow-anon" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+
+                    '<div class="ast-subhead">Pengaturan Email Otomatis (MailApp)</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Notifikasi Email ke Admin PC</div>' +
+                          '<div class="hint">Kirim peringatan email setiap ada pengajuan baru, revisi masuk, atau pengaduan baru.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-email-notif" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+
+                    '<div class="field field-full" id="s-email-notif-wrap">' +
+                      '<label class="label" for="s-email-notif-to">Email Penerima Notifikasi Pengajuan (PC)</label>' +
+                      '<input type="text" class="input" id="s-email-notif-to" maxlength="320" placeholder="email1@domain.id, email2@domain.id" />' +
+                      '<span class="hint">Pisahkan beberapa email dengan koma. Kosongkan untuk memakai Email Resmi di atas.</span>' +
+                    '</div>' +
+
+                    '<div class="field field-full" id="s-email-aduan-wrap">' +
+                      '<label class="label" for="s-email-notif-pengaduan">Email Penerima Notifikasi Pengaduan (Opsional)</label>' +
+                      '<input type="text" class="input" id="s-email-notif-pengaduan" maxlength="320" placeholder="pengaduan@domain.id" />' +
+                      '<span class="hint">Jika kosong, notifikasi pengaduan mengikuti email penerima pengajuan PC.</span>' +
+                    '</div>' +
+
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Notifikasi Email Status ke PAC</div>' +
+                          '<div class="hint">Kirim pembaruan email otomatis ke akun PAC ketika status pengajuan diubah Admin PC.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-email-pac" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                /* 6. Mode Pemeliharaan */
+                '<section class="card ast-maintenance-card" id="sec-maintenance">' +
+                  '<div class="ast-section-head">' +
+                    '<div>' +
+                      '<h2 class="ast-section-title">' + UI.icon('lock', 17) + '<span>Mode Pemeliharaan Portal</span></h2>' +
+                      '<p class="ast-section-sub">Gunakan saat perbaikan spreadsheet, pergantian kepengurusan, atau migrasi data.</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="form-grid">' +
+                    '<div class="field field-full">' +
+                      '<label class="toggle-card">' +
+                        '<div>' +
+                          '<div class="font-bold text-sm">Aktifkan Mode Pemeliharaan</div>' +
+                          '<div class="hint">Halaman publik &amp; PAC menampilkan pesan pemeliharaan; Admin PC tetap bisa masuk.</div>' +
+                        '</div>' +
+                        '<span class="switch">' +
+                          '<input type="checkbox" id="s-maintenance" />' +
+                          '<span class="switch-track"></span>' +
+                        '</span>' +
+                      '</label>' +
+                    '</div>' +
+
+                    '<div class="field field-full" id="s-maint-msg-wrap" style="display:none;">' +
+                      '<label class="label" for="s-maint-msg">Pesan Mode Pemeliharaan</label>' +
+                      '<textarea class="textarea" id="s-maint-msg" maxlength="400"></textarea>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+              '</div>' +
+
+              /* Sidebar Kanan */
+              '<aside class="ast-side-col" aria-label="Ringkasan & Navigasi Bagian">' +
+                '<section class="card">' +
+                  '<h3 class="ast-section-title" style="margin-bottom:10px;">' + UI.icon('checkCircle', 16) + '<span>Status Portal Saat Ini</span></h3>' +
+                  '<div class="ast-kv-list">' +
+                    '<div class="ast-kv-item">' +
+                      '<span class="ast-kv-label">Mode Portal</span>' +
+                      '<span id="st-mode-chip" class="ast-status-chip">Beroperasi Normal</span>' +
+                    '</div>' +
+                    '<div class="ast-kv-item">' +
+                      '<span class="ast-kv-label">Pengajuan PAC</span>' +
+                      '<span id="st-sub-chip" class="ast-status-chip">Dibuka</span>' +
+                    '</div>' +
+                    '<div class="ast-kv-item">' +
+                      '<span class="ast-kv-label">Banner Beranda</span>' +
+                      '<span id="st-banner-val" class="ast-kv-val">Nonaktif</span>' +
+                    '</div>' +
+                    '<div class="ast-kv-item">' +
+                      '<span class="ast-kv-label">Sisa Kuota Email Harian</span>' +
+                      '<span id="st-quota-val" class="ast-status-chip">-</span>' +
+                    '</div>' +
+                    '<div class="ast-kv-item">' +
+                      '<span class="ast-kv-label">Terakhir Diperbarui</span>' +
+                      '<span id="st-updated-val" class="ast-kv-val">-</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</section>' +
+
+                '<section class="card">' +
+                  '<h3 class="ast-section-title" style="margin-bottom:10px;">' + UI.icon('file', 16) + '<span>Lompat ke Bagian</span></h3>' +
+                  '<nav class="ast-jump-list" aria-label="Navigasi Bagian">' +
+                    '<a class="ast-jump-link" href="#sec-identitas">' + UI.icon('globe', 14) + ' Identitas Portal</a>' +
+                    '<a class="ast-jump-link" href="#sec-banner">' + UI.icon('alert', 14) + ' Banner &amp; Dashboard</a>' +
+                    '<a class="ast-jump-link" href="#sec-url">' + UI.icon('external', 14) + ' URL Dasar &amp; Drive</a>' +
+                    '<a class="ast-jump-link" href="#sec-kontak">' + UI.icon('message', 14) + ' Kontak &amp; Narahubung</a>' +
+                    '<a class="ast-jump-link" href="#sec-kebijakan">' + UI.icon('shield', 14) + ' Kebijakan &amp; Email</a>' +
+                    '<a class="ast-jump-link" href="#sec-maintenance">' + UI.icon('lock', 14) + ' Mode Pemeliharaan</a>' +
+                  '</nav>' +
+                '</section>' +
+
+                '<section class="card">' +
+                  '<h3 class="ast-section-title" style="margin-bottom:8px;">' + UI.icon('refresh', 16) + '<span>Diagnostik &amp; Cache</span></h3>' +
+                  '<div class="text-xs text-muted mb-2">Endpoint Apps Script aktif (dari <code>config.js</code>):</div>' +
+                  '<div class="ast-api-box mb-3">' +
+                    '<span class="mono" title="' + UI.esc(apiUrl) + '">' + UI.esc(apiUrl) + '</span>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" id="ast-copy-api" style="padding:3px 6px;" aria-label="Salin URL API">' + UI.icon('copy', 13) + '</button>' +
+                  '</div>' +
+                  '<a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm btn-block mb-2" id="st-pedoman-link" style="display:none;">' +
+                    UI.icon('external', 14) + ' Buka Folder Pedoman Drive' +
+                  '</a>' +
+                  '<button type="button" class="btn btn-outline btn-sm btn-block" id="ast-clear-cache">' +
+                    UI.icon('refresh', 14) + ' Bersihkan Cache Publik Lokal' +
+                  '</button>' +
+                '</section>' +
+              '</aside>' +
+            '</div>' +
+          '</form>';
+
+        formRefs = {
+          form: document.getElementById('ast-form'),
+          errBox: document.getElementById('ast-err'),
+          site_name: document.getElementById('s-site-name'),
+          org_name: document.getElementById('s-org-name'),
+          tagline: document.getElementById('s-tagline'),
+          footer_text: document.getElementById('s-footer'),
+          banner_enabled: document.getElementById('s-banner-enabled'),
+          banner_level: document.getElementById('s-banner-level'),
+          banner_text: document.getElementById('s-banner-text'),
+          pengumuman_dashboard: document.getElementById('s-pengumuman-dashboard'),
+          bannerPreviewWrap: document.getElementById('s-banner-preview-wrap'),
+          bannerPreview: document.getElementById('s-banner-preview'),
+          bannerPreviewText: document.getElementById('s-banner-preview-text'),
+          portal_url: document.getElementById('s-portal-url'),
+          fillOriginBtn: document.getElementById('s-fill-origin'),
+          admin_email: document.getElementById('s-admin-email'),
+          drive_root_url: document.getElementById('s-drive-root'),
+          contact_name: document.getElementById('s-contact-name'),
+          contact_wa: document.getElementById('s-contact-wa'),
+          waTestBtn: document.getElementById('s-wa-test'),
+          service_hours: document.getElementById('s-service-hours'),
+          office_address: document.getElementById('s-address'),
+          wa_wasek_nama: document.getElementById('s-wa-wasek-nama'),
+          wa_wasek_nomor: document.getElementById('s-wa-wasek-nomor'),
+          waWasekTestBtn: document.getElementById('s-wa-wasek-test'),
+          wa_waka_nama: document.getElementById('s-wa-waka-nama'),
+          wa_waka_nomor: document.getElementById('s-wa-waka-nomor'),
+          waWakaTestBtn: document.getElementById('s-wa-waka-test'),
+          allow_submissions: document.getElementById('s-allow-sub'),
+          closedNoteWrap: document.getElementById('s-closed-note-wrap'),
+          closed_submission_note: document.getElementById('s-closed-note'),
+          min_days_before: document.getElementById('s-min-days'),
+          allow_anonymous_report: document.getElementById('s-allow-anon'),
+          email_notif_enabled: document.getElementById('s-email-notif'),
+          emailNotifWrap: document.getElementById('s-email-notif-wrap'),
+          emailAduanWrap: document.getElementById('s-email-aduan-wrap'),
+          email_notif_to: document.getElementById('s-email-notif-to'),
+          email_notif_pengaduan: document.getElementById('s-email-notif-pengaduan'),
+          email_notif_pac_aktif: document.getElementById('s-email-pac'),
+          maintenance_mode: document.getElementById('s-maintenance'),
+          maintCard: document.getElementById('sec-maintenance'),
+          maintMsgWrap: document.getElementById('s-maint-msg-wrap'),
+          maintenance_message: document.getElementById('s-maint-msg'),
+          stModeChip: document.getElementById('st-mode-chip'),
+          stSubChip: document.getElementById('st-sub-chip'),
+          stBannerVal: document.getElementById('st-banner-val'),
+          stQuotaVal: document.getElementById('st-quota-val'),
+          stUpdatedVal: document.getElementById('st-updated-val'),
+          stPedomanLink: document.getElementById('st-pedoman-link'),
+          copyApiBtn: document.getElementById('ast-copy-api'),
+          clearCacheBtn: document.getElementById('ast-clear-cache'),
+        };
+
+        formRefs.form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleSave();
+        });
+
+        formRefs.fillOriginBtn.addEventListener('click', function () {
+          formRefs.portal_url.value = getCurrentOriginBase();
+          syncDerivedUi();
+          checkDirty();
+          UI.toast('URL saat ini dimasukkan. Pastikan memakai HTTPS lalu klik Simpan.', 'info', 2500);
+        });
+
+        formRefs.copyApiBtn.addEventListener('click', function () {
+          UI.copyText(apiUrl, 'URL API Apps Script');
+        });
+
+        formRefs.clearCacheBtn.addEventListener('click', function () {
+          Layout.invalidatePublicCache();
+          UI.toast('Cache halaman publik lokal berhasil dibersihkan.', 'success', 2400);
+        });
+
+        const inputs = formRefs.form.querySelectorAll('input, select, textarea');
+        inputs.forEach(function (el) {
+          el.addEventListener('input', function () {
+            syncDerivedUi();
+            checkDirty();
+          });
+          el.addEventListener('change', function () {
+            syncDerivedUi();
+            checkDirty();
+          });
+        });
+
+        applyValuesToForm(initialData);
+      }
+
+      function applyValuesToForm(data) {
+        if (!formRefs) return;
+        formRefs.site_name.value = data.site_name;
+        formRefs.org_name.value = data.org_name;
+        formRefs.tagline.value = data.tagline;
+        formRefs.footer_text.value = data.footer_text;
+        formRefs.banner_enabled.checked = Boolean(data.banner_enabled);
+        formRefs.banner_level.value = data.banner_level || 'info';
+        formRefs.banner_text.value = data.banner_text;
+        formRefs.pengumuman_dashboard.value = data.pengumuman_dashboard;
+        formRefs.portal_url.value = data.portal_url;
+        formRefs.admin_email.value = data.admin_email;
+        formRefs.drive_root_url.value = data.drive_root_url;
+        formRefs.contact_name.value = data.contact_name;
+        formRefs.contact_wa.value = data.contact_wa;
+        formRefs.service_hours.value = data.service_hours;
+        formRefs.office_address.value = data.office_address;
+        formRefs.wa_wasek_nama.value = data.wa_wasek_nama;
+        formRefs.wa_wasek_nomor.value = data.wa_wasek_nomor;
+        formRefs.wa_waka_nama.value = data.wa_waka_nama;
+        formRefs.wa_waka_nomor.value = data.wa_waka_nomor;
+        formRefs.allow_submissions.checked = Boolean(data.allow_submissions);
+        formRefs.closed_submission_note.value = data.closed_submission_note;
+        formRefs.min_days_before.value = String(data.min_days_before);
+        formRefs.allow_anonymous_report.checked = Boolean(data.allow_anonymous_report);
+        formRefs.email_notif_enabled.checked = Boolean(data.email_notif_enabled);
+        formRefs.email_notif_to.value = data.email_notif_to;
+        formRefs.email_notif_pengaduan.value = data.email_notif_pengaduan;
+        formRefs.email_notif_pac_aktif.checked = Boolean(data.email_notif_pac_aktif);
+        formRefs.maintenance_mode.checked = Boolean(data.maintenance_mode);
+        formRefs.maintenance_message.value = data.maintenance_message;
+        formRefs.errBox.innerHTML = '';
+
+        syncDerivedUi();
+        setDirty(false);
+      }
+
+      function collectValues() {
+        return {
+          site_name: (formRefs.site_name.value || '').trim(),
+          org_name: (formRefs.org_name.value || '').trim(),
+          tagline: (formRefs.tagline.value || '').trim(),
+          footer_text: (formRefs.footer_text.value || '').trim(),
+          banner_enabled: Boolean(formRefs.banner_enabled.checked),
+          banner_level: formRefs.banner_level.value || 'info',
+          banner_text: (formRefs.banner_text.value || '').trim(),
+          pengumuman_dashboard: (formRefs.pengumuman_dashboard.value || '').trim(),
+          portal_url: stripTrailingSlash(formRefs.portal_url.value),
+          admin_email: (formRefs.admin_email.value || '').trim().toLowerCase(),
+          drive_root_url: (formRefs.drive_root_url.value || '').trim(),
+          contact_name: (formRefs.contact_name.value || '').trim(),
+          contact_wa: (formRefs.contact_wa.value || '').trim(),
+          service_hours: (formRefs.service_hours.value || '').trim(),
+          office_address: (formRefs.office_address.value || '').trim(),
+          wa_wasek_nama: (formRefs.wa_wasek_nama.value || '').trim(),
+          wa_wasek_nomor: (formRefs.wa_wasek_nomor.value || '').trim(),
+          wa_waka_nama: (formRefs.wa_waka_nama.value || '').trim(),
+          wa_waka_nomor: (formRefs.wa_waka_nomor.value || '').trim(),
+          allow_submissions: Boolean(formRefs.allow_submissions.checked),
+          closed_submission_note: (formRefs.closed_submission_note.value || '').trim(),
+          min_days_before: formRefs.min_days_before.value === '' ? 0 : Math.floor(Number(formRefs.min_days_before.value)),
+          allow_anonymous_report: Boolean(formRefs.allow_anonymous_report.checked),
+          email_notif_enabled: Boolean(formRefs.email_notif_enabled.checked),
+          email_notif_to: (formRefs.email_notif_to.value || '').trim(),
+          email_notif_pengaduan: (formRefs.email_notif_pengaduan.value || '').trim(),
+          email_notif_pac_aktif: Boolean(formRefs.email_notif_pac_aktif.checked),
+          maintenance_mode: Boolean(formRefs.maintenance_mode.checked),
+          maintenance_message: (formRefs.maintenance_message.value || '').trim(),
+        };
+      }
+
+      function syncDerivedUi() {
+        if (!formRefs) return;
+
+        const bannerOn = formRefs.banner_enabled.checked;
+        const bannerTxt = (formRefs.banner_text.value || '').trim();
+        const bannerLvl = formRefs.banner_level.value || 'info';
+        if (bannerOn && bannerTxt) {
+          formRefs.bannerPreviewWrap.style.display = 'block';
+          formRefs.bannerPreview.className = 'ast-banner-preview' + (bannerLvl !== 'info' ? ' is-' + bannerLvl : '');
+          formRefs.bannerPreviewText.textContent = bannerTxt;
+        } else {
+          formRefs.bannerPreviewWrap.style.display = 'none';
+        }
+
+        syncWaButton(formRefs.contact_wa, formRefs.waTestBtn);
+        syncWaButton(formRefs.wa_wasek_nomor, formRefs.waWasekTestBtn);
+        syncWaButton(formRefs.wa_waka_nomor, formRefs.waWakaTestBtn);
+
+        const allowSub = formRefs.allow_submissions.checked;
+        formRefs.closedNoteWrap.style.display = allowSub ? 'none' : 'flex';
+
+        const emailOn = formRefs.email_notif_enabled.checked;
+        formRefs.emailNotifWrap.style.display = emailOn ? 'flex' : 'none';
+        formRefs.emailAduanWrap.style.display = emailOn ? 'flex' : 'none';
+
+        const maintOn = formRefs.maintenance_mode.checked;
+        formRefs.maintCard.classList.toggle('is-on', maintOn);
+        formRefs.maintMsgWrap.style.display = maintOn ? 'flex' : 'none';
+
+        formRefs.stModeChip.className = 'ast-status-chip' + (maintOn ? ' is-danger' : '');
+        formRefs.stModeChip.textContent = maintOn ? 'Pemeliharaan Aktif' : 'Beroperasi Normal';
+
+        formRefs.stSubChip.className = 'ast-status-chip' + (allowSub ? '' : ' is-warn');
+        formRefs.stSubChip.textContent = allowSub ? 'Dibuka' : 'Ditutup Sementara';
+
+        formRefs.stBannerVal.textContent = bannerOn ? (bannerTxt ? 'Aktif (' + bannerLvl + ')' : 'Aktif (teks kosong)') : 'Nonaktif';
+
+        if (metaInfo.remaining_mail_quota === null) {
+          formRefs.stQuotaVal.className = 'ast-status-chip';
+          formRefs.stQuotaVal.textContent = 'Tidak tersedia';
+        } else {
+          formRefs.stQuotaVal.className = 'ast-status-chip' + (metaInfo.remaining_mail_quota < 20 ? ' is-warn' : '');
+          formRefs.stQuotaVal.textContent = metaInfo.remaining_mail_quota + ' penerima';
+        }
+
+        const pedomanSafe = UI.safeUrl(metaInfo.drive_pedoman_url);
+        if (pedomanSafe && /^https:\/\//i.test(pedomanSafe)) {
+          formRefs.stPedomanLink.href = pedomanSafe;
+          formRefs.stPedomanLink.style.display = 'inline-flex';
+        } else {
+          formRefs.stPedomanLink.style.display = 'none';
+        }
+
+        const updText = metaInfo.updated_at ? UI.formatDateTime(metaInfo.updated_at) : 'Belum tercatat';
+        formRefs.stUpdatedVal.textContent = metaInfo.updated_by ? updText + ' • ' + metaInfo.updated_by : updText;
+      }
+
+      function setDirty(nextDirty) {
+        isDirty = Boolean(nextDirty);
+        saveTopBtn.disabled = !isDirty || isSaving;
+        saveBar.classList.toggle('is-visible', isDirty);
+      }
+
+      function checkDirty() {
+        if (!formRefs) return;
+        const cur = collectValues();
+        setDirty(JSON.stringify(cur) !== JSON.stringify(initialData));
+      }
+
+      function showError(msg) {
+        if (!formRefs) return;
+        formRefs.errBox.innerHTML =
+          '<div class="callout callout-danger">' +
+            UI.icon('alert', 16) +
+            '<div>' + UI.esc(msg) + '</div>' +
+          '</div>';
+        formRefs.errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      async function handleSave() {
+        if (isSaving || !formRefs) return;
+        formRefs.errBox.innerHTML = '';
+
+        const val = collectValues();
+
+        if (val.site_name.length < 3) {
+          showError('Nama Portal minimal 3 karakter.');
+          formRefs.site_name.focus();
+          return;
+        }
+        if (val.portal_url && !isValidHttpsUrl(val.portal_url)) {
+          showError('URL Dasar Portal wajib diawali https:// (tanpa spasi).');
+          formRefs.portal_url.focus();
+          return;
+        }
+        if (val.admin_email && !isValidEmail(val.admin_email)) {
+          showError('Format Email Resmi belum valid.');
+          formRefs.admin_email.focus();
+          return;
+        }
+        if (val.drive_root_url && !isValidDriveUrl(val.drive_root_url)) {
+          showError('Link Folder Drive harus berupa URL Google Drive/Docs yang valid (https://).');
+          formRefs.drive_root_url.focus();
+          return;
+        }
+        if (val.contact_wa && !normalizeWaLocal(val.contact_wa)) {
+          showError('Nomor WhatsApp layanan belum valid (harus 10–15 digit, contoh: 0812xxxxxxxx).');
+          formRefs.contact_wa.focus();
+          return;
+        }
+        if (val.wa_wasek_nomor && !normalizeWaLocal(val.wa_wasek_nomor)) {
+          showError('Nomor WhatsApp Narahubung 1 (Wasek 2) belum valid (10–15 digit).');
+          formRefs.wa_wasek_nomor.focus();
+          return;
+        }
+        if (val.wa_waka_nomor && !normalizeWaLocal(val.wa_waka_nomor)) {
+          showError('Nomor WhatsApp Narahubung 2 (Waka 2) belum valid (10–15 digit).');
+          formRefs.wa_waka_nomor.focus();
+          return;
+        }
+        const rawMinDays = String(formRefs.min_days_before.value || '').trim();
+        if (rawMinDays !== '' && (!/^\d+$/.test(rawMinDays) || val.min_days_before < 0 || val.min_days_before > 365)) {
+          showError('Minimal hari sebelum acara harus berupa bilangan bulat antara 0 sampai 365.');
+          formRefs.min_days_before.focus();
+          return;
+        }
+        if (val.banner_enabled && val.banner_text.length < 5) {
+          showError('Isi teks banner minimal 5 karakter saat Banner Pengumuman diaktifkan.');
+          formRefs.banner_text.focus();
+          return;
+        }
+
+        // Validasi email selalu dijalankan karena backend tetap memeriksa seluruh kolom email
+        const pcEmails = parseEmailListDetailed(val.email_notif_to);
+        if (pcEmails.invalid.length > 0) {
+          showError('Email penerima notifikasi PC tidak valid: ' + pcEmails.invalid.join(', '));
+          formRefs.email_notif_to.focus();
+          return;
+        }
+        const aduanEmails = parseEmailListDetailed(val.email_notif_pengaduan);
+        if (aduanEmails.invalid.length > 0) {
+          showError('Email penerima pengaduan tidak valid: ' + aduanEmails.invalid.join(', '));
+          formRefs.email_notif_pengaduan.focus();
+          return;
+        }
+
+        if (val.maintenance_mode && !initialData.maintenance_mode) {
+          const ok = await UI.confirm({
+            title: 'Aktifkan Mode Pemeliharaan?',
+            message: 'Pengunjung publik dan akun PAC tidak akan dapat memakai layanan normal selama mode pemeliharaan aktif. Admin PC tetap dapat mengakses dashboard.',
+            confirmText: 'Ya, Aktifkan',
+            danger: true,
+          });
+          if (!ok) return;
+        }
+
+        if (!val.allow_submissions && initialData.allow_submissions) {
+          const ok = await UI.confirm({
+            title: 'Tutup Penerimaan Pengajuan PAC?',
+            message: 'PAC tidak akan dapat mengirimkan pengajuan kegiatan baru hingga opsi ini diaktifkan kembali.',
+            confirmText: 'Ya, Tutup Sementara',
+            danger: false,
+          });
+          if (!ok) return;
+        }
+
+        isSaving = true;
+        UI.setBtnLoading(saveTopBtn, true, 'Menyimpan...');
+        UI.setBtnLoading(saveBarBtn, true, 'Menyimpan...');
+        try {
+          const payload = Object.assign({}, val, {
+            email_notif_pc: pcEmails.valid.join(', '),
+            email_notif_to: pcEmails.valid.join(', '),
+            email_notif_pengaduan: aduanEmails.valid.join(', '),
+          });
+          const res = await API.call('settings.update', payload);
+          const merged = res && (res.settings || res.data || res.items)
+            ? normalizeSettings(res)
+            : val;
+
+          initialData = Object.assign({}, val, merged);
+          if (!metaInfo.updated_at) metaInfo.updated_at = new Date().toISOString();
+          if (!metaInfo.updated_by && ctx.user) {
+            metaInfo.updated_by = ctx.user.nama_pac || ctx.user.nama || ctx.user.email || '';
+          }
+
+          Layout.invalidatePublicCache();
+          applyValuesToForm(initialData);
+
+          if (initialData.email_notif_enabled && !initialData.email_notif_to && !initialData.admin_email) {
+            UI.toast('Pengaturan tersimpan, tetapi alamat penerima notifikasi email PC masih kosong.', 'warning', 4200);
+          } else {
+            UI.toast('Pengaturan portal berhasil disimpan.', 'success', 2800);
+          }
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          isSaving = false;
+          UI.setBtnLoading(saveTopBtn, false);
+          UI.setBtnLoading(saveBarBtn, false);
+          setDirty(isDirty);
+        }
+      }
+
+      async function loadData(isManual) {
+        if (isManual && isDirty) {
+          const ok = await UI.confirm({
+            title: 'Abaikan Perubahan?',
+            message: 'Ada perubahan yang belum disimpan. Muat ulang data terbaru dari server?',
+            confirmText: 'Ya, Muat Ulang',
+            danger: false,
+          });
+          if (!ok) return;
+        }
+
+        if (isManual) UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const res = await API.call('settings.get', {});
+          initialData = normalizeSettings(res);
+          hasLoaded = true;
+          if (!formRefs) renderForm();
+          else applyValuesToForm(initialData);
+          if (isManual) UI.toast('Pengaturan portal dimuat ulang.', 'success', 2000);
+        } catch (err) {
+          if (isManual) UI.toast(err.message, 'error');
+          if (!hasLoaded) {
+            Layout.renderErrorBox(mount, err.message, function () {
+              mount.innerHTML = UI.skeletonRows(6);
+              loadData(false);
+            });
+          }
+        } finally {
+          if (isManual) UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      window.addEventListener('beforeunload', function (e) {
+        if (!isDirty) return;
+        e.preventDefault();
+        e.returnValue = '';
+      });
+
+      refreshBtn.addEventListener('click', function () { loadData(true); });
+      saveTopBtn.addEventListener('click', handleSave);
+      saveBarBtn.addEventListener('click', handleSave);
+      discardBtn.addEventListener('click', function () {
+        applyValuesToForm(initialData);
+        UI.toast('Perubahan dibatalkan.', 'info', 1800);
+      });
+
+      await loadData(false);
+    })();
+  </script>
+</body>
+</html>

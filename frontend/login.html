@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Halaman masuk Portal Kaderisasi untuk akun PAC dan Admin PC IPNU IPPNU Kota Surabaya." />
+  <title>Masuk Dashboard — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-shell="public" data-role="public" data-active="login" data-title="Masuk Dashboard">
+  <div class="pub-shell">
+    <header id="site-header" class="pub-header"></header>
+
+    <main id="view-mount" class="pub-main" tabindex="-1">
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-mark" id="auth-shield"></div>
+            <h1>Masuk Portal Kaderisasi</h1>
+            <p>Gunakan akun PAC atau Admin PC IPNU IPPNU Kota Surabaya.</p>
+          </div>
+
+          <div id="login-notice" class="mb-3" style="display:none;"></div>
+
+          <form id="form-login" novalidate>
+            <div class="field mb-3">
+              <label class="label" for="login-email">Email Akun <span class="required">*</span></label>
+              <input type="email" class="input" id="login-email" autocomplete="email" placeholder="pac@email.com" required />
+            </div>
+
+            <div class="field mb-4">
+              <label class="label" for="login-pw">Password <span class="required">*</span></label>
+              <div class="input-pw-wrap">
+                <input type="password" class="input" id="login-pw" autocomplete="current-password" placeholder="Masukkan password" required />
+                <button type="button" class="pw-toggle" id="login-pw-toggle" aria-label="Tampilkan password">
+                  <span data-icon="eye" data-size="17"></span>
+                </button>
+              </div>
+            </div>
+
+            <div id="login-err" class="mb-3"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-login-submit">
+              <span data-icon="login" data-size="17"></span> Masuk Dashboard
+            </button>
+          </form>
+
+          <div class="mt-4" style="text-align:center;">
+            <a href="index.html" class="btn btn-ghost btn-sm">
+              <span data-icon="arrowLeft" data-size="14"></span> Kembali ke Agenda Publik
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="pub-footer"></footer>
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      const shieldEl = document.getElementById('auth-shield');
+      if (shieldEl) shieldEl.innerHTML = UI.brandShield(28);
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const form = document.getElementById('form-login');
+      const emailInput = document.getElementById('login-email');
+      const pwInput = document.getElementById('login-pw');
+      const pwToggle = document.getElementById('login-pw-toggle');
+      const noticeBox = document.getElementById('login-notice');
+      const errBox = document.getElementById('login-err');
+      const submitBtn = document.getElementById('btn-login-submit');
+
+      let ready = false;
+      let redirecting = false;
+
+      // Cegah native submit jika pengguna menekan Enter sebelum Layout.init selesai
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!ready || redirecting) return;
+
+        errBox.innerHTML = '';
+
+        const email = (emailInput.value || '').trim().toLowerCase();
+        const password = pwInput.value || '';
+
+        if (!email || !password) {
+          errBox.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Email dan password wajib diisi.</div>' +
+            '</div>';
+          return;
+        }
+        if (email.indexOf('@') === -1) {
+          errBox.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>Format email belum valid.</div>' +
+            '</div>';
+          return;
+        }
+
+        UI.setBtnLoading(submitBtn, true, 'Memverifikasi...');
+        try {
+          const res = await API.call(
+            'auth.login',
+            { email: email, password: password },
+            { noAuth: true, ignoreUnauthorized: true }
+          );
+          redirecting = true;
+          UI.setBtnLoading(submitBtn, true, 'Mengalihkan...');
+          Layout.onLoginSuccess(res);
+        } catch (err) {
+          errBox.innerHTML =
+            '<div class="callout callout-danger">' +
+              UI.icon('alert', 16) +
+              '<div>' + UI.esc(err.message) + '</div>' +
+            '</div>';
+          UI.setBtnLoading(submitBtn, false);
+        }
+      });
+
+      pwToggle.addEventListener('click', function () {
+        const show = pwInput.type === 'password';
+        pwInput.type = show ? 'text' : 'password';
+        pwToggle.innerHTML = UI.icon(show ? 'eyeOff' : 'eye', 17);
+        pwToggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      });
+
+      const ctx = await Layout.init({
+        shell: 'public',
+        role: 'public',
+        active: 'login',
+        title: 'Masuk Dashboard',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      // Jika sesi masih aktif, langsung arahkan ke tujuan ?next= atau dashboard sesuai role
+      if (ctx.user) {
+        const next = Layout.safeNextUrl(ctx.getParam('next'));
+        if (next) {
+          const isNextAdmin = /^admin-/i.test(next);
+          const isNextPac = /^pac-/i.test(next);
+          if (
+            (isNextAdmin && Layout.isAdmin(ctx.user)) ||
+            (isNextPac && !Layout.isAdmin(ctx.user)) ||
+            (!isNextAdmin && !isNextPac)
+          ) {
+            redirecting = true;
+            window.location.replace(next);
+            return;
+          }
+        }
+        redirecting = true;
+        window.location.replace(Layout.defaultDashboardUrl(ctx.user));
+        return;
+      }
+
+      // Tampilkan pesan bila dialihkan karena sesi berakhir
+      if (ctx.getParam('expired') === '1') {
+        noticeBox.style.display = 'block';
+        noticeBox.innerHTML =
+          '<div class="callout callout-warning">' +
+            UI.icon('alert', 16) +
+            '<div>Sesi Anda telah berakhir. Silakan masuk kembali untuk melanjutkan.</div>' +
+          '</div>';
+      } else if (Layout.safeNextUrl(ctx.getParam('next'))) {
+        noticeBox.style.display = 'block';
+        noticeBox.innerHTML =
+          '<div class="callout callout-info">' +
+            UI.icon('lock', 16) +
+            '<div>Silakan masuk terlebih dahulu untuk membuka halaman yang dituju.</div>' +
+          '</div>';
+      }
+
+      ready = true;
+      emailInput.focus();
+    })();
+  </script>
+</body>
+</html>
