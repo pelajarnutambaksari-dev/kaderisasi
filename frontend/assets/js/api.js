@@ -1,5 +1,5 @@
 /**
- * api.js
+ * api.js (Revisi)
  * Klien HTTP untuk Google Apps Script Web App (/exec) & manajemen sesi lokal
  * Portal Kaderisasi PC IPNU IPPNU Kota Surabaya.
  */
@@ -76,8 +76,27 @@
     });
   }
 
+  function extractMessage(val, fallback) {
+    if (!val) return fallback || 'Permintaan ditolak oleh server.';
+    if (typeof val === 'string') return val.trim() || fallback || 'Permintaan ditolak oleh server.';
+    if (typeof val === 'object') {
+      if (typeof val.message === 'string' && val.message.trim()) return val.message.trim();
+      if (typeof val.msg === 'string' && val.msg.trim()) return val.msg.trim();
+      if (typeof val.error === 'string' && val.error.trim()) return val.error.trim();
+      if (val.error && typeof val.error === 'object') {
+        return extractMessage(val.error, fallback);
+      }
+      try {
+        return JSON.stringify(val);
+      } catch (e) {
+        return fallback || 'Permintaan ditolak oleh server.';
+      }
+    }
+    return String(val);
+  }
+
   function makeError(message, code, status) {
-    const err = new Error(message || 'Terjadi kesalahan pada server.');
+    const err = new Error(extractMessage(message, 'Terjadi kesalahan pada server.'));
     err.code = code || 'API_ERROR';
     err.status = status || 0;
     return err;
@@ -144,8 +163,12 @@
     }
 
     if (!json || json.ok !== true) {
-      const msg = (json && (json.message || json.error)) || 'Permintaan ditolak oleh server.';
-      const code = (json && json.code) || (response.status === 401 ? 'UNAUTHORIZED' : 'API_ERROR');
+      const rawErr = json && (json.message || json.error);
+      const msg = extractMessage(rawErr, 'Permintaan ditolak oleh server.');
+      const code =
+        (json && json.code) ||
+        (json && json.error && typeof json.error === 'object' && json.error.code) ||
+        (response.status === 401 ? 'UNAUTHORIZED' : 'API_ERROR');
       const err = makeError(msg, code, response.status);
 
       if ((code === 'UNAUTHORIZED' || response.status === 401) && !options.ignoreUnauthorized) {
