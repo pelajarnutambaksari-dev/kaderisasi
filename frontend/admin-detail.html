@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Halaman tinjau dan verifikasi pengajuan kegiatan kaderisasi PAC oleh Admin PC IPNU IPPNU Kota Surabaya." />
+  <title>Tinjau Pengajuan — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .adt-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1.05fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .adt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .adt-sticky-col {
+      position: sticky;
+      top: 78px;
+    }
+
+    .adt-head-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .adt-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .adt-kode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--border, #e2e8f0);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+    }
+    .adt-kode-copy {
+      border: none;
+      background: transparent;
+      padding: 2px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--text-muted, #64748b);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .adt-kode-copy:hover {
+      color: #065f46;
+      background: rgba(6, 95, 70, 0.08);
+    }
+    .adt-pac-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .adt-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text, #0f172a);
+      margin: 0;
+    }
+    .adt-timestamps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    .adt-callout-ok {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .adt-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .adt-card-title svg {
+      color: #065f46;
+      flex-shrink: 0;
+    }
+
+    .adt-link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #065f46;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .adt-link-inline:hover {
+      text-decoration: underline;
+    }
+
+    .adt-poster-box {
+      margin-top: 8px;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 280px;
+      background: #f8fafc;
+    }
+    .adt-poster-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .adt-pdf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .adt-pdf-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+    .adt-pdf-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .adt-pdf-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      word-break: break-word;
+    }
+    .adt-pdf-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 2px;
+    }
+
+    /* Quick status cards di panel verifikasi */
+    .adt-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .adt-status-opt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border, #e2e8f0);
+      background: var(--surface, #ffffff);
+      color: var(--text, #0f172a);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .adt-status-opt:hover {
+      border-color: #94a3b8;
+    }
+    .adt-status-opt.is-active[data-st="Sedang Ditinjau"] {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .adt-status-opt.is-active[data-st="Perlu Revisi"] {
+      border-color: #d97706;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .adt-status-opt.is-active[data-st="Disetujui"] {
+      border-color: #059669;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .adt-status-opt.is-active[data-st="Ditolak"] {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .adt-tpl-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .adt-tpl-chip {
+      border: 1px solid var(--border, #e2e8f0);
+      background: #f8fafc;
+      color: var(--text-muted, #475569);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .adt-tpl-chip:hover {
+      border-color: #10b981;
+      color: #065f46;
+      background: #ecfdf5;
+    }
+
+    /* Linimasa Riwayat */
+    .adt-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .adt-tl-item {
+      position: relative;
+      padding: 0 0 16px 20px;
+      border-left: 2px solid var(--border, #e2e8f0);
+    }
+    .adt-tl-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+    .adt-tl-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .adt-tl-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+    }
+    .adt-tl-time {
+      font-size: 0.74rem;
+      color: var(--text-subtle, #94a3b8);
+      margin-top: 2px;
+    }
+    .adt-tl-note {
+      font-size: 0.8rem;
+      color: var(--text-muted, #64748b);
+      margin-top: 4px;
+      line-height: 1.45;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    @media (max-width: 980px) {
+      .adt-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .adt-sticky-col {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="admin_pc" data-active="admin-pengajuan" data-title="Tinjau Pengajuan">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1 id="adt-page-title">Tinjau Pengajuan</h1>
+            <p class="page-head-sub" id="adt-page-sub">Pemeriksaan kelengkapan surat permohonan PDF dan penetapan keputusan verifikasi PC.</p>
+          </div>
+          <div class="action-row">
+            <a href="admin-pengajuan.html" class="btn btn-outline btn-sm">
+              <span data-icon="arrowLeft" data-size="15"></span> Daftar Pengajuan
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="adt-refresh-btn" style="display:none;">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+          </div>
+        </div>
+
+        <div id="adt-mount"></div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const mount = document.getElementById('adt-mount');
+      const pageTitleEl = document.getElementById('adt-page-title');
+      const pageSubEl = document.getElementById('adt-page-sub');
+      const refreshBtn = document.getElementById('adt-refresh-btn');
+
+      const NOTE_TEMPLATES = {
+        'Sedang Ditinjau': [
+          'Berkas sedang dalam proses pemeriksaan kelengkapan administrasi oleh Bidang Kaderisasi PC.',
+        ],
+        'Perlu Revisi': [
+          'Tanda tangan atau stempel pada surat permohonan PDF belum lengkap.',
+          'Tanggal atau lokasi pada surat belum sesuai dengan data yang diinput.',
+          'Lampirkan kop surat dan susunan panitia lengkap dalam satu file PDF.',
+        ],
+        'Disetujui': [
+          'Berkas lengkap dan memenuhi syarat. Silakan dilaksanakan sesuai pedoman kaderisasi PC.',
+        ],
+        'Ditolak': [
+          'Jadwal berbenturan dengan agenda prioritas atau belum memenuhi syarat pelaksanaan.',
+          'Pengajuan belum dapat disetujui karena berkas tidak dilengkapi hingga batas waktu.',
+        ],
+      };
+
+      mount.innerHTML = UI.skeletonRows(6);
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'admin_pc',
+        active: 'admin-pengajuan',
+        title: 'Tinjau Pengajuan',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      const ref = (ctx.getParam('ref') || ctx.getParam('id') || '').trim();
+      if (!ref) {
+        mount.innerHTML = UI.emptyState(
+          'file',
+          'Kode Pengajuan Tidak Ditemukan',
+          'Pilih salah satu pengajuan dari daftar verifikasi untuk mulai meninjau.',
+          '<a href="admin-pengajuan.html" class="btn btn-primary btn-sm">Buka Verifikasi Pengajuan</a>'
+        );
+        return;
+      }
+
+      refreshBtn.style.display = 'inline-flex';
+
+      let currentRec = null;
+
+      function safeWaUrl(phone, text) {
+        let digits = String(phone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('0') === 0) digits = '62' + digits.slice(1);
+        if (digits.length < 9) return '';
+        return 'https://wa.me/' + digits + (text ? '?text=' + encodeURIComponent(text) : '');
+      }
+
+      function buildStatusCallout(rec) {
+        const st = String(rec.status || '').trim().toLowerCase();
+        const note = String(rec.catatan_pc || rec.catatan_admin || rec.catatan_revisi || '').trim();
+
+        if (st === 'disetujui') {
+          return (
+            '<div class="callout adt-callout-ok">' +
+              UI.icon('checkCircle', 19) +
+              '<div style="flex:1;min-width:0;">' +
+                '<strong>Status Saat Ini: Disetujui</strong>' +
+                '<div style="margin-top:4px;white-space:pre-line;">' +
+                  UI.esc(note || 'Kegiatan ini sudah disetujui PC.') +
+                '</div>' +
+                '<div class="action-row mt-3">' +
+                  '<a href="admin-agenda.html" class="btn btn-outline btn-sm">' + UI.icon('calendar', 14) + ' Kelola Agenda Publik</a>' +
+                  '<a href="index.html" class="btn btn-ghost btn-sm">' + UI.icon('globe', 14) + ' Lihat Portal Publik</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (st === 'perlu revisi') {
+          return (
+            '<div class="callout callout-warning">' +
+              UI.icon('alert', 19) +
+              '<div style="flex:1;min-width:0;">' +
+                '<strong>Status Saat Ini: Menunggu Revisi PAC</strong>' +
+                '<div style="margin-top:4px;white-space:pre-line;">' +
+                  UI.esc(note || 'Admin PC meminta perbaikan data atau surat permohonan.') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (st === 'ditolak') {
+          return (
+            '<div class="callout callout-danger">' +
+              UI.icon('x', 19) +
+              '<div style="flex:1;min-width:0;">' +
+                '<strong>Status Saat Ini: Ditolak</strong>' +
+                '<div style="margin-top:4px;white-space:pre-line;">' +
+                  UI.esc(note || 'Pengajuan ini telah ditolak.') +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="callout callout-info">' +
+            UI.icon('inbox', 18) +
+            '<div style="flex:1;min-width:0;">' +
+              '<strong>' + (st === 'sedang ditinjau' ? 'Sedang Ditinjau' : 'Menunggu Verifikasi') + '</strong>' +
+              '<div style="margin-top:4px;">Periksa surat permohonan PDF dan kesesuaian jadwal, lalu tetapkan keputusan pada panel sebelah kanan.</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildTimelineHtml(rec, rawHistory) {
+        const list = Array.isArray(rawHistory) && rawHistory.length
+          ? rawHistory.slice()
+          : [
+              {
+                status: rec.status || 'Diajukan',
+                created_at: rec.updated_at || rec.created_at || '',
+                catatan: rec.catatan_pc || rec.catatan_admin || '',
+                oleh: rec.verified_by || '',
+              },
+            ];
+
+        if (
+          rawHistory.length === 0 &&
+          rec.created_at &&
+          rec.updated_at &&
+          rec.created_at !== rec.updated_at
+        ) {
+          list.push({
+            status: 'Diajukan',
+            created_at: rec.created_at,
+            catatan: 'Pengajuan pertama dikirim oleh PAC.',
+            oleh: rec.nama_pac || '',
+          });
+        }
+
+        list.sort(function (a, b) {
+          const ta = new Date(a.created_at || a.timestamp || a.waktu || 0).getTime() || 0;
+          const tb = new Date(b.created_at || b.timestamp || b.waktu || 0).getTime() || 0;
+          return tb - ta;
+        });
+
+        return (
+          '<div class="adt-timeline">' +
+            list.map(function (item) {
+              const title = item.status || item.aksi || item.label || 'Pembaruan Status';
+              const timeStr = item.created_at || item.timestamp || item.waktu || '';
+              const note = item.catatan || item.keterangan || item.pesan || '';
+              const actor = item.oleh || item.actor_name || item.admin_name || '';
+
+              return (
+                '<div class="adt-tl-item">' +
+                  '<div class="adt-tl-title">' + UI.esc(title) + '</div>' +
+                  '<div class="adt-tl-time">' +
+                    UI.esc(timeStr ? UI.formatDateTime(timeStr) : '-') +
+                    (actor ? ' &bull; ' + UI.esc(actor) : '') +
+                  '</div>' +
+                  (note ? '<div class="adt-tl-note">' + UI.esc(note) + '</div>' : '') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>'
+        );
+      }
+
+      function renderDetail(res) {
+        const rec = (res && res.pengajuan) ? res.pengajuan : res;
+        if (!rec || (!rec.id && !rec.kode_tiket)) {
+          mount.innerHTML = UI.emptyState(
+            'inbox',
+            'Data Pengajuan Tidak Ditemukan',
+            'Pengajuan dengan kode "' + ref + '" tidak ditemukan di server.',
+            '<a href="admin-pengajuan.html" class="btn btn-primary btn-sm">Kembali ke Daftar</a>'
+          );
+          return;
+        }
+
+        currentRec = rec;
+        const rawHistory = (res && (res.riwayat || res.history || res.logs)) || rec.riwayat || rec.history || [];
+        const id = rec.id || rec.kode_tiket || ref;
+        const kode = rec.kode_tiket || ref;
+        const namaPac = String(rec.nama_pac || rec.pac_nama || '').trim();
+        const judul = rec.judul || rec.nama_kegiatan || 'Kegiatan Kaderisasi';
+        const curStatus = String(rec.status || 'Diajukan').trim();
+        const curNote = String(rec.catatan_pc || rec.catatan_admin || rec.catatan_revisi || '').trim();
+
+        const defaultDecision = ['Sedang Ditinjau', 'Perlu Revisi', 'Disetujui', 'Ditolak'].indexOf(curStatus) !== -1
+          ? curStatus
+          : 'Sedang Ditinjau';
+
+        // Sinkron judul halaman & topbar
+        pageTitleEl.textContent = judul;
+        pageSubEl.textContent = 'Kode Tiket ' + kode + (namaPac ? ' — ' + namaPac : '') + '.';
+        document.title = 'Tinjau ' + kode + ' — ' + ((window.APP_CONFIG && window.APP_CONFIG.APP_SHORT) || 'Kaderisasi Surabaya');
+        const topTitle = document.getElementById('app-topbar-title');
+        if (topTitle) topTitle.textContent = 'Tinjau ' + kode;
+
+        const tglRange = UI.formatDateRange(rec.tgl_mulai, rec.tgl_selesai);
+        const createdText = rec.created_at ? UI.formatDateTime(rec.created_at) : '-';
+        const updatedText = rec.updated_at ? UI.formatDateTime(rec.updated_at) : createdText;
+        const pesertaText = rec.estimasi_peserta ? rec.estimasi_peserta + ' orang' : '-';
+        const cpNama = rec.nama_cp || rec.nama_pic || '-';
+        const cpWa = rec.kontak_cp || rec.kontak_wa || rec.no_wa || '';
+        const waGreeting =
+          'Assalamu\'alaikum rekan ' + (cpNama !== '-' ? cpNama : '') +
+          ' (' + (namaPac || 'PAC') + '). Terkait pengajuan ' + kode +
+          ' ("' + judul + '"), status saat ini: ' + curStatus +
+          (curNote ? '.\nCatatan PC: ' + curNote : '.');
+        const waUrl = safeWaUrl(cpWa, waGreeting);
+        const formUrl = UI.safeUrl(rec.url_google_form);
+        const posterUrl = UI.safeUrl(rec.url_poster);
+        const fileUrl = rec.url_surat || rec.drive_url || rec.file_url || '';
+        const safeDriveUrl = UI.safeUrl(fileUrl);
+        const fileName = rec.nama_file_surat || rec.file_name || ('Surat Permohonan - ' + kode + '.pdf');
+        const fileSize = rec.ukuran_file_surat || rec.size_bytes || 0;
+        const hasPdf = Boolean(fileUrl || rec.drive_file_id || rec.file_id || rec.nama_file_surat);
+        const catatanPac = String(rec.catatan_pac || '').trim();
+        const isPublished = rec.publish_agenda === false ? false : true;
+
+        mount.innerHTML =
+          '<div class="adt-layout">' +
+            '<!-- KOLOM UTAMA: DATA & PDF -->' +
+            '<div class="adt-stack">' +
+              '<section class="card adt-head-card">' +
+                '<div class="adt-head-top">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="adt-kode-pill mono">' +
+                      UI.esc(kode) +
+                      '<button type="button" class="adt-kode-copy" id="btn-copy-kode" aria-label="Salin kode tiket">' + UI.icon('copy', 13) + '</button>' +
+                    '</span>' +
+                    (namaPac ? '<span class="adt-pac-tag">' + UI.esc(namaPac) + '</span>' : '') +
+                    (rec.jenjang ? UI.jenjangPill(rec.jenjang) : '') +
+                    (rec.banom ? UI.banomPill(rec.banom) : '') +
+                  '</div>' +
+                  UI.statusBadge(curStatus) +
+                '</div>' +
+                '<h2 class="adt-title">' + UI.esc(judul) + '</h2>' +
+                '<div class="adt-timestamps">' +
+                  '<span>Diajukan: ' + UI.esc(createdText) + '</span>' +
+                  '<span>Diperbarui: ' + UI.esc(updatedText) + '</span>' +
+                '</div>' +
+              '</section>' +
+
+              buildStatusCallout(rec) +
+
+              '<section class="card">' +
+                '<h3 class="adt-card-title">' + UI.icon('file', 17) + '<span>Surat Permohonan (PDF)</span></h3>' +
+                (hasPdf
+                  ? '<div class="adt-pdf-row">' +
+                      '<div class="adt-pdf-meta">' +
+                        '<div class="adt-pdf-icon">' + UI.icon('file', 20) + '</div>' +
+                        '<div style="min-width:0;">' +
+                          '<div class="adt-pdf-name">' + UI.esc(fileName) + '</div>' +
+                          '<div class="adt-pdf-sub">Dokumen PDF' + (fileSize ? ' &bull; ' + UI.esc(UI.formatBytes(fileSize)) : '') + '</div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="action-row">' +
+                        '<button type="button" class="btn btn-primary btn-sm" id="btn-preview-pdf">' + UI.icon('eye', 15) + ' Pratinjau / Unduh</button>' +
+                        (safeDriveUrl
+                          ? '<a href="' + UI.esc(safeDriveUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Drive ' + UI.icon('external', 13) + '</a>'
+                          : '') +
+                      '</div>' +
+                    '</div>'
+                  : '<p class="text-sm text-muted">Belum ada berkas PDF yang terlampir pada pengajuan ini.</p>') +
+              '</section>' +
+
+              '<section class="card">' +
+                '<h3 class="adt-card-title">' + UI.icon('calendar', 17) + '<span>Rincian Pengajuan Kegiatan</span></h3>' +
+                '<div class="detail-grid">' +
+                  '<div class="detail-kv"><div class="detail-k">PAC Pengaju</div><div class="detail-v">' + UI.esc(namaPac || '-') + '</div></div>' +
+                  '<div class="detail-kv"><div class="detail-k">Jenjang &amp; Banom</div><div class="detail-v">' + UI.esc((rec.jenjang || '-') + ' • ' + (rec.banom || '-')) + '</div></div>' +
+                  '<div class="detail-kv"><div class="detail-k">Tanggal Pelaksanaan</div><div class="detail-v">' + UI.esc(tglRange) + '</div></div>' +
+                  '<div class="detail-kv"><div class="detail-k">Estimasi Peserta</div><div class="detail-v">' + UI.esc(pesertaText) + '</div></div>' +
+                  '<div class="detail-kv detail-kv-full"><div class="detail-k">Lokasi / Tempat</div><div class="detail-v break-word">' + UI.esc(rec.lokasi || '-') + '</div></div>' +
+                  '<div class="detail-kv"><div class="detail-k">Narahubung (CP)</div><div class="detail-v">' + UI.esc(cpNama) + '</div></div>' +
+                  '<div class="detail-kv"><div class="detail-k">No. WhatsApp CP</div><div class="detail-v">' +
+                    (waUrl
+                      ? '<a class="adt-link-inline" href="' + UI.esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + UI.icon('message', 14) + ' ' + UI.esc(cpWa) + '</a>'
+                      : UI.esc(cpWa || '-')) +
+                  '</div></div>' +
+                  (formUrl
+                    ? '<div class="detail-kv detail-kv-full"><div class="detail-k">Link Pendaftaran (Google Form)</div><div class="detail-v">' +
+                        '<a class="adt-link-inline" href="' + UI.esc(formUrl) + '" target="_blank" rel="noopener noreferrer">' + UI.esc(formUrl) + ' ' + UI.icon('external', 13) + '</a>' +
+                      '</div></div>'
+                    : '') +
+                  (posterUrl
+                    ? '<div class="detail-kv detail-kv-full"><div class="detail-k">Poster / Pamflet</div><div class="detail-v">' +
+                        '<a class="adt-link-inline" href="' + UI.esc(posterUrl) + '" target="_blank" rel="noopener noreferrer">Buka Tautan Poster ' + UI.icon('external', 13) + '</a>' +
+                        '<div class="adt-poster-box" id="adt-poster-wrap">' +
+                          '<img id="adt-poster-img" src="' + UI.esc(posterUrl) + '" alt="Poster ' + UI.esc(judul) + '" loading="lazy" />' +
+                        '</div>' +
+                      '</div></div>'
+                    : '') +
+                  (catatanPac
+                    ? '<div class="detail-kv detail-kv-full"><div class="detail-k">Catatan dari PAC</div><div class="detail-v" style="font-weight:400;white-space:pre-line;">' + UI.esc(catatanPac) + '</div></div>'
+                    : '') +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+
+            '<!-- KOLOM KANAN: PANEL VERIFIKASI & RIWAYAT -->' +
+            '<div class="adt-stack adt-sticky-col">' +
+              '<section class="card" aria-label="Panel Keputusan Verifikasi">' +
+                '<h3 class="adt-card-title">' + UI.icon('checkCircle', 17) + '<span>Keputusan Verifikasi PC</span></h3>' +
+
+                '<form id="form-verify" novalidate>' +
+                  '<div class="adt-status-grid" role="group" aria-label="Pilih Status Keputusan">' +
+                    '<button type="button" class="adt-status-opt" data-st="Sedang Ditinjau">' + UI.icon('eye', 14) + ' Ditinjau</button>' +
+                    '<button type="button" class="adt-status-opt" data-st="Perlu Revisi">' + UI.icon('alert', 14) + ' Revisi</button>' +
+                    '<button type="button" class="adt-status-opt" data-st="Disetujui">' + UI.icon('check', 14) + ' Setujui</button>' +
+                    '<button type="button" class="adt-status-opt" data-st="Ditolak">' + UI.icon('x', 14) + ' Tolak</button>' +
+                  '</div>' +
+
+                  '<div class="field mb-3">' +
+                    '<label class="label" for="ver-status">Status Keputusan <span class="required">*</span></label>' +
+                    '<select class="select" id="ver-status" required>' +
+                      '<option value="Sedang Ditinjau">Sedang Ditinjau</option>' +
+                      '<option value="Perlu Revisi">Perlu Revisi</option>' +
+                      '<option value="Disetujui">Disetujui</option>' +
+                      '<option value="Ditolak">Ditolak</option>' +
+                    '</select>' +
+                  '</div>' +
+
+                  '<label class="toggle-card mb-3" id="ver-publish-wrap" style="display:none;">' +
+                    '<div>' +
+                      '<div class="font-bold text-sm">Terbitkan ke Agenda Publik</div>' +
+                      '<div class="hint">Tampilkan jadwal ini otomatis pada beranda portal publik.</div>' +
+                    '</div>' +
+                    '<span class="switch">' +
+                      '<input type="checkbox" id="ver-publish"' + (isPublished ? ' checked' : '') + ' />' +
+                      '<span class="switch-track"></span>' +
+                    '</span>' +
+                  '</label>' +
+
+                  '<div class="field mb-3">' +
+                    '<label class="label" for="ver-note">Catatan Admin PC <span class="required" id="ver-note-req" style="display:none;">*</span></label>' +
+                    '<textarea class="textarea" id="ver-note" maxlength="2000" placeholder="Tuliskan hasil pemeriksaan, poin revisi, atau arahan untuk panitia PAC...">' + UI.esc(curNote) + '</textarea>' +
+                    '<span class="hint" id="ver-note-hint">Catatan akan terlihat oleh PAC dan dikirim pada notifikasi.</span>' +
+                    '<div class="adt-tpl-wrap" id="ver-tpl-wrap"></div>' +
+                  '</div>' +
+
+                  '<div id="ver-err" class="mb-3"></div>' +
+
+                  '<button type="submit" class="btn btn-primary btn-block" id="btn-ver-save">' +
+                    UI.icon('check', 16) + ' Simpan Keputusan' +
+                  '</button>' +
+                '</form>' +
+
+                (waUrl
+                  ? '<div class="mt-3" style="padding-top:12px;border-top:1px solid var(--border,#e2e8f0);">' +
+                      '<a href="' + UI.esc(waUrl) + '" target="_blank" rel="noopener noreferrer" id="btn-wa-cp" class="btn btn-outline btn-sm btn-block" style="justify-content:center;">' +
+                        UI.icon('message', 15) + ' Kabari CP via WhatsApp' +
+                      '</a>' +
+                    '</div>'
+                  : '') +
+              '</section>' +
+
+              '<section class="card">' +
+                '<h3 class="adt-card-title">' + UI.icon('history', 17) + '<span>Riwayat Status</span></h3>' +
+                buildTimelineHtml(rec, rawHistory) +
+              '</section>' +
+            '</div>' +
+          '</div>';
+
+        // Binding aksi salin, PDF & poster
+        const copyBtn = document.getElementById('btn-copy-kode');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            UI.copyText(kode, 'Kode tiket');
+          });
+        }
+
+        const pdfBtn = document.getElementById('btn-preview-pdf');
+        if (pdfBtn) {
+          pdfBtn.addEventListener('click', function () {
+            Layout.openPdfPreviewModal(id, fileUrl, kode, pdfBtn);
+          });
+        }
+
+        const posterImg = document.getElementById('adt-poster-img');
+        const posterWrap = document.getElementById('adt-poster-wrap');
+        if (posterImg && posterWrap) {
+          posterImg.addEventListener('error', function () {
+            posterWrap.style.display = 'none';
+          });
+        }
+
+        // Binding form verifikasi
+        const form = document.getElementById('form-verify');
+        const stSelect = document.getElementById('ver-status');
+        const stButtons = mount.querySelectorAll('.adt-status-opt');
+        const pubWrap = document.getElementById('ver-publish-wrap');
+        const pubCheck = document.getElementById('ver-publish');
+        const noteEl = document.getElementById('ver-note');
+        const noteReq = document.getElementById('ver-note-req');
+        const noteHint = document.getElementById('ver-note-hint');
+        const tplWrap = document.getElementById('ver-tpl-wrap');
+        const verErr = document.getElementById('ver-err');
+        const saveBtn = document.getElementById('btn-ver-save');
+        const waBtn = document.getElementById('btn-wa-cp');
+
+        function refreshWaLink() {
+          if (!waBtn) return;
+          const stVal = stSelect.value;
+          const noteVal = (noteEl.value || '').trim();
+          const msg =
+            'Assalamu\'alaikum rekan ' + (cpNama !== '-' ? cpNama : '') +
+            ' (' + (namaPac || 'PAC') + '). Terkait pengajuan ' + kode +
+            ' ("' + judul + '"), status: ' + stVal +
+            (noteVal ? '.\nCatatan PC: ' + noteVal : '.');
+          const updatedUrl = safeWaUrl(cpWa, msg);
+          if (updatedUrl) waBtn.href = updatedUrl;
+        }
+
+        function syncDecisionUi(val) {
+          stSelect.value = val;
+          stButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b.dataset.st === val);
+          });
+
+          const isApprove = val === 'Disetujui';
+          const isNeedNote = val === 'Perlu Revisi' || val === 'Ditolak';
+
+          pubWrap.style.display = isApprove ? 'flex' : 'none';
+          noteReq.style.display = isNeedNote ? 'inline' : 'none';
+          noteHint.textContent = isNeedNote
+            ? 'Wajib diisi agar PAC mengetahui poin yang perlu diperbaiki atau alasan penolakan.'
+            : 'Catatan akan terlihat oleh PAC dan dikirim pada notifikasi.';
+
+          saveBtn.className = 'btn btn-block ' + (val === 'Ditolak' ? 'btn-danger' : 'btn-primary');
+          saveBtn.innerHTML = UI.icon(val === 'Ditolak' ? 'x' : 'check', 16) + ' Simpan Keputusan';
+
+          const templates = NOTE_TEMPLATES[val] || [];
+          tplWrap.innerHTML = templates.map(function (t, i) {
+            const label = t.length > 42 ? t.slice(0, 42) + '…' : t;
+            return '<button type="button" class="adt-tpl-chip" data-tpl-idx="' + i + '">+ ' + UI.esc(label) + '</button>';
+          }).join('');
+
+          tplWrap.querySelectorAll('.adt-tpl-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              const text = templates[Number(chip.dataset.tplIdx)] || '';
+              if (!text) return;
+              const cur = (noteEl.value || '').trim();
+              noteEl.value = cur && cur.indexOf(text) === -1 ? cur + '\n' + text : text;
+              noteEl.focus();
+              refreshWaLink();
+            });
+          });
+
+          refreshWaLink();
+        }
+
+        stButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            syncDecisionUi(btn.dataset.st);
+          });
+        });
+        stSelect.addEventListener('change', function () {
+          syncDecisionUi(stSelect.value);
+        });
+        noteEl.addEventListener('input', refreshWaLink);
+
+        syncDecisionUi(defaultDecision);
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          verErr.innerHTML = '';
+
+          const nextStatus = stSelect.value;
+          const note = (noteEl.value || '').trim();
+          const publishAgenda = nextStatus === 'Disetujui' ? Boolean(pubCheck.checked) : false;
+
+          if ((nextStatus === 'Perlu Revisi' || nextStatus === 'Ditolak') && note.length < 5) {
+            verErr.innerHTML =
+              '<div class="callout callout-danger">' +
+                UI.icon('alert', 16) +
+                '<div>Catatan Admin PC minimal 5 karakter wajib diisi untuk status <strong>' + UI.esc(nextStatus) + '</strong>.</div>' +
+              '</div>';
+            noteEl.focus();
+            return;
+          }
+
+          if (nextStatus === 'Disetujui' || nextStatus === 'Ditolak') {
+            const ok = await UI.confirm({
+              title: nextStatus === 'Disetujui' ? 'Setujui Pengajuan?' : 'Tolak Pengajuan?',
+              message:
+                nextStatus === 'Disetujui'
+                  ? 'Pengajuan ' + kode + ' akan ditandai Disetujui' + (publishAgenda ? ' dan diterbitkan ke Agenda Publik.' : '.')
+                  : 'Pengajuan ' + kode + ' akan ditandai Ditolak beserta catatan Anda kepada PAC.',
+              confirmText: nextStatus === 'Disetujui' ? 'Ya, Setujui' : 'Ya, Tolak',
+              danger: nextStatus === 'Ditolak',
+            });
+            if (!ok) return;
+          }
+
+          UI.setBtnLoading(saveBtn, true, 'Menyimpan...');
+          try {
+            const res = await API.call('pengajuan.updateStatus', {
+              id: id,
+              ref: kode,
+              status: nextStatus,
+              catatan_pc: note,
+              publish_agenda: publishAgenda,
+            });
+
+            // Bersihkan cache publik agar Agenda Publik langsung sinkron
+            Layout.invalidatePublicCache();
+
+            UI.toast('Status pengajuan diperbarui menjadi ' + nextStatus + '.', 'success', 3200);
+
+            if (res && (res.pengajuan || res.id || res.kode_tiket)) {
+              renderDetail(res);
+            } else {
+              await loadDetail(false);
+            }
+          } catch (err) {
+            verErr.innerHTML =
+              '<div class="callout callout-danger">' +
+                UI.icon('alert', 16) +
+                '<div>' + UI.esc(err.message) + '</div>' +
+              '</div>';
+          } finally {
+            UI.setBtnLoading(saveBtn, false);
+          }
+        });
+      }
+
+      async function loadDetail(isManual) {
+        if (isManual) UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const res = await API.call('pengajuan.detail', { ref: ref, id: ref });
+          renderDetail(res);
+          if (isManual) UI.toast('Data pengajuan diperbarui.', 'success', 2000);
+        } catch (err) {
+          if (isManual) UI.toast(err.message, 'error');
+          if (!currentRec) {
+            Layout.renderErrorBox(mount, err.message, function () {
+              mount.innerHTML = UI.skeletonRows(6);
+              loadDetail(false);
+            });
+          }
+        } finally {
+          if (isManual) UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      refreshBtn.addEventListener('click', function () {
+        loadDetail(true);
+      });
+
+      await loadDetail(false);
+    })();
+  </script>
+</body>
+</html>

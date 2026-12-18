@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="description" content="Daftar pengajuan kegiatan kaderisasi akun PAC Portal Kaderisasi PC IPNU IPPNU Kota Surabaya." />
+  <title>Pengajuan Saya — Kaderisasi Surabaya</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .pg-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pg-chip-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .chip.active .pg-chip-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .pg-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+
+    /* Tabel desktop */
+    .pg-table-wrap {
+      overflow-x: auto;
+    }
+    .pg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .pg-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted, #64748b);
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      white-space: nowrap;
+    }
+    .pg-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border, #e2e8f0);
+      vertical-align: top;
+    }
+    .pg-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .pg-table tbody tr:hover {
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .pg-title-link {
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      text-decoration: none;
+      display: inline-block;
+      line-height: 1.35;
+    }
+    .pg-title-link:hover {
+      color: #065f46;
+      text-decoration: underline;
+    }
+    .pg-note-snip {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .pg-note-snip svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pg-sub-meta {
+      margin-top: 4px;
+      font-size: 0.77rem;
+      color: var(--text-muted, #64748b);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pg-actions-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Kartu mobile */
+    .pg-card-list {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pg-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pg-card.is-revisi {
+      border-color: #f59e0b;
+    }
+    .pg-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pg-card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text, #0f172a);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+    .pg-card-title:hover {
+      color: #065f46;
+    }
+    .pg-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.81rem;
+      color: var(--text-muted, #64748b);
+    }
+    .pg-card-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pg-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border, #e2e8f0);
+    }
+
+    @media (max-width: 860px) {
+      .pg-desktop-only { display: none; }
+      .pg-card-list { display: flex; }
+    }
+  </style>
+</head>
+<body data-shell="app" data-role="pac" data-active="pac-pengajuan" data-title="Pengajuan Saya">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menu Navigasi"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <main id="view-mount" class="app-content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h1>Pengajuan Saya</h1>
+            <p class="page-head-sub">Pantau status verifikasi, catatan revisi, dan riwayat pengajuan kegiatan PAC Anda.</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline btn-sm" id="pac-pg-refresh">
+              <span data-icon="refresh" data-size="15"></span> Segarkan
+            </button>
+            <a href="pac-pengajuan-baru.html" class="btn btn-primary btn-sm">
+              <span data-icon="plus" data-size="15"></span> Ajukan Kegiatan
+            </a>
+          </div>
+        </div>
+
+        <!-- Filter Chip Status -->
+        <div class="pg-status-bar" id="pg-status-chips" role="group" aria-label="Filter Status Pengajuan">
+          <button type="button" class="chip active" data-pg-status="">Semua <span class="pg-chip-count" id="cnt-all">0</span></button>
+          <button type="button" class="chip" data-pg-status="Diajukan">Diajukan <span class="pg-chip-count" id="cnt-diajukan">0</span></button>
+          <button type="button" class="chip" data-pg-status="Sedang Ditinjau">Sedang Ditinjau <span class="pg-chip-count" id="cnt-ditinjau">0</span></button>
+          <button type="button" class="chip" data-pg-status="Perlu Revisi">Perlu Revisi <span class="pg-chip-count" id="cnt-revisi">0</span></button>
+          <button type="button" class="chip" data-pg-status="Disetujui">Disetujui <span class="pg-chip-count" id="cnt-disetujui">0</span></button>
+          <button type="button" class="chip" data-pg-status="Ditolak">Ditolak <span class="pg-chip-count" id="cnt-ditolak">0</span></button>
+        </div>
+
+        <!-- Pencarian & Filter Tambahan -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span data-icon="search" data-size="16"></span>
+            <input type="search" class="input" id="pac-pg-q" placeholder="Cari kode tiket, judul kegiatan, atau lokasi..." />
+          </div>
+          <select class="select" id="pac-pg-jenjang" style="width:auto;min-width:155px;" aria-label="Filter Jenjang">
+            <option value="">Semua Jenjang</option>
+            <option value="MAKESTA">MAKESTA</option>
+            <option value="LAKMUD">LAKMUD</option>
+          </select>
+          <select class="select" id="pac-pg-sort" style="width:auto;min-width:185px;" aria-label="Urutkan Pengajuan">
+            <option value="updated_desc">Terbaru Diperbarui</option>
+            <option value="tgl_asc">Jadwal Terdekat</option>
+            <option value="tgl_desc">Jadwal Terjauh</option>
+          </select>
+        </div>
+
+        <div class="pg-meta-row" id="pg-result-meta" style="display:none;">
+          <span id="pg-result-text"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="pg-reset-filter" style="display:none;">
+            <span data-icon="x" data-size="14"></span> Reset Filter
+          </button>
+        </div>
+
+        <div id="pac-pg-mount"></div>
+      </main>
+    </div>
+
+    <nav id="site-bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      document.querySelectorAll('[data-icon]').forEach(function (el) {
+        el.outerHTML = UI.icon(el.dataset.icon, Number(el.dataset.size) || 16);
+      });
+
+      const KNOWN_STATUSES = ['Diajukan', 'Sedang Ditinjau', 'Perlu Revisi', 'Disetujui', 'Ditolak'];
+
+      const mount = document.getElementById('pac-pg-mount');
+      const refreshBtn = document.getElementById('pac-pg-refresh');
+      const statusBtns = document.querySelectorAll('[data-pg-status]');
+      const qInput = document.getElementById('pac-pg-q');
+      const jenjangSelect = document.getElementById('pac-pg-jenjang');
+      const sortSelect = document.getElementById('pac-pg-sort');
+      const resultMeta = document.getElementById('pg-result-meta');
+      const resultText = document.getElementById('pg-result-text');
+      const resetBtn = document.getElementById('pg-reset-filter');
+
+      mount.innerHTML = UI.skeletonRows(5);
+
+      const filter = {
+        status: '',
+        q: '',
+        jenjang: '',
+        sort: 'updated_desc',
+      };
+      let allItems = [];
+      let hasLoaded = false;
+
+      const ctx = await Layout.init({
+        shell: 'app',
+        role: 'pac',
+        active: 'pac-pengajuan',
+        title: 'Pengajuan Saya',
+        loadPublic: false,
+      });
+      if (!ctx) return;
+
+      // Baca filter awal dari URL (?status=...&jenjang=...&q=...)
+      function normalizeStatus(raw) {
+        const low = String(raw || '').trim().toLowerCase();
+        for (let i = 0; i < KNOWN_STATUSES.length; i++) {
+          if (KNOWN_STATUSES[i].toLowerCase() === low) return KNOWN_STATUSES[i];
+        }
+        return '';
+      }
+
+      const initStatus = normalizeStatus(ctx.getParam('status'));
+      const initJenjang = String(ctx.getParam('jenjang') || '').trim().toUpperCase();
+      const initQ = String(ctx.getParam('q') || '').trim();
+
+      if (initStatus) filter.status = initStatus;
+      if (initJenjang === 'MAKESTA' || initJenjang === 'LAKMUD') {
+        filter.jenjang = initJenjang;
+        jenjangSelect.value = initJenjang;
+      }
+      if (initQ) {
+        filter.q = initQ;
+        qInput.value = initQ;
+      }
+
+      function syncChipUI() {
+        statusBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.pgStatus === filter.status);
+        });
+      }
+
+      function syncUrl() {
+        if (!window.history || !window.history.replaceState) return;
+        const params = new URLSearchParams();
+        if (filter.status) params.set('status', filter.status);
+        if (filter.jenjang) params.set('jenjang', filter.jenjang);
+        if (filter.q.trim()) params.set('q', filter.q.trim());
+        const qs = params.toString();
+        window.history.replaceState(null, '', 'pac-pengajuan.html' + (qs ? '?' + qs : ''));
+      }
+
+      function extractList(res) {
+        if (Array.isArray(res)) return res;
+        if (res && Array.isArray(res.pengajuan)) return res.pengajuan;
+        if (res && Array.isArray(res.items)) return res.items;
+        return [];
+      }
+
+      function updateCounts() {
+        const counts = {
+          all: allItems.length,
+          diajukan: 0,
+          ditinjau: 0,
+          revisi: 0,
+          disetujui: 0,
+          ditolak: 0,
+        };
+
+        allItems.forEach(function (it) {
+          const st = String(it.status || '').trim().toLowerCase();
+          if (st === 'diajukan') counts.diajukan += 1;
+          else if (st === 'sedang ditinjau') counts.ditinjau += 1;
+          else if (st === 'perlu revisi') counts.revisi += 1;
+          else if (st === 'disetujui') counts.disetujui += 1;
+          else if (st === 'ditolak') counts.ditolak += 1;
+        });
+
+        document.getElementById('cnt-all').textContent = String(counts.all);
+        document.getElementById('cnt-diajukan').textContent = String(counts.diajukan);
+        document.getElementById('cnt-ditinjau').textContent = String(counts.ditinjau);
+        document.getElementById('cnt-revisi').textContent = String(counts.revisi);
+        document.getElementById('cnt-disetujui').textContent = String(counts.disetujui);
+        document.getElementById('cnt-ditolak').textContent = String(counts.ditolak);
+      }
+
+      function sortList(list) {
+        const copy = list.slice();
+        copy.sort(function (a, b) {
+          if (filter.sort === 'tgl_asc' || filter.sort === 'tgl_desc') {
+            const da = String(a.tgl_mulai || '');
+            const db = String(b.tgl_mulai || '');
+            if (da === db) return 0;
+            if (!da) return 1;
+            if (!db) return -1;
+            return filter.sort === 'tgl_asc'
+              ? da.localeCompare(db)
+              : db.localeCompare(da);
+          }
+          const ta = new Date(a.updated_at || a.created_at || 0).getTime() || 0;
+          const tb = new Date(b.updated_at || b.created_at || 0).getTime() || 0;
+          return tb - ta;
+        });
+        return copy;
+      }
+
+      function hasActiveFilter() {
+        return Boolean(filter.status || filter.jenjang || filter.q.trim());
+      }
+
+      function renderNoteSnippet(it) {
+        const st = String(it.status || '').trim().toLowerCase();
+        const note = String(it.catatan_pc || it.catatan_admin || it.catatan_revisi || '').trim();
+        if (!note || st !== 'perlu revisi') return '';
+        const shortNote = note.length > 110 ? note.slice(0, 110) + '…' : note;
+        return (
+          '<div class="pg-note-snip">' +
+            UI.icon('alert', 14) +
+            '<span class="break-word"><strong>Catatan Revisi:</strong> ' + UI.esc(shortNote) + '</span>' +
+          '</div>'
+        );
+      }
+
+      function drawList() {
+        if (!hasLoaded) return;
+
+        const q = filter.q.trim().toLowerCase();
+        const filtered = sortList(
+          allItems.filter(function (it) {
+            if (filter.status && String(it.status || '').trim().toLowerCase() !== filter.status.toLowerCase()) {
+              return false;
+            }
+            if (filter.jenjang && String(it.jenjang || '').toUpperCase() !== filter.jenjang) {
+              return false;
+            }
+            if (q) {
+              const hay = [
+                it.kode_tiket,
+                it.judul,
+                it.nama_kegiatan,
+                it.lokasi,
+                it.jenjang,
+                it.banom,
+                it.status,
+              ].join(' ').toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          })
+        );
+
+        resultMeta.style.display = 'flex';
+        resultText.textContent = allItems.length
+          ? 'Menampilkan ' + filtered.length + ' dari ' + allItems.length + ' pengajuan'
+          : 'Belum ada pengajuan tercatat';
+        resetBtn.style.display = hasActiveFilter() ? 'inline-flex' : 'none';
+
+        if (!allItems.length) {
+          mount.innerHTML = UI.emptyState(
+            'inbox',
+            'Belum Ada Pengajuan Kegiatan',
+            'Ajukan jadwal MAKESTA atau LAKMUD pertama PAC Anda beserta surat permohonan PDF.',
+            '<a href="pac-pengajuan-baru.html" class="btn btn-primary btn-sm">' + UI.icon('plus', 15) + ' Ajukan Kegiatan</a>'
+          );
+          return;
+        }
+
+        if (!filtered.length) {
+          mount.innerHTML = UI.emptyState(
+            'search',
+            'Tidak Ada Pengajuan yang Cocok',
+            'Coba ubah filter status, jenjang, atau kata kunci pencarian Anda.',
+            '<button type="button" class="btn btn-outline btn-sm" id="pg-empty-reset">' + UI.icon('x', 14) + ' Reset Filter</button>'
+          );
+          const emptyReset = document.getElementById('pg-empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        const tableRows = filtered.map(function (it) {
+          const id = it.id || it.kode_tiket || '';
+          const ref = it.kode_tiket || it.id || '';
+          const href = 'pac-detail.html?ref=' + encodeURIComponent(ref);
+          const judul = it.judul || it.nama_kegiatan || 'Kegiatan Kaderisasi';
+          const fallbackUrl = it.url_surat || it.drive_url || it.file_url || '';
+          const hasPdf = Boolean(fallbackUrl || it.drive_file_id || it.file_id || it.nama_file_surat);
+          const tglRange = UI.formatDateRange(it.tgl_mulai, it.tgl_selesai);
+          const updated = it.updated_at || it.created_at ? UI.formatDateTime(it.updated_at || it.created_at) : '-';
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="flex flex-wrap items-center gap-2 mb-1">' +
+                  (it.kode_tiket ? '<span class="text-xs text-subtle mono">' + UI.esc(it.kode_tiket) + '</span>' : '') +
+                  (it.jenjang ? UI.jenjangPill(it.jenjang) : '') +
+                  (it.banom ? UI.banomPill(it.banom) : '') +
+                '</div>' +
+                '<a class="pg-title-link" href="' + UI.esc(href) + '">' + UI.esc(judul) + '</a>' +
+                renderNoteSnippet(it) +
+              '</td>' +
+              '<td>' +
+                '<div style="white-space:nowrap;">' + UI.esc(tglRange) + '</div>' +
+                (it.lokasi
+                  ? '<div class="pg-sub-meta break-word">' + UI.icon('mapPin', 13) + '<span>' + UI.esc(it.lokasi) + '</span></div>'
+                  : '') +
+              '</td>' +
+              '<td>' +
+                UI.statusBadge(it.status) +
+                '<div class="text-xs text-subtle mt-2" style="white-space:nowrap;">' + UI.esc(updated) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="pg-actions-cell">' +
+                  (hasPdf
+                    ? '<button type="button" class="btn btn-outline btn-sm" data-pdf-id="' + UI.esc(id) + '" data-pdf-url="' + UI.esc(fallbackUrl) + '" data-pdf-kode="' + UI.esc(it.kode_tiket || '') + '">' + UI.icon('file', 14) + ' PDF</button>'
+                    : '') +
+                  '<a class="btn btn-primary btn-sm" href="' + UI.esc(href) + '">Detail</a>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        const mobileCards = filtered.map(function (it) {
+          const id = it.id || it.kode_tiket || '';
+          const ref = it.kode_tiket || it.id || '';
+          const href = 'pac-detail.html?ref=' + encodeURIComponent(ref);
+          const judul = it.judul || it.nama_kegiatan || 'Kegiatan Kaderisasi';
+          const fallbackUrl = it.url_surat || it.drive_url || it.file_url || '';
+          const hasPdf = Boolean(fallbackUrl || it.drive_file_id || it.file_id || it.nama_file_surat);
+          const isRevisi = String(it.status || '').trim().toLowerCase() === 'perlu revisi';
+          const tglRange = UI.formatDateRange(it.tgl_mulai, it.tgl_selesai);
+          const updated = it.updated_at || it.created_at ? UI.formatDateTime(it.updated_at || it.created_at) : '';
+
+          return (
+            '<article class="pg-card' + (isRevisi ? ' is-revisi' : '') + '">' +
+              '<div class="pg-card-head">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  (it.kode_tiket ? '<span class="text-xs text-subtle mono">' + UI.esc(it.kode_tiket) + '</span>' : '') +
+                  (it.jenjang ? UI.jenjangPill(it.jenjang) : '') +
+                  (it.banom ? UI.banomPill(it.banom) : '') +
+                '</div>' +
+                UI.statusBadge(it.status) +
+              '</div>' +
+              '<a class="pg-card-title" href="' + UI.esc(href) + '">' + UI.esc(judul) + '</a>' +
+              renderNoteSnippet(it) +
+              '<div class="pg-card-meta">' +
+                '<span>' + UI.icon('calendar', 14) + ' ' + UI.esc(tglRange) + '</span>' +
+                (it.lokasi ? '<span class="break-word">' + UI.icon('mapPin', 14) + ' ' + UI.esc(it.lokasi) + '</span>' : '') +
+              '</div>' +
+              '<div class="pg-card-foot">' +
+                '<span class="text-xs text-subtle">' + (updated ? 'Diperbarui ' + UI.esc(updated) : '') + '</span>' +
+                '<div class="action-row">' +
+                  (hasPdf
+                    ? '<button type="button" class="btn btn-outline btn-sm" data-pdf-id="' + UI.esc(id) + '" data-pdf-url="' + UI.esc(fallbackUrl) + '" data-pdf-kode="' + UI.esc(it.kode_tiket || '') + '">' + UI.icon('file', 14) + ' PDF</button>'
+                    : '') +
+                  '<a class="btn btn-primary btn-sm" href="' + UI.esc(href) + '">Detail</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        mount.innerHTML =
+          '<div class="card pg-desktop-only" style="padding:4px 18px;">' +
+            '<div class="pg-table-wrap">' +
+              '<table class="pg-table">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>Pengajuan</th>' +
+                    '<th>Jadwal &amp; Lokasi</th>' +
+                    '<th>Status &amp; Diperbarui</th>' +
+                    '<th style="text-align:right;">Aksi</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' + tableRows + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pg-card-list">' + mobileCards + '</div>';
+
+        mount.querySelectorAll('[data-pdf-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            Layout.openPdfPreviewModal(
+              btn.dataset.pdfId,
+              btn.dataset.pdfUrl,
+              btn.dataset.pdfKode,
+              btn
+            );
+          });
+        });
+      }
+
+      function resetFilters() {
+        filter.status = '';
+        filter.jenjang = '';
+        filter.q = '';
+        qInput.value = '';
+        jenjangSelect.value = '';
+        syncChipUI();
+        syncUrl();
+        drawList();
+      }
+
+      async function loadData(isManual) {
+        if (isManual) UI.setBtnLoading(refreshBtn, true, 'Memuat...');
+        try {
+          const res = await API.call('pengajuan.list', {});
+          allItems = extractList(res);
+          hasLoaded = true;
+          updateCounts();
+          drawList();
+          if (isManual) UI.toast('Daftar pengajuan diperbarui.', 'success', 2000);
+        } catch (err) {
+          if (isManual) UI.toast(err.message, 'error');
+          if (!hasLoaded) {
+            Layout.renderErrorBox(mount, err.message, function () {
+              mount.innerHTML = UI.skeletonRows(5);
+              loadData(false);
+            });
+          }
+        } finally {
+          if (isManual) UI.setBtnLoading(refreshBtn, false);
+        }
+      }
+
+      syncChipUI();
+
+      statusBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter.status = btn.dataset.pgStatus;
+          syncChipUI();
+          syncUrl();
+          drawList();
+        });
+      });
+
+      qInput.addEventListener('input', function (e) {
+        filter.q = e.target.value;
+        syncUrl();
+        drawList();
+      });
+
+      jenjangSelect.addEventListener('change', function (e) {
+        filter.jenjang = e.target.value;
+        syncUrl();
+        drawList();
+      });
+
+      sortSelect.addEventListener('change', function (e) {
+        filter.sort = e.target.value;
+        drawList();
+      });
+
+      resetBtn.addEventListener('click', resetFilters);
+      refreshBtn.addEventListener('click', function () { loadData(true); });
+
+      await loadData(false);
+    })();
+  </script>
+</body>
+</html>

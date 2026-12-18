@@ -1,0 +1,42 @@
+{
+  "name": "Portal Kaderisasi PC IPNU IPPNU Kota Surabaya",
+  "short_name": "Kaderisasi SBY",
+  "description": "Portal pengajuan pengesahan, agenda kegiatan, pedoman, dan kanal pengaduan kaderisasi PC IPNU IPPNU Kota Surabaya.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#065f46",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Agenda Publik",
+      "short_name": "Agenda",
+      "description": "Lihat jadwal MAKESTA & LAKMUD terbaru",
+      "url": "./index.html"
+    },
+    {
+      "name": "Pedoman Drive",
+      "short_name": "Pedoman",
+      "description": "Buka panduan, template surat, dan materi",
+      "url": "./pedoman.html"
+    }
+  ]
+}
